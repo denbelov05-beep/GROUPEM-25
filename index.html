@@ -1,87 +1,54 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ЭМ-25 ИУП — Портал группы</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f5f7fb;
-      --bg-gradient: radial-gradient(circle at 15% 10%, #dbeafe 0%, transparent 45%),
-                     radial-gradient(circle at 85% 0%, #ede9fe 0%, transparent 40%),
-                     #f5f7fb;
-      --surface: rgba(255, 255, 255, 0.82);
-      --surface-solid: #ffffff;
-      --surface-2: rgba(243, 244, 246, 0.85);
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
       --text: #0f172a;
       --muted: #64748b;
-      --border: rgba(148, 163, 184, 0.28);
-      --primary: #4f46e5;
-      --primary-2: #7c3aed;
-      --primary-soft: #eef2ff;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-2: #1d4ed8;
+      --primary-soft: #dbeafe;
       --green-bg: #ecfdf5;
       --green-border: #a7f3d0;
       --green-text: #065f46;
-      --danger: #e11d48;
-      --danger-soft: #ffe4e6;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
       --warn: #d97706;
       --warn-soft: #fef3c7;
-      --radius: 20px;
-      --radius-sm: 12px;
-      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.18);
-      --shadow-hover: 0 18px 40px -12px rgba(79, 70, 229, 0.28);
-      --glass-blur: blur(14px);
-    }
-    html[data-theme="dark"] {
-      --bg: #0b1120;
-      --bg-gradient: radial-gradient(circle at 15% 10%, #1e1b4b 0%, transparent 45%),
-                     radial-gradient(circle at 85% 0%, #172554 0%, transparent 40%),
-                     #0b1120;
-      --surface: rgba(17, 24, 39, 0.78);
-      --surface-solid: #111827;
-      --surface-2: rgba(30, 41, 59, 0.75);
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: rgba(148, 163, 184, 0.22);
-      --primary: #818cf8;
-      --primary-2: #a78bfa;
-      --primary-soft: rgba(99, 102, 241, 0.16);
-      --green-bg: rgba(16, 185, 129, 0.12);
-      --green-border: rgba(16, 185, 129, 0.35);
-      --green-text: #6ee7b7;
-      --danger: #fb7185;
-      --danger-soft: rgba(225, 29, 72, 0.16);
-      --warn: #fbbf24;
-      --warn-soft: rgba(217, 119, 6, 0.18);
-      --shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
-      --shadow-hover: 0 18px 40px -12px rgba(129, 140, 248, 0.35);
+      --radius: 16px;
+      --shadow: 0 8px 30px rgba(15, 23, 42, 0.08);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
     * { box-sizing: border-box; }
-    html, body { height: 100%; }
     body {
       margin: 0;
-      padding: 24px 16px 72px;
-      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: var(--bg-gradient);
+      padding: 24px 16px 64px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, #dbeafe 0%, transparent 55%),
+        radial-gradient(1000px 500px at 110% 10%, #e0f2fe 0%, transparent 50%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      transition: background 0.35s ease, color 0.25s ease;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      min-height: 100vh;
     }
-    .page { max-width: 1280px; margin: 0 auto; display: grid; gap: 22px; }
+    .page { max-width: 1260px; margin: 0 auto; display: grid; gap: 22px; }
 
-    /* Шапка */
     header {
       position: relative;
       overflow: hidden;
-      background: linear-gradient(135deg, #312e81 0%, #4f46e5 45%, #7c3aed 100%);
+      background: linear-gradient(135deg, #0b1e4b 0%, #1e3a8a 45%, #2563eb 100%);
       color: #fff;
       border-radius: var(--radius);
-      padding: 28px 32px;
-      box-shadow: var(--shadow);
+      padding: 26px 30px;
+      box-shadow: 0 18px 50px rgba(37, 99, 235, 0.35);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -91,358 +58,418 @@
     header::after {
       content: "";
       position: absolute;
-      width: 340px; height: 340px;
-      right: -90px; top: -160px;
-      background: radial-gradient(circle, rgba(255,255,255,0.28), transparent 65%);
-      border-radius: 50%;
+      right: -80px; top: -100px;
+      width: 280px; height: 280px;
+      background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
       pointer-events: none;
     }
-    header h1 { margin: 0; font-size: 27px; font-weight: 800; letter-spacing: -0.5px; }
-    header p { margin: 6px 0 0; opacity: 0.9; font-size: 14px; }
-    .header-actions { display: flex; align-items: center; gap: 10px; z-index: 1; }
-    .theme-btn {
-      width: 42px; height: 42px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.35);
-      background: rgba(255,255,255,0.16);
-      color: #fff;
-      font-size: 18px;
-      cursor: pointer;
-      display: grid; place-items: center;
-      transition: transform 0.2s, background 0.2s;
-    }
-    .theme-btn:hover { transform: rotate(15deg) scale(1.05); background: rgba(255,255,255,0.28); }
+    header h1 { margin: 0; font-size: 26px; letter-spacing: 0.3px; }
+    header p { margin: 6px 0 0; opacity: 0.85; font-size: 13.5px; }
     .user-box {
       display: flex; align-items: center; gap: 10px;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.32);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 600;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 8px 14px; border-radius: 999px;
+      font-size: 13px; font-weight: 600;
       backdrop-filter: blur(6px);
     }
     .user-box button {
       background: rgba(255,255,255,0.22);
       border: none; color: #fff;
       padding: 4px 10px; border-radius: 999px;
-      font-size: 12px; font-weight: 600; cursor: pointer;
+      font-size: 12px; cursor: pointer;
+      transition: background 0.15s;
     }
     .user-box button:hover { background: rgba(255,255,255,0.38); }
 
-    /* Вкладки */
     .tabs {
-      display: flex; gap: 10px; flex-wrap: wrap;
-      background: var(--surface);
-      backdrop-filter: var(--glass-blur);
+      display: flex; gap: 8px; flex-wrap: wrap;
+      background: rgba(255,255,255,0.7);
       border: 1px solid var(--border);
-      padding: 8px;
-      border-radius: 16px;
-      box-shadow: var(--shadow);
+      padding: 6px;
+      border-radius: 14px;
       width: fit-content;
+      max-width: 100%;
+      backdrop-filter: blur(8px);
+      box-shadow: var(--shadow-sm);
     }
     .tab-btn {
-      padding: 10px 18px;
-      border-radius: 11px;
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-family: inherit;
+      padding: 9px 16px; border-radius: 10px; border: none;
+      background: transparent; color: var(--muted);
+      font-weight: 600; font-size: 13.5px; cursor: pointer;
+      transition: all 0.18s;
     }
-    .tab-btn:hover { color: var(--text); background: var(--surface-2); }
+    .tab-btn:hover { color: var(--text); background: rgba(37,99,235,0.08); }
     .tab-btn.active {
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
       color: #fff;
-      box-shadow: 0 6px 18px -6px rgba(79, 70, 229, 0.55);
+      box-shadow: 0 6px 16px rgba(37,99,235,0.35);
     }
-    .tab-panel { display: none; animation: fadeUp 0.28s ease; }
-    .tab-panel.active { display: grid; gap: 22px; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; gap: 22px; animation: fadeIn 0.25s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-    /* Карточки */
     .card {
       background: var(--surface);
-      backdrop-filter: var(--glass-blur);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 26px;
+      padding: 24px;
+      border: 1px solid rgba(226,232,240,0.8);
     }
-    .card h2 { margin: 0 0 18px; font-size: 19px; font-weight: 800; letter-spacing: -0.3px; display: flex; align-items: center; gap: 9px; }
+    .card h2 {
+      margin: 0 0 18px; font-size: 18px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .card h2 .accent { color: var(--primary); }
 
-    /* Навигация недель */
-    .week-nav { display: flex; align-items: center; justify-content: center; gap: 18px; margin-bottom: 18px; }
+    .week-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px; margin-bottom: 16px;
+    }
     .week-nav button {
-      width: 42px; height: 42px; border-radius: 12px;
+      width: 40px; height: 40px; border-radius: 12px;
       border: 1px solid var(--border);
-      background: var(--surface-solid);
-      color: var(--text);
-      font-size: 17px;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+      background: var(--surface-2);
+      color: var(--text); font-size: 18px;
+      cursor: pointer; transition: all 0.15s;
+      display: grid; place-items: center;
     }
     .week-nav button:hover:not(:disabled) {
-      border-color: var(--primary);
-      color: var(--primary);
-      transform: translateY(-1px);
-      box-shadow: 0 8px 18px -6px rgba(79,70,229,0.35);
+      background: var(--primary-soft); color: var(--primary);
+      border-color: #93c5fd; transform: translateY(-1px);
     }
-    .week-nav button:disabled { opacity: 0.3; cursor: not-allowed; }
-    .week-label { font-weight: 800; font-size: 16.5px; min-width: 210px; text-align: center; letter-spacing: -0.2px; }
+    .week-nav button:disabled { opacity: 0.35; cursor: not-allowed; }
+    .week-label { font-weight: 800; font-size: 16px; min-width: 210px; text-align: center; }
 
-    /* Таблица */
-    .table-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-solid); }
-    table { width: 100%; border-collapse: collapse; min-width: 840px; font-size: 13.5px; }
-    thead th {
-      background: var(--surface-2);
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      font-size: 11.5px;
-      padding: 13px 10px;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
     }
-    tbody td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 9px; vertical-align: top; background: transparent; }
+    table { width: 100%; border-collapse: collapse; min-width: 840px; font-size: 13px; }
+    thead th {
+      background: linear-gradient(180deg, #f8fafc, #eef2f7);
+      color: var(--muted); font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.5px;
+      font-size: 11.5px; padding: 12px 8px;
+      border-bottom: 1px solid var(--border); text-align: center;
+    }
+    tbody td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 8px; vertical-align: top; background: #fff;
+    }
     tbody td:last-child { border-right: none; }
     tbody tr:last-child td { border-bottom: none; }
-    .col-num { width: 42px; text-align: center; font-weight: 800; color: var(--muted); background: var(--surface-2) !important; font-size: 15px; }
-    .col-time { width: 98px; text-align: center; font-size: 11.5px; color: var(--muted); background: var(--surface-2) !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
-    .col-day { min-width: 160px; }
+    .col-num {
+      width: 42px; text-align: center; font-weight: 800;
+      color: var(--muted); background: var(--surface-2) !important;
+      font-size: 15px;
+    }
+    .col-time {
+      width: 94px; text-align: center; font-size: 11.5px;
+      color: var(--muted); background: var(--surface-2) !important;
+      white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .col-day { min-width: 155px; }
 
-    /* Карточка пары */
     .lesson-card {
+      position: relative;
       background: var(--green-bg);
       border: 1px solid var(--green-border);
-      border-left: 4px solid #10b981;
-      border-radius: 11px;
-      padding: 10px 12px;
+      border-radius: 10px;
+      padding: 9px 11px 9px 14px;
       color: var(--green-text);
-      display: grid;
-      gap: 4px;
+      display: grid; gap: 4px;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s;
+      transition: transform 0.14s, box-shadow 0.14s, background 0.14s;
+      overflow: hidden;
+    }
+    .lesson-card::before {
+      content: "";
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 4px; background: linear-gradient(180deg, #10b981, #059669);
     }
     .lesson-card:hover {
-      transform: translateY(-2px) scale(1.01);
-      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(16, 185, 129, 0.18);
       background: #d1fae5;
     }
-    html[data-theme="dark"] .lesson-card:hover { background: rgba(16,185,129,0.22); }
-    .lesson-title { font-weight: 700; font-size: 13px; color: var(--green-text); }
-    .lesson-meta { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+    .lesson-title { font-weight: 800; font-size: 12.5px; color: #064e3b; }
+    .lesson-meta {
+      font-size: 11.5px; color: #374151;
+      display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center;
+    }
     .pill {
       display: inline-flex; align-items: center; gap: 3px;
       padding: 2px 8px; border-radius: 999px;
       font-size: 10.5px; font-weight: 700;
-      background: var(--surface-solid);
-      border: 1px solid var(--green-border);
-      color: var(--green-text);
+      background: #fff; border: 1px solid var(--green-border);
+      color: var(--green-text); width: max-content;
     }
     .pill.online { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
-    html[data-theme="dark"] .pill.online { background: rgba(14,165,233,0.18); color: #7dd3fc; border-color: rgba(125,211,252,0.4); }
-    .transfer-note { margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--danger); background: var(--danger-soft); border-radius: 6px; padding: 2px 7px; display: inline-block; }
-    .absence-tag { margin-top: 2px; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px; display: inline-block; }
-    .absence-tag.late { background: var(--warn-soft); color: var(--warn); }
+    .pill.tasks { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+    .pill.ann { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
+    .transfer-note {
+      margin-top: 2px; font-size: 10.5px; font-weight: 800;
+      color: var(--danger); background: var(--danger-soft);
+      border-radius: 6px; padding: 2px 7px; width: max-content;
+    }
+    .absence-tag {
+      margin-top: 2px; font-size: 10.5px; font-weight: 800;
+      padding: 2px 7px; border-radius: 6px; width: max-content;
+    }
+    .absence-tag.late { background: var(--warn-soft); color: #92400e; }
     .absence-tag.skip { background: var(--danger-soft); color: var(--danger); }
-    .empty-cell { color: var(--border); text-align: center; font-size: 14px; padding: 12px 4px; }
-    .legend { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
+    .empty-cell { color: #cbd5e1; text-align: center; font-size: 13px; padding: 12px 4px; }
+    .legend {
+      margin-top: 16px; display: flex; flex-wrap: wrap;
+      gap: 14px; font-size: 12px; color: var(--muted);
+    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
     .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
-    /* Модалка */
     .modal-overlay {
       position: fixed; inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      backdrop-filter: blur(5px);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center;
       padding: 16px; z-index: 1000;
     }
     .modal-overlay.open { display: flex; }
     .modal {
-      background: var(--surface-solid);
-      width: 100%; max-width: 580px;
+      background: #fff; width: 100%; max-width: 600px;
       border-radius: 20px;
-      border: 1px solid var(--border);
-      box-shadow: 0 30px 70px rgba(0,0,0,0.35);
-      padding: 24px;
-      max-height: 90vh; overflow-y: auto;
+      box-shadow: 0 30px 80px rgba(15, 23, 42, 0.35);
+      padding: 24px; max-height: 90vh; overflow-y: auto;
       animation: pop 0.2s ease-out;
     }
-    @keyframes pop {
-      from { transform: scale(0.96); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
+    @keyframes pop { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
     .modal-title { font-size: 18px; font-weight: 800; margin: 0; }
-    .modal-subtitle { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .modal-close { background: var(--surface-2); border: none; width: 34px; height: 34px; border-radius: 10px; font-size: 16px; cursor: pointer; color: var(--text); }
+    .modal-subtitle { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .modal-close {
+      background: #f1f5f9; border: none; width: 34px; height: 34px;
+      border-radius: 10px; font-size: 16px; cursor: pointer;
+      color: #475569; transition: all 0.15s;
+    }
     .modal-close:hover { background: var(--danger-soft); color: var(--danger); }
     .modal-lesson-info {
-      background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 12px;
-      padding: 12px 14px; font-size: 13px; color: var(--green-text); margin-bottom: 16px; display: grid; gap: 4px;
+      background: linear-gradient(135deg, #ecfdf5, #f0fdf4);
+      border: 1px solid var(--green-border);
+      border-radius: 12px; padding: 12px 14px;
+      font-size: 13px; color: #065f46;
+      margin-bottom: 16px; display: grid; gap: 5px;
     }
-    .modal-tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
+    .modal-tabs {
+      display: flex; gap: 6px; margin-bottom: 14px;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px;
+      flex-wrap: wrap;
+    }
     .modal-tab-btn {
-      padding: 7px 13px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--surface-2); font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer;
-      font-family: inherit;
+      padding: 7px 13px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 12.5px; font-weight: 700; color: var(--muted);
+      cursor: pointer; transition: all 0.15s;
     }
-    .modal-tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .modal-tab-btn:hover { color: var(--text); }
+    .modal-tab-btn.active {
+      background: var(--primary-soft); color: var(--primary);
+      border-color: #93c5fd;
+    }
     .modal-tab-panel { display: none; }
-    .modal-tab-panel.active { display: block; }
+    .modal-tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
 
     .form-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .form-row input, .form-row select {
-      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
-      font-size: 13.5px; flex: 1; min-width: 140px;
-      background: var(--surface-solid); color: var(--text); font-family: inherit; outline: none;
+      padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border); font-size: 13px;
+      flex: 1; min-width: 140px; background: #fff;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .form-row input:focus, .form-row select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .form-row input:focus, .form-row select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
     .form-row button, .btn-primary {
-      padding: 10px 16px; border-radius: 10px; border: none;
-      background: linear-gradient(135deg, var(--primary), var(--primary-2));
-      color: #fff; font-weight: 700; font-size: 13.5px; cursor: pointer;
-      font-family: inherit;
-      transition: transform 0.15s, box-shadow 0.15s;
+      padding: 9px 16px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: #fff; font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;
+      box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
     }
-    .form-row button:hover, .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 20px -6px rgba(79,70,229,0.5); }
+    .form-row button:hover, .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+    }
 
     .modal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
     .modal-list li {
-      display: flex; align-items: center; gap: 10px; padding: 10px 13px;
-      border: 1px solid var(--border); border-radius: 11px;
-      background: var(--surface-2); font-size: 13.5px;
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border: 1px solid var(--border);
+      border-radius: 12px; background: var(--surface-2); font-size: 13px;
     }
-    .modal-list li.done { opacity: 0.6; }
+    .modal-list li.done { opacity: 0.65; }
     .modal-list li.done .task-text { text-decoration: line-through; }
     .checkbox {
-      width: 22px; height: 22px; border-radius: 7px; border: 2px solid #94a3b8;
-      display: grid; place-items: center; cursor: pointer; flex-shrink: 0;
-      background: var(--surface-solid); color: transparent; font-weight: 700; font-size: 13px;
+      width: 22px; height: 22px; border-radius: 7px;
+      border: 2px solid #94a3b8; display: grid; place-items: center;
+      cursor: pointer; flex-shrink: 0; background: #fff;
       transition: all 0.15s;
     }
-    .checkbox.checked { background: #10b981; border-color: #10b981; color: #fff; }
+    .checkbox.checked {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #10b981; color: #fff;
+      box-shadow: 0 4px 10px rgba(16,185,129,0.3);
+    }
     .task-text { flex: 1; }
-    .item-del { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 16px; border-radius: 8px; padding: 3px 6px; }
+    .item-del {
+      background: transparent; border: none; color: #94a3b8;
+      cursor: pointer; font-size: 15px; padding: 4px 6px;
+      border-radius: 6px; transition: all 0.15s;
+    }
     .item-del:hover { color: var(--danger); background: var(--danger-soft); }
     .modal-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 16px; }
 
-    /* О группе */
-    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
-    .about-item {
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 14px 16px;
-      transition: transform 0.18s, box-shadow 0.18s;
+    .about-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
     }
-    .about-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
-    .about-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; margin-bottom: 5px; }
-    .about-value { font-size: 15px; font-weight: 700; }
-    .about-note { margin-top: 16px; padding: 12px 16px; background: var(--primary-soft); border-radius: 12px; font-size: 13.5px; color: var(--primary); font-weight: 600; }
+    .about-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 13px 15px;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+    .about-item:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .about-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+      color: var(--muted); font-weight: 800; margin-bottom: 4px;
+    }
+    .about-value { font-size: 14.5px; font-weight: 700; color: #0f172a; }
+    .about-note {
+      margin-top: 16px; padding: 12px 16px;
+      background: linear-gradient(135deg, #dbeafe, #e0f2fe);
+      border-radius: 12px; font-size: 13px; color: #1e3a8a;
+      font-weight: 600;
+    }
 
     .student-search { display: flex; gap: 10px; margin: 6px 0 12px; flex-wrap: wrap; }
     .student-search input {
-      flex: 1; min-width: 220px; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border); font-size: 14.5px;
-      background: var(--surface-solid); color: var(--text); font-family: inherit; outline: none;
+      flex: 1; min-width: 240px; padding: 11px 14px;
+      border-radius: 10px; border: 1px solid var(--border); font-size: 14px;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .student-search input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .student-search input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
     .student-result {
-      margin-top: 8px; padding: 16px; border-radius: 14px;
-      background: var(--primary-soft); border: 1px solid var(--primary);
-      font-size: 14.5px; display: none;
+      margin-top: 6px; padding: 16px; border-radius: 14px;
+      background: linear-gradient(135deg, #dbeafe, #eff6ff);
+      border: 1px solid #93c5fd; font-size: 14px; display: none;
     }
-    .student-result.show { display: block; animation: fadeUp 0.25s; }
-    .students-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 12px; }
-    .students-table th, .students-table td { border-bottom: 1px solid var(--border); padding: 9px 10px; text-align: left; }
-    .students-table th { background: var(--surface-2); color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; }
-    .students-table tr:hover { background: var(--surface-2); }
-    .role-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+    .student-result.show { display: block; animation: fadeIn 0.2s ease; }
+    .students-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    .students-table th, .students-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 8px 10px; text-align: left;
+    }
+    .students-table th {
+      background: var(--surface-2); color: var(--muted);
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px;
+    }
+    .students-table tr:hover { background: #f8fafc; }
+    .role-badge {
+      display: inline-block; font-size: 10.5px; font-weight: 800;
+      padding: 2px 8px; border-radius: 999px; margin-left: 6px;
+    }
     .role-head { background: #dbeafe; color: #1e40af; }
     .role-deputy { background: #dcfce7; color: #166534; }
-    html[data-theme="dark"] .role-head { background: rgba(59,130,246,0.2); color: #93c5fd; }
-    html[data-theme="dark"] .role-deputy { background: rgba(16,185,129,0.2); color: #6ee7b7; }
 
-    /* Жалобы */
     .complaint-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
     .complaint-item {
-      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface-2); font-size: 13.5px;
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 13px; transition: box-shadow 0.15s;
     }
-    .complaint-type { font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 999px; }
-    .type-жалоба { background: var(--danger-soft); color: var(--danger); }
-    .type-предложение { background: var(--green-bg); color: var(--green-text); }
+    .complaint-item:hover { box-shadow: var(--shadow-sm); }
+    .complaint-type {
+      font-weight: 800; font-size: 11px; padding: 2px 8px;
+      border-radius: 999px; display: inline-block; margin-bottom: 5px;
+    }
+    .type-жалоба { background: #fee2e2; color: #991b1b; }
+    .type-предложение { background: #dcfce7; color: #166534; }
     .type-вопрос { background: #e0f2fe; color: #075985; }
-    html[data-theme="dark"] .type-вопрос { background: rgba(14,165,233,0.2); color: #7dd3fc; }
     .agree-btn {
-      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 9px;
-      padding: 5px 10px; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer;
-      transition: all 0.15s; font-family: inherit;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 9px; padding: 5px 10px;
+      font-size: 12px; font-weight: 700; color: #374151;
+      cursor: pointer; margin-left: 8px; transition: all 0.15s;
     }
-    .agree-btn:hover { border-color: var(--primary); color: var(--primary); }
-    .agree-btn.active { background: #10b981; border-color: #10b981; color: #fff; }
+    .agree-btn:hover { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); }
+    .agree-btn.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-color: #10b981; color: #fff;
+      box-shadow: 0 4px 10px rgba(16,185,129,0.3);
+    }
 
-    /* Уведомления */
-    .notif-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+    .notif-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
     .notif-item {
-      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
-      background: var(--surface-2); font-size: 13.5px;
-      display: flex; justify-content: space-between; gap: 10px;
+      padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 13px; display: flex; justify-content: space-between; gap: 10px;
     }
-    .notif-time { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-
-    .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .notif-item.conflict { border-color: #fca5a5; background: #fef2f2; }
+    .notif-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .admin-tab-btn {
-      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
-      background: var(--surface-2); font-size: 13px; font-weight: 600; color: var(--muted);
-      cursor: pointer; font-family: inherit;
+      padding: 8px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 13px; font-weight: 700; color: var(--muted);
+      cursor: pointer; transition: all 0.15s;
     }
-    .admin-tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .admin-tab-btn.active {
+      background: var(--primary-soft); color: var(--primary);
+      border-color: #93c5fd;
+    }
     .admin-panel { display: none; }
-    .admin-panel.active { display: block; }
+    .admin-panel.active { display: block; animation: fadeIn 0.2s ease; }
 
-    /* Авторизация */
     .auth-overlay {
       position: fixed; inset: 0;
-      background: rgba(15, 23, 42, 0.7);
-      backdrop-filter: blur(6px);
+      background: linear-gradient(135deg, rgba(15,23,42,0.75), rgba(30,58,138,0.75));
+      backdrop-filter: blur(8px);
       display: flex; align-items: center; justify-content: center;
       padding: 16px; z-index: 2000;
     }
     .auth-overlay.hidden { display: none; }
     .auth-box {
-      background: var(--surface-solid); border-radius: 22px; padding: 30px;
-      width: 100%; max-width: 500px;
+      background: #fff; border-radius: 22px; padding: 28px;
+      width: 100%; max-width: 480px;
       box-shadow: 0 30px 80px rgba(0,0,0,0.4);
-      border: 1px solid var(--border);
+      animation: pop 0.25s ease-out;
     }
-    .auth-box h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
-    .auth-box p { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+    .auth-box h2 { margin: 0 0 6px; font-size: 22px; }
+    .auth-box p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
     .auth-box input {
-      width: 100%; padding: 13px 15px; border-radius: 12px;
-      border: 1px solid var(--border); font-size: 15px; margin-bottom: 10px;
-      background: var(--surface-solid); color: var(--text); font-family: inherit; outline: none;
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); font-size: 14px; margin-bottom: 10px;
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .auth-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
-    .auth-hint { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; min-height: 18px; }
-    .auth-btn { width: 100%; padding: 13px; font-size: 15.5px; border-radius: 12px; }
-    .auth-conflict { color: var(--danger); font-size: 13px; margin-bottom: 10px; font-weight: 600; }
+    .auth-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+    .auth-hint { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .auth-btn { width: 100%; padding: 13px; font-size: 15px; }
+    .auth-conflict { color: var(--danger); font-size: 12.5px; margin-bottom: 8px; font-weight: 600; }
 
     @media (max-width: 640px) {
       header { padding: 20px; }
-      header h1 { font-size: 22px; }
+      header h1 { font-size: 21px; }
       .card { padding: 18px; }
-      .tabs { width: 100%; }
-      .tab-btn { flex: 1; text-align: center; padding: 10px 12px; font-size: 13px; }
     }
   </style>
 </head>
@@ -453,26 +480,22 @@
         <h1>Добро пожаловать</h1>
         <p>ЭМ-25 ИУП · Электрометаллургия · Индивидуальный учебный план</p>
       </div>
-      <div class="header-actions">
-        <button class="theme-btn" onclick="toggleTheme()" title="Сменить тему">🌙</button>
-        <div class="user-box" id="userBox" style="display:none;">
-          <span id="userLabel"></span>
-          <button onclick="logout()">Сменить</button>
-        </div>
+      <div class="user-box" id="userBox" style="display:none;">
+        <span id="userLabel"></span>
+        <button onclick="logout()">Сменить</button>
       </div>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('schedule', this)">📅 Расписание</button>
-      <button class="tab-btn" onclick="switchTab('about', this)">👥 О группе</button>
-      <button class="tab-btn" onclick="switchTab('feedback', this)">💬 Жалобы</button>
-      <button class="tab-btn" id="adminTabBtn" onclick="switchTab('admin', this)" style="display:none;">🔔 Староста <span id="notifCount"></span></button>
+      <button class="tab-btn" onclick="switchTab('about', this)">👥 О группе / Студенты</button>
+      <button class="tab-btn" onclick="switchTab('feedback', this)">💬 Жалобы и предложения</button>
+      <button class="tab-btn" id="adminTabBtn" onclick="switchTab('admin', this)" style="display:none;">🔔 Для старосты <span id="notifCount"></span></button>
     </div>
 
-    <!-- Расписание -->
     <div class="tab-panel active" id="tab-schedule">
       <section class="card">
-        <h2>📅 Расписание занятий</h2>
+        <h2>📅 <span class="accent">Расписание</span> занятий</h2>
         <div class="week-nav">
           <button id="prevWeek" onclick="changeWeek(-1)">◀</button>
           <div class="week-label" id="weekLabel"></div>
@@ -494,7 +517,6 @@
       </section>
     </div>
 
-    <!-- О группе -->
     <div class="tab-panel" id="tab-about">
       <section class="card">
         <h2>🎓 О группе</h2>
@@ -528,7 +550,6 @@
       </section>
     </div>
 
-    <!-- Жалобы -->
     <div class="tab-panel" id="tab-feedback">
       <section class="card">
         <h2>💬 Жалобы и предложения</h2>
@@ -549,7 +570,6 @@
       </section>
     </div>
 
-    <!-- Для старосты -->
     <div class="tab-panel" id="tab-admin">
       <section class="card">
         <div class="admin-tabs">
@@ -568,7 +588,6 @@
     </div>
   </div>
 
-  <!-- Модалка -->
   <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
     <div class="modal">
       <div class="modal-header">
@@ -624,11 +643,10 @@
     </div>
   </div>
 
-  <!-- Авторизация -->
   <div class="auth-overlay" id="authOverlay">
     <div class="auth-box">
       <h2>Введите ваше ФИО</h2>
-      <p>Введите полное ФИО точно как в списке. Выбор закрепляется за вашим устройством.</p>
+      <p>Введите полное ФИО точно как в списке. Выбор закрепляется за вашим устройством навсегда.</p>
       <input type="text" id="authInput" placeholder="Например: Белов Денис Игоревич" oninput="renderAuthHints()">
       <div class="auth-hint" id="authHint"></div>
       <div class="auth-conflict" id="authConflict"></div>
@@ -636,26 +654,23 @@
     </div>
   </div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
   <script>
-    // === ТЕМА ===
-    function initTheme() {
-      const saved = localStorage.getItem('em25_theme') || 'light';
-      document.documentElement.setAttribute('data-theme', saved);
-      updateThemeBtn(saved);
-    }
-    function toggleTheme() {
-      const cur = document.documentElement.getAttribute('data-theme');
-      const next = cur === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('em25_theme', next);
-      updateThemeBtn(next);
-    }
-    function updateThemeBtn(theme) {
-      document.querySelector('.theme-btn').textContent = theme === 'dark' ? '☀️' : '🌙';
-    }
-    initTheme();
+    // ===== ВСТАВЬ СВОЙ FIREBASE CONFIG СЮДА =====
+    const firebaseConfig = {
+      apiKey: "ВСТАВЬ_API_KEY",
+      authDomain: "ВСТАВЬ.firebaseapp.com",
+      databaseURL: "https://ВСТАВЬ-default-rtdb.firebaseio.com",
+      projectId: "ВСТАВЬ",
+      storageBucket: "ВСТАВЬ.appspot.com",
+      messagingSenderId: "ВСТАВЬ",
+      appId: "ВСТАВЬ"
+    };
 
-    // === ДАННЫЕ ===
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
     const slots = [
       { num: 1, time: "08:30–10:05" },
       { num: 2, time: "10:25–12:00" },
@@ -664,6 +679,7 @@
       { num: 5, time: "16:00–17:30" },
       { num: 6, time: "17:30–19:00" }
     ];
+
     const scheduleData = {
       "2026-12-15": { 6: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 17.12.2026", transfer: true } },
       "2026-12-16": {
@@ -687,10 +703,12 @@
         2: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", room: "12", note: "ПЕРЕНОС с 19.12.2026", transfer: true }
       }
     };
+
     const weeks = [
       { start: "2026-12-14", end: "2026-12-20", label: "15.12 – 20.12.2026" },
       { start: "2026-12-21", end: "2026-12-27", label: "22.12 – 27.12.2026" }
     ];
+
     const students = [
       { n: 1, code: "2511214", last: "Абрамов", first: "Иван", patronymic: "Вадимович", role: "" },
       { n: 2, code: "2500617", last: "Андриянов", first: "Никита", patronymic: "Евгеньевич", role: "" },
@@ -722,83 +740,116 @@
       { n: 28, code: "2508598", last: "Юшеров", first: "Никита", patronymic: "Александрович", role: "" }
     ];
 
-    let currentUser = null, currentWeek = 0, activeSubjectKey = null, activeLessonMeta = null;
-    let tasksStore = JSON.parse(localStorage.getItem('em25_tasks')) || {};
-    let annStore = JSON.parse(localStorage.getItem('em25_ann')) || {};
-    let absenceStore = JSON.parse(localStorage.getItem('em25_absence')) || {};
-    let feedbackStore = JSON.parse(localStorage.getItem('em25_feedback')) || [];
-    let notifStore = JSON.parse(localStorage.getItem('em25_notifications')) || [];
-    let bindStore = JSON.parse(localStorage.getItem('em25_bindings')) || {};
-    let savedUser = JSON.parse(localStorage.getItem('em25_current_user')) || null;
+    // Локальные копии (обновляются из Firebase в реальном времени)
+    let tasksStore = {};
+    let annStore = {};
+    let absenceStore = {};
+    let feedbackStore = [];
+    let notifStore = [];
+    let bindStore = {};
+
+    let currentUser = null;
+    let currentWeek = 0;
+    let activeSubjectKey = null;
+    let activeLessonMeta = null;
+
     const deviceId = (() => {
       let id = localStorage.getItem('em25_device_id');
       if (!id) { id = 'dev-' + Math.random().toString(36).slice(2); localStorage.setItem('em25_device_id', id); }
       return id;
     })();
 
-    function saveAll() {
-      localStorage.setItem('em25_tasks', JSON.stringify(tasksStore));
-      localStorage.setItem('em25_ann', JSON.stringify(annStore));
-      localStorage.setItem('em25_absence', JSON.stringify(absenceStore));
-      localStorage.setItem('em25_feedback', JSON.stringify(feedbackStore));
-      localStorage.setItem('em25_notifications', JSON.stringify(notifStore));
-      localStorage.setItem('em25_bindings', JSON.stringify(bindStore));
-    }
+    // === ПОДПИСКИ FIREBASE ===
+    db.ref('tasks').on('value', snap => { tasksStore = snap.val() || {}; renderWeek(); if (activeSubjectKey) renderModalTasks(); });
+    db.ref('announcements').on('value', snap => { annStore = snap.val() || {}; renderWeek(); if (activeSubjectKey) renderModalAnn(); });
+    db.ref('absence').on('value', snap => { absenceStore = snap.val() || {}; renderWeek(); if (activeSubjectKey) renderModalAbsence(); });
+    db.ref('feedback').on('value', snap => { feedbackStore = snap.val() || []; renderFeedback(); });
+    db.ref('notifications').on('value', snap => { notifStore = snap.val() || []; updateNotifBadge(); renderNotifList(); });
+    db.ref('bindings').on('value', snap => { bindStore = snap.val() || {}; renderUsersList(); });
+
     function fullName(s) { return `${s.last} ${s.first} ${s.patronymic}`; }
-    function getSubjectKey(t) { return t.replace(/\s+/g, ' ').trim(); }
+    function getSubjectKey(title) { return title.replace(/\s+/g, ' ').trim(); }
     function formatShort(iso) {
       const [y, m, d] = iso.split('-');
       const date = new Date(y, m - 1, d);
-      return `${["Вс","Пн","Вт","Ср","Чт","Пт","Сб"][date.getDay()]}, ${d}.${m}`;
+      const days = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+      return `${days[date.getDay()]}, ${d}.${m}`;
     }
-    function getDaysOfWeek(sIso, eIso) {
-      const [sy, sm, sd] = sIso.split('-').map(Number);
-      const [ey, em, ed] = eIso.split('-').map(Number);
-      const days = []; let cur = new Date(sy, sm-1, sd); const end = new Date(ey, em-1, ed);
-      while (cur <= end) { days.push(`${cur.getFullYear()}-${String(cur.getMonth()+1).padStart(2,'0')}-${String(cur.getDate()).padStart(2,'0')}`); cur.setDate(cur.getDate()+1); }
+    function getDaysOfWeek(startIso, endIso) {
+      const [sy, sm, sd] = startIso.split('-').map(Number);
+      const [ey, em, ed] = endIso.split('-').map(Number);
+      const start = new Date(sy, sm - 1, sd);
+      const end = new Date(ey, em - 1, ed);
+      const days = [];
+      let cur = new Date(start);
+      while (cur <= end) {
+        const y = cur.getFullYear();
+        const m = String(cur.getMonth() + 1).padStart(2, '0');
+        const d = String(cur.getDate()).padStart(2, '0');
+        days.push(`${y}-${m}-${d}`);
+        cur.setDate(cur.getDate() + 1);
+      }
       return days;
     }
-    function pushNotif(text) {
-      notifStore.push({ text, user: currentUser ? fullName(currentUser) : 'Неизвестный', time: new Date().toLocaleString('ru-RU') });
-      saveAll(); updateNotifBadge();
+
+    function pushNotif(text, isConflict = false) {
+      const ref = db.ref('notifications').push();
+      ref.set({
+        text,
+        user: currentUser ? fullName(currentUser) : 'Неизвестный',
+        time: new Date().toLocaleString('ru-RU'),
+        conflict: isConflict
+      });
     }
+
     function updateNotifBadge() {
-      const b = document.getElementById('notifCount');
-      b.textContent = notifStore.length ? `(${notifStore.length})` : '';
+      const arr = Array.isArray(notifStore) ? notifStore : Object.values(notifStore || {});
+      document.getElementById('notifCount').textContent = arr.length > 0 ? `(${arr.length})` : '';
     }
-    function isHead() { return currentUser && (currentUser.role === 'Староста' || currentUser.role === 'Зам. старосты'); }
+
+    function isHead() {
+      return currentUser && (currentUser.role === 'Староста' || currentUser.role === 'Зам. старосты');
+    }
 
     // === АВТОРИЗАЦИЯ ===
     function renderAuthHints() {
       const val = document.getElementById('authInput').value.trim();
       const hint = document.getElementById('authHint');
-      const conflict = document.getElementById('authConflict');
-      hint.textContent = ''; conflict.textContent = '';
+      hint.textContent = '';
       if (!val) return;
-      const matches = students.filter(s => fullName(s).toLowerCase().includes(val.toLowerCase()) || s.last.toLowerCase().includes(val.toLowerCase()));
-      if (!matches.length) hint.textContent = 'Такого студента нет в списке.';
-      else if (matches.length <= 5) hint.innerHTML = 'Варианты: ' + matches.map(s => `<b>${fullName(s)}</b>`).join('; ');
-      else hint.textContent = `Найдено ${matches.length} совпадений — уточните.`;
+      const matches = students.filter(s =>
+        fullName(s).toLowerCase().includes(val.toLowerCase()) ||
+        s.last.toLowerCase().includes(val.toLowerCase())
+      );
+      if (matches.length === 0) hint.textContent = 'Такого студента нет в списке группы.';
+      else if (matches.length <= 5) hint.innerHTML = 'Возможные варианты: ' + matches.map(s => `<b>${fullName(s)}</b>`).join('; ');
+      else hint.textContent = `Найдено ${matches.length} совпадений — уточните фамилию и имя.`;
     }
+
     function confirmUser() {
       const val = document.getElementById('authInput').value.trim();
       const conflictEl = document.getElementById('authConflict');
       conflictEl.textContent = '';
       if (!val) { conflictEl.textContent = 'Введите ФИО.'; return; }
+
       const found = students.find(s => fullName(s).toLowerCase() === val.toLowerCase());
-      if (!found) { conflictEl.textContent = 'Введите полное ФИО точно как в списке.'; return; }
-      if (bindStore[found.n] && bindStore[found.n] !== deviceId) {
-        pushNotif(`ПОПЫТКА ВХОДА ПОД ЧУЖИМ ФИО: ${fullName(found)}`);
-        conflictEl.textContent = 'Это ФИО уже занято другим устройством. Обратитесь к старосте.';
-        return;
-      }
-      bindStore[found.n] = deviceId;
-      currentUser = found;
-      localStorage.setItem('em25_current_user', JSON.stringify(currentUser));
-      saveAll();
-      document.getElementById('authOverlay').classList.add('hidden');
-      updateUserUI();
+      if (!found) { conflictEl.textContent = 'Введите полное ФИО точно как в списке (например: Белов Денис Игоревич).'; return; }
+
+      db.ref('bindings/' + found.n).once('value').then(snap => {
+        const owner = snap.val();
+        if (owner && owner !== deviceId) {
+          pushNotif(`ПОПЫТКА ВХОДА ПОД ЧУЖИМ ФИО: ${fullName(found)} (устройство ${deviceId.slice(0,8)}...)`, true);
+          conflictEl.textContent = 'Это ФИО уже занято другим устройством. Обратитесь к старосте, чтобы он сбросил привязку.';
+          return;
+        }
+        db.ref('bindings/' + found.n).set(deviceId);
+        currentUser = found;
+        localStorage.setItem('em25_current_user', JSON.stringify(currentUser));
+        document.getElementById('authOverlay').classList.add('hidden');
+        updateUserUI();
+      });
     }
+
     function logout() {
       currentUser = null;
       localStorage.removeItem('em25_current_user');
@@ -808,6 +859,7 @@
       document.getElementById('authConflict').textContent = '';
       updateUserUI();
     }
+
     function updateUserUI() {
       const box = document.getElementById('userBox');
       const label = document.getElementById('userLabel');
@@ -830,22 +882,30 @@
       document.getElementById('weekLabel').textContent = week.label;
       document.getElementById('prevWeek').disabled = currentWeek === 0;
       document.getElementById('nextWeek').disabled = currentWeek === weeks.length - 1;
+
       const head = document.getElementById('schedule-head');
       head.innerHTML = `<th>№</th><th>Время</th>` + days.map(d => `<th>${formatShort(d)}</th>`).join('');
+
       const tbody = document.getElementById('schedule-body');
       tbody.innerHTML = '';
+
       slots.forEach(slot => {
         const tr = document.createElement('tr');
         const tdNum = document.createElement('td'); tdNum.className = 'col-num'; tdNum.textContent = slot.num; tr.appendChild(tdNum);
         const tdTime = document.createElement('td'); tdTime.className = 'col-time'; tdTime.textContent = slot.time; tr.appendChild(tdTime);
+
         days.forEach(dateIso => {
           const td = document.createElement('td'); td.className = 'col-day';
           const l = (scheduleData[dateIso] || {})[slot.num];
+
           if (l) {
             const key = getSubjectKey(l.title);
-            const activeTasks = (tasksStore[key] || []).filter(t => !t.done).length;
-            const annCount = (annStore[key] || []).length;
+            const tasksArr = tasksStore[key] ? Object.values(tasksStore[key]) : [];
+            const activeTasks = tasksArr.filter(t => !t.done).length;
+            const annArr = annStore[key] ? Object.values(annStore[key]) : [];
+            const annCount = annArr.length;
             const absence = absenceStore[dateIso + '|' + slot.num] || null;
+
             let absenceHtml = '';
             if (absence) {
               if (absence.type === 'late') {
@@ -855,6 +915,7 @@
                 absenceHtml = `<div class="absence-tag skip">🚫 Не приду${absence.reason !== 'Без причины' ? ' · ' + absence.reason : ''}</div>`;
               }
             }
+
             td.innerHTML = `
               <div class="lesson-card" onclick='openModal(${JSON.stringify(l)}, "${dateIso}", ${slot.num})'>
                 <div class="lesson-title">${l.title}</div>
@@ -863,20 +924,25 @@
                   ${l.room ? `<span class="pill ${l.online ? 'online' : ''}">${l.online ? '🌐 Online' : '🚪 ' + l.room}</span>` : ''}
                 </div>
                 ${l.note ? `<div class="transfer-note">${l.note}</div>` : ''}
-                ${activeTasks > 0 ? `<div class="pill" style="background:var(--danger-soft);border-color:var(--danger);color:var(--danger);width:max-content;">📌 Заданий: ${activeTasks}</div>` : ''}
-                ${annCount > 0 ? `<div class="pill" style="background:#e0f2fe;border-color:#7dd3fc;color:#075985;width:max-content;">📢 Объявлений: ${annCount}</div>` : ''}
+                ${activeTasks > 0 ? `<div class="pill tasks">📌 Заданий: ${activeTasks}</div>` : ''}
+                ${annCount > 0 ? `<div class="pill ann">📢 Объявлений: ${annCount}</div>` : ''}
                 ${absenceHtml}
-              </div>`;
-          } else td.innerHTML = `<div class="empty-cell">—</div>`;
+              </div>
+            `;
+          } else {
+            td.innerHTML = `<div class="empty-cell">—</div>`;
+          }
           tr.appendChild(td);
         });
         tbody.appendChild(tr);
       });
     }
+
     function changeWeek(d) {
       const next = currentWeek + d;
       if (next < 0 || next >= weeks.length) return;
-      currentWeek = next; renderWeek();
+      currentWeek = next;
+      renderWeek();
     }
 
     // === МОДАЛКА ===
@@ -885,116 +951,152 @@
       activeLessonMeta = { ...lesson, dateIso, slotNum };
       document.getElementById('modalTitle').textContent = lesson.title;
       document.getElementById('modalSubtitle').textContent = formatShort(dateIso);
+
       let info = '';
       if (lesson.teacher) info += `<div>👤 ${lesson.teacher}</div>`;
       if (lesson.room) info += `<div>${lesson.online ? '🌐 Online' : '🚪 Ауд. ' + lesson.room}</div>`;
-      if (lesson.note) info += `<div style="color:var(--danger);font-weight:700;">${lesson.note}</div>`;
+      if (lesson.note) info += `<div style="color:#dc2626;font-weight:700;">${lesson.note}</div>`;
       document.getElementById('modalLessonInfo').innerHTML = info || '<div>Информация о паре</div>';
-      renderModalTasks(); renderModalAnn(); updateReasonOptions(); renderModalAbsence();
+
+      renderModalTasks();
+      renderModalAnn();
+      updateReasonOptions();
+      renderModalAbsence();
+
       document.querySelectorAll('.modal-tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
       document.querySelectorAll('.modal-tab-panel').forEach((p, i) => p.classList.toggle('active', i === 0));
       document.getElementById('modalOverlay').classList.add('open');
     }
-    function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); renderWeek(); }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      renderWeek();
+    }
+
     function switchModalTab(name, btn) {
       document.querySelectorAll('.modal-tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.modal-tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('m-' + name).classList.add('active');
     }
+
     function renderModalTasks() {
       const list = document.getElementById('taskList');
       list.innerHTML = '';
-      const arr = tasksStore[activeSubjectKey] || [];
-      if (!arr.length) { list.innerHTML = '<div class="modal-empty">Заданий пока нет</div>'; return; }
-      arr.forEach((t, i) => {
+      const raw = tasksStore[activeSubjectKey] || {};
+      const arr = Object.entries(raw);
+      if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Заданий пока нет</div>'; return; }
+      arr.forEach(([id, t]) => {
         const li = document.createElement('li');
         li.className = t.done ? 'done' : '';
-        li.innerHTML = `<div class="checkbox ${t.done ? 'checked' : ''}" onclick="toggleTask(${i})">${t.done ? '✓' : ''}</div>
+        li.innerHTML = `
+          <div class="checkbox ${t.done ? 'checked' : ''}" onclick="toggleTask('${id}')">${t.done ? '✓' : ''}</div>
           <div class="task-text">${t.text}</div>
-          <button class="item-del" onclick="deleteTask(${i})">✕</button>`;
+          <button class="item-del" onclick="deleteTask('${id}')">✕</button>
+        `;
         list.appendChild(li);
       });
     }
+
     function addTask() {
       if (!currentUser) return;
-      const inp = document.getElementById('taskInput'); const text = inp.value.trim();
+      const inp = document.getElementById('taskInput');
+      const text = inp.value.trim();
       if (!text || !activeSubjectKey) return;
-      if (!tasksStore[activeSubjectKey]) tasksStore[activeSubjectKey] = [];
-      tasksStore[activeSubjectKey].push({ text, done: false });
+      db.ref('tasks/' + activeSubjectKey).push({ text, done: false });
       pushNotif(`Добавлено задание по «${activeSubjectKey}»: ${text}`);
-      saveAll(); inp.value = ''; renderModalTasks(); renderWeek();
+      inp.value = '';
     }
-    function toggleTask(i) {
-      tasksStore[activeSubjectKey][i].done = !tasksStore[activeSubjectKey][i].done;
-      saveAll(); renderModalTasks(); renderWeek();
+
+    function toggleTask(id) {
+      const ref = db.ref('tasks/' + activeSubjectKey + '/' + id + '/done');
+      ref.once('value').then(snap => ref.set(!snap.val()));
     }
-    function deleteTask(i) {
-      tasksStore[activeSubjectKey].splice(i, 1);
-      saveAll(); renderModalTasks(); renderWeek();
+
+    function deleteTask(id) {
+      db.ref('tasks/' + activeSubjectKey + '/' + id).remove();
     }
+
     function renderModalAnn() {
-      const list = document.getElementById('annList'); list.innerHTML = '';
-      const arr = annStore[activeSubjectKey] || [];
-      if (!arr.length) { list.innerHTML = '<div class="modal-empty">Объявлений нет</div>'; return; }
-      arr.forEach((a, i) => {
+      const list = document.getElementById('annList');
+      list.innerHTML = '';
+      const raw = annStore[activeSubjectKey] || {};
+      const arr = Object.entries(raw);
+      if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Объявлений нет</div>'; return; }
+      arr.forEach(([id, a]) => {
         const li = document.createElement('li');
-        li.innerHTML = `<div class="task-text">📢 ${a.text}</div><button class="item-del" onclick="deleteAnn(${i})">✕</button>`;
+        li.innerHTML = `<div class="task-text">📢 ${a.text}</div><button class="item-del" onclick="deleteAnn('${id}')">✕</button>`;
         list.appendChild(li);
       });
     }
+
     function addAnn() {
       if (!currentUser) return;
-      const inp = document.getElementById('annInput'); const text = inp.value.trim();
+      const inp = document.getElementById('annInput');
+      const text = inp.value.trim();
       if (!text || !activeSubjectKey) return;
-      if (!annStore[activeSubjectKey]) annStore[activeSubjectKey] = [];
-      annStore[activeSubjectKey].push({ text });
+      db.ref('announcements/' + activeSubjectKey).push({ text });
       pushNotif(`Новое объявление по «${activeSubjectKey}»: ${text}`);
-      saveAll(); inp.value = ''; renderModalAnn(); renderWeek();
+      inp.value = '';
     }
-    function deleteAnn(i) {
-      annStore[activeSubjectKey].splice(i, 1);
-      saveAll(); renderModalAnn(); renderWeek();
+
+    function deleteAnn(id) {
+      db.ref('announcements/' + activeSubjectKey + '/' + id).remove();
     }
+
     function updateReasonOptions() {
       const type = document.getElementById('absenceType').value;
       const select = document.getElementById('absenceReason');
       const timeSelect = document.getElementById('absenceTime');
+
       const skipReasons = ['Без причины', 'Плохое самочувствие', 'Запись к врачу', 'Работа', 'Семейные обстоятельства'];
-      const lateReasons = [...skipReasons, 'Пробки / дороги'];
+      const lateReasons = ['Без причины', 'Плохое самочувствие', 'Запись к врачу', 'Работа', 'Семейные обстоятельства', 'Пробки / дороги'];
       const reasons = type === 'late' ? lateReasons : skipReasons;
       select.innerHTML = reasons.map(r => `<option value="${r}">${r}</option>`).join('');
       timeSelect.disabled = type === 'skip';
       document.getElementById('absenceCustomTime').disabled = type === 'skip';
     }
+
     function renderModalAbsence() {
-      const list = document.getElementById('absenceList'); list.innerHTML = '';
+      const list = document.getElementById('absenceList');
+      list.innerHTML = '';
       if (!activeLessonMeta) return;
       const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
       const a = absenceStore[key];
       if (!a) { list.innerHTML = '<div class="modal-empty">Отметок нет</div>'; return; }
       const timeText = a.type === 'late' ? (a.time === 'Своё время' ? a.customTime : a.time) : '';
       const li = document.createElement('li');
-      li.innerHTML = `<div class="task-text">${a.type === 'late' ? '⏰ Опоздаю' : '🚫 Не приду'} ${timeText ? '(' + timeText + ')' : ''} · Причина: ${a.reason}${a.comment ? ' · ' + a.comment : ''}</div>
-        <button class="item-del" onclick="deleteAbsence('${key}')">✕</button>`;
+      li.innerHTML = `
+        <div class="task-text">
+          ${a.type === 'late' ? '⏰ Опоздаю' : '🚫 Не приду'} 
+          ${timeText ? '(' + timeText + ')' : ''} 
+          · Причина: ${a.reason}
+          ${a.comment ? ' · ' + a.comment : ''}
+        </div>
+        <button class="item-del" onclick="deleteAbsence('${key}')">✕</button>
+      `;
       list.appendChild(li);
     }
+
     function saveAbsence() {
       if (!currentUser || !activeLessonMeta) return;
       const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
       const type = document.getElementById('absenceType').value;
-      absenceStore[key] = {
-        type,
-        time: type === 'late' ? document.getElementById('absenceTime').value : '',
-        customTime: type === 'late' ? document.getElementById('absenceCustomTime').value.trim() : '',
-        reason: document.getElementById('absenceReason').value,
-        comment: document.getElementById('absenceComment').value.trim()
-      };
-      pushNotif(`${type === 'late' ? 'Опоздание' : 'Отсутствие'} на «${activeLessonMeta.title}» (${formatShort(activeLessonMeta.dateIso)}). Причина: ${absenceStore[key].reason}`);
-      saveAll(); renderModalAbsence(); renderWeek();
-    }
-    function deleteAbsence(key) { delete absenceStore[key]; saveAll(); renderModalAbsence(); renderWeek(); }
+      const time = type === 'late' ? document.getElementById('absenceTime').value : '';
+      const customTime = type === 'late' ? document.getElementById('absenceCustomTime').value.trim() : '';
+      const reason = document.getElementById('absenceReason').value;
+      const comment = document.getElementById('absenceComment').value.trim();
 
+      db.ref('absence/' + key).set({ type, time, customTime, reason, comment });
+      const typeText = type === 'late' ? 'Опоздание' : 'Отсутствие';
+      pushNotif(`${typeText} на «${activeLessonMeta.title}» (${formatShort(activeLessonMeta.dateIso)}). Причина: ${reason}${comment ? ', комментарий: ' + comment : ''}`);
+    }
+
+    function deleteAbsence(key) {
+      db.ref('absence/' + key).remove();
+    }
+
+    // === ВКЛАДКИ ===
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -1002,111 +1104,169 @@
       document.getElementById('tab-' + name).classList.add('active');
       if (name === 'admin') { renderNotifList(); renderUsersList(); }
     }
+
     function switchAdminTab(name, btn) {
       document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('admin-' + name).classList.add('active');
     }
-    function getVariant(s) { return s.n; }
+
+    function getVariant(student) { return student.n; }
+
     function renderStudents() {
-      document.getElementById('students-body').innerHTML = students.map(s => {
-        const rb = s.role === 'Староста' ? '<span class="role-badge role-head">Староста</span>'
-          : s.role === 'Зам. старосты' ? '<span class="role-badge role-deputy">Зам. старосты</span>' : '';
-        return `<tr><td>${s.n}</td><td>${s.code}</td><td><b>${s.last}</b> ${s.first} ${s.patronymic}${rb}</td><td><b>${getVariant(s)}</b></td><td>${s.role || '—'}</td></tr>`;
+      const tbody = document.getElementById('students-body');
+      tbody.innerHTML = students.map(s => {
+        const roleBadge = s.role === 'Староста'
+          ? '<span class="role-badge role-head">Староста</span>'
+          : s.role === 'Зам. старосты'
+            ? '<span class="role-badge role-deputy">Зам. старосты</span>'
+            : '';
+        return `
+          <tr>
+            <td>${s.n}</td>
+            <td>${s.code}</td>
+            <td><b>${s.last}</b> ${s.first} ${s.patronymic}${roleBadge}</td>
+            <td><b>${getVariant(s)}</b></td>
+            <td>${s.role || '—'}</td>
+          </tr>
+        `;
       }).join('');
     }
+
     function searchStudent() {
       const q = document.getElementById('studentSearchInput').value.trim().toLowerCase();
       const res = document.getElementById('studentResult');
       if (!q) { res.classList.remove('show'); return; }
-      const f = students.find(s => fullName(s).toLowerCase().includes(q) || s.last.toLowerCase().includes(q) || s.code.includes(q));
-      if (f) {
-        res.innerHTML = `<b>${fullName(f)}</b> ${f.role ? `<span class="role-badge ${f.role === 'Староста' ? 'role-head' : 'role-deputy'}">${f.role}</span>` : ''}<br>
-          Номер в списке: ${f.n} · Личный номер: ${f.code}<br>
-          <span style="font-size:17px;font-weight:800;color:var(--primary);">Ваш вариант: ${getVariant(f)}</span>`;
+      const found = students.find(s =>
+        fullName(s).toLowerCase().includes(q) ||
+        s.last.toLowerCase().includes(q) ||
+        s.code.includes(q)
+      );
+      if (found) {
+        res.innerHTML = `
+          <b>${fullName(found)}</b>
+          ${found.role ? `<span class="role-badge ${found.role === 'Староста' ? 'role-head' : 'role-deputy'}">${found.role}</span>` : ''}<br>
+          Номер в списке: ${found.n} · Личный номер: ${found.code}<br>
+          <span style="font-size:17px;font-weight:800;color:#1e3a8a;">Ваш вариант: ${getVariant(found)}</span>
+        `;
         res.classList.add('show');
-      } else { res.innerHTML = 'Студент не найден.'; res.classList.add('show'); }
+      } else {
+        res.innerHTML = 'Студент не найден. Проверь написание фамилии.';
+        res.classList.add('show');
+      }
     }
+
     function renderFeedback() {
-      const list = document.getElementById('feedbackList'); list.innerHTML = '';
-      if (!feedbackStore.length) { list.innerHTML = '<div class="modal-empty">Пока нет записей</div>'; return; }
-      feedbackStore.slice().reverse().forEach((f, idx) => {
-        const realIndex = feedbackStore.length - 1 - idx;
-        const agreed = currentUser && f.agreedBy && f.agreedBy.includes(currentUser.n);
-        const count = (f.agreedBy || []).length;
+      const list = document.getElementById('feedbackList');
+      list.innerHTML = '';
+      const arr = Object.entries(feedbackStore || {});
+      if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Пока нет записей</div>'; return; }
+      arr.reverse().forEach(([id, f]) => {
+        const agreed = currentUser && f.agreedBy && f.agreedBy[currentUser.n];
+        const count = f.agreedBy ? Object.keys(f.agreedBy).length : 0;
         const li = document.createElement('li');
         li.className = 'complaint-item';
         li.innerHTML = `
           <span class="complaint-type type-${f.type}">${f.type.toUpperCase()}</span>
-          ${f.author ? `<b>${f.author}</b> · ` : ''}
+          ${f.author ? `<span style="font-weight:700;">${f.author}</span> · ` : ''}
           <span>${f.text}</span>
-          <button class="agree-btn ${agreed ? 'active' : ''}" onclick="toggleAgree(${realIndex})" ${agreed ? 'disabled' : ''}>👍 Согласен (${count})</button>
-          ${isHead() ? `<button class="item-del" onclick="deleteFeedback(${realIndex})">✕</button>` : ''}`;
+          <button class="agree-btn ${agreed ? 'active' : ''}" onclick="toggleAgree('${id}')" ${agreed ? 'disabled' : ''}>
+            👍 Согласен (${count})
+          </button>
+          ${isHead() ? `<button class="item-del" style="float:right;" onclick="deleteFeedback('${id}')">✕</button>` : ''}
+        `;
         list.appendChild(li);
       });
     }
+
     function addFeedback() {
-      if (!currentUser) { alert('Сначала войдите'); return; }
+      if (!currentUser) { alert('Сначала войдите (укажите ФИО)'); return; }
       const type = document.getElementById('feedbackType').value;
+      const author = fullName(currentUser);
       const text = document.getElementById('feedbackText').value.trim();
       if (!text) return;
-      feedbackStore.push({ type, author: fullName(currentUser), text, agreedBy: [] });
-      pushNotif(`Новая запись (${type}) от ${fullName(currentUser)}: ${text}`);
-      saveAll(); document.getElementById('feedbackText').value = ''; renderFeedback();
+      db.ref('feedback').push({ type, author, text, agreedBy: {} });
+      pushNotif(`Новая запись (${type}) от ${author}: ${text}`);
+      document.getElementById('feedbackText').value = '';
     }
-    function toggleAgree(i) {
-      if (!currentUser) return;
-      const f = feedbackStore[i];
-      if (!f.agreedBy) f.agreedBy = [];
-      if (f.agreedBy.includes(currentUser.n)) return;
-      f.agreedBy.push(currentUser.n);
-      pushNotif(`${fullName(currentUser)} согласился с записью: ${f.text}`);
-      saveAll(); renderFeedback();
-    }
-    function deleteFeedback(i) { if (!isHead()) return; feedbackStore.splice(i, 1); saveAll(); renderFeedback(); }
 
+    function toggleAgree(id) {
+      if (!currentUser) return;
+      const ref = db.ref('feedback/' + id + '/agreedBy/' + currentUser.n);
+      ref.once('value').then(snap => {
+        if (snap.val()) return;
+        ref.set(true);
+        db.ref('feedback/' + id).once('value').then(s => {
+          const f = s.val();
+          pushNotif(`${fullName(currentUser)} согласился с записью: ${f.text}`);
+        });
+      });
+    }
+
+    function deleteFeedback(id) {
+      if (!isHead()) return;
+      db.ref('feedback/' + id).remove();
+    }
+
+    // === АДМИН ===
     function renderNotifList() {
-      const list = document.getElementById('notifList'); list.innerHTML = '';
-      if (!notifStore.length) { list.innerHTML = '<div class="modal-empty">Уведомлений пока нет</div>'; return; }
-      notifStore.slice().reverse().forEach(n => {
+      const list = document.getElementById('notifList');
+      list.innerHTML = '';
+      const arr = Object.entries(notifStore || {});
+      if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Уведомлений пока нет</div>'; return; }
+      arr.reverse().forEach(([id, n]) => {
         const li = document.createElement('li');
-        li.className = 'notif-item';
+        li.className = 'notif-item' + (n.conflict ? ' conflict' : '');
         li.innerHTML = `<div><b>${n.user}</b>: ${n.text}</div><div class="notif-time">${n.time}</div>`;
         list.appendChild(li);
       });
     }
+
     function renderUsersList() {
-      const list = document.getElementById('usersList'); list.innerHTML = '';
-      const entries = Object.entries(bindStore);
-      if (!entries.length) { list.innerHTML = '<div class="modal-empty">Пока никто не закреплён</div>'; return; }
-      entries.forEach(([nStr, dev]) => {
+      const list = document.getElementById('usersList');
+      list.innerHTML = '';
+      const arr = Object.entries(bindStore || {});
+      if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Пока никто не закреплён</div>'; return; }
+      arr.forEach(([nStr, dev]) => {
         const student = students.find(s => s.n === Number(nStr));
         if (!student) return;
         const li = document.createElement('li');
         li.className = 'notif-item';
-        li.innerHTML = `<div><b>${fullName(student)}</b> ${student.role ? `(${student.role})` : ''}<br>
-          <span style="font-size:11.5px;color:var(--muted);">Устройство: ${dev.slice(0,8)}...</span></div>
-          <button class="btn-primary" style="background:var(--danger); padding:6px 12px; font-size:12px;" onclick="resetBinding(${student.n})">Сбросить</button>`;
+        li.innerHTML = `
+          <div>
+            <b>${fullName(student)}</b> ${student.role ? `(${student.role})` : ''}<br>
+            <span style="font-size:11px;color:var(--muted);">Устройство: ${String(dev).slice(0, 8)}...</span>
+          </div>
+          <button class="btn-primary" style="padding:6px 10px; font-size:12px; background:linear-gradient(135deg,#dc2626,#b91c1c);" onclick="resetBinding(${student.n})">Сбросить привязку</button>
+        `;
         list.appendChild(li);
       });
     }
+
     function resetBinding(n) {
       if (!isHead()) return;
-      delete bindStore[n]; saveAll();
-      pushNotif(`Староста сбросил привязку ФИО №${n}`);
-      renderUsersList(); renderNotifList();
+      db.ref('bindings/' + n).remove();
+      pushNotif(`Староста сбросил привязку ФИО для №${n}`);
     }
 
+    // === СТАРТ ===
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
-    if (savedUser) {
-      currentUser = savedUser;
-      if (!bindStore[currentUser.n]) { bindStore[currentUser.n] = deviceId; saveAll(); }
+
+    const saved = JSON.parse(localStorage.getItem('em25_current_user') || 'null');
+    if (saved) {
+      currentUser = saved;
       document.getElementById('authOverlay').classList.add('hidden');
     } else {
       document.getElementById('authOverlay').classList.remove('hidden');
     }
-    updateUserUI(); renderWeek(); renderStudents(); renderFeedback(); renderNotifList(); renderUsersList();
+
+    updateUserUI();
+    renderWeek();
+    renderStudents();
+    renderFeedback();
+    renderNotifList();
+    renderUsersList();
   </script>
 </body>
 </html>
