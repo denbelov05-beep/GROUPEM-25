@@ -19,14 +19,10 @@
       --green-text: #065f46;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
-      --warning: #d97706;
-      --warning-soft: #fef3c7;
       --radius: 14px;
       --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       padding: 24px 16px 64px;
@@ -35,15 +31,8 @@
       color: var(--text);
       line-height: 1.45;
     }
+    .page { max-width: 1240px; margin: 0 auto; display: grid; gap: 24px; }
 
-    .page {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: grid;
-      gap: 24px;
-    }
-
-    /* Шапка */
     header {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
@@ -56,16 +45,8 @@
       align-items: center;
       gap: 16px;
     }
-    header h1 {
-      margin: 0;
-      font-size: 26px;
-      letter-spacing: 0.5px;
-    }
-    header p {
-      margin: 6px 0 0;
-      opacity: 0.85;
-      font-size: 14px;
-    }
+    header h1 { margin: 0; font-size: 26px; }
+    header p { margin: 6px 0 0; opacity: 0.85; font-size: 14px; }
     .header-badge {
       background: rgba(255,255,255,0.15);
       border: 1px solid rgba(255,255,255,0.3);
@@ -73,36 +54,60 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      white-space: nowrap;
     }
 
-    /* Карточка секции */
     .card {
       background: var(--surface);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
       padding: 24px;
     }
-    .card h2 {
-      margin: 0 0 18px;
-      font-size: 19px;
+    .card h2 { margin: 0 0 18px; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+
+    /* Переключатель недель */
+    .week-nav {
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .week-nav button {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s;
+    }
+    .week-nav button:hover:not(:disabled) {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+    .week-nav button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+    .week-label {
+      font-weight: 700;
+      font-size: 16px;
+      min-width: 220px;
+      text-align: center;
     }
 
-    /* Таблица расписания */
+    /* Таблица */
     .table-wrap {
       overflow-x: auto;
       border-radius: 10px;
       border: 1px solid var(--border);
     }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 820px;
-      font-size: 13px;
-    }
+    table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px; }
     thead th {
       background: var(--surface-2);
       color: var(--muted);
@@ -141,11 +146,8 @@
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
     }
-    .col-day {
-      min-width: 150px;
-    }
+    .col-day { min-width: 150px; }
 
-    /* Ячейка с парой */
     .lesson-card {
       background: var(--green-bg);
       border: 1px solid var(--green-border);
@@ -155,18 +157,8 @@
       color: var(--green-text);
       display: grid;
       gap: 3px;
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .lesson-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.15);
-    }
-    .lesson-title {
-      font-weight: 700;
-      font-size: 12.5px;
-      line-height: 1.25;
-      color: #064e3b;
-    }
+    .lesson-title { font-weight: 700; font-size: 12.5px; color: #064e3b; }
     .lesson-meta {
       font-size: 11.5px;
       color: #374151;
@@ -186,13 +178,8 @@
       background: #fff;
       border: 1px solid var(--green-border);
       color: var(--green-text);
-      white-space: nowrap;
     }
-    .pill.online {
-      background: #e0f2fe;
-      border-color: #7dd3fc;
-      color: #075985;
-    }
+    .pill.online { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
     .transfer-note {
       margin-top: 2px;
       font-size: 10.5px;
@@ -203,16 +190,8 @@
       padding: 2px 6px;
       display: inline-block;
     }
+    .empty-cell { color: #d1d5db; text-align: center; font-size: 12px; padding: 10px 4px; }
 
-    /* Пустая ячейка */
-    .empty-cell {
-      color: #d1d5db;
-      text-align: center;
-      font-size: 12px;
-      padding: 10px 4px;
-    }
-
-    /* Легенда */
     .legend {
       margin-top: 16px;
       display: flex;
@@ -221,43 +200,21 @@
       font-size: 12px;
       color: var(--muted);
     }
-    .legend span {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 3px;
-      display: inline-block;
-    }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; }
 
     /* Задачи */
-    .task-form {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .task-form input[type="text"] {
-      flex: 1;
-      min-width: 220px;
-    }
-    input, select {
+    .task-form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .task-form input[type="text"] { flex: 1; min-width: 220px; }
+    input {
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid var(--border);
       font-size: 14px;
       background: #fff;
-      color: var(--text);
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
     button {
       padding: 10px 16px;
       border-radius: 8px;
@@ -267,17 +224,9 @@
       cursor: pointer;
       background: var(--primary);
       color: #fff;
-      transition: background 0.15s;
     }
     button:hover { background: #1d4ed8; }
-
-    /* Фильтры задач */
-    .filters {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
+    .filters { display: flex; gap: 8px; margin-bottom: 14px; }
     .filter-btn {
       background: var(--surface-2);
       color: var(--muted);
@@ -285,20 +234,8 @@
       padding: 6px 12px;
       font-size: 12.5px;
     }
-    .filter-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: #93c5fd;
-    }
-
-    /* Список задач */
-    .task-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 8px;
-    }
+    .filter-btn.active { background: var(--primary-soft); color: var(--primary); border-color: #93c5fd; }
+    .task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
     .task-item {
       display: flex;
       align-items: center;
@@ -307,12 +244,9 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       background: var(--surface-2);
-      transition: background 0.15s;
     }
-    .task-item:hover { background: #f3f4f6; }
     .task-item.done { opacity: 0.6; }
     .task-item.done .task-name { text-decoration: line-through; }
-
     .checkbox {
       width: 20px;
       height: 20px;
@@ -321,79 +255,45 @@
       display: grid;
       place-items: center;
       cursor: pointer;
-      flex-shrink: 0;
       background: #fff;
-      transition: all 0.15s;
     }
-    .checkbox.checked {
-      background: #10b981;
-      border-color: #10b981;
-      color: #fff;
-    }
+    .checkbox.checked { background: #10b981; border-color: #10b981; color: #fff; }
     .task-info { flex: 1; }
     .task-name { font-weight: 600; font-size: 14px; }
-    .task-date {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-    .task-delete {
-      background: transparent;
-      color: #9ca3af;
-      padding: 6px 8px;
-      font-size: 16px;
-    }
-    .task-delete:hover {
-      color: var(--danger);
-      background: var(--danger-soft);
-    }
-
-    .empty-state {
-      text-align: center;
-      color: var(--muted);
-      padding: 24px 8px;
-      font-size: 14px;
-    }
-
-    @media (max-width: 640px) {
-      header { padding: 20px; }
-      header h1 { font-size: 20px; }
-      .card { padding: 16px; }
-    }
+    .task-date { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .task-delete { background: transparent; color: #9ca3af; padding: 6px 8px; font-size: 16px; }
+    .task-delete:hover { color: var(--danger); background: var(--danger-soft); }
+    .empty-state { text-align: center; color: var(--muted); padding: 24px; }
   </style>
 </head>
 <body>
   <div class="page">
-
-    <!-- Шапка -->
     <header>
       <div>
         <h1>ЭМ-25 ИУП</h1>
         <p>Расписание занятий и список долгов / заданий</p>
       </div>
-      <div class="header-badge">Декабрь 2026</div>
+      <div class="header-badge" id="monthBadge">Декабрь 2026</div>
     </header>
 
-    <!-- Расписание -->
     <section class="card">
       <h2>📅 Расписание занятий</h2>
+
+      <div class="week-nav">
+        <button id="prevWeek" onclick="changeWeek(-1)" title="Предыдущая неделя">◀</button>
+        <div class="week-label" id="weekLabel"></div>
+        <button id="nextWeek" onclick="changeWeek(1)" title="Следующая неделя">▶</button>
+      </div>
+
       <div class="table-wrap">
         <table>
           <thead>
-            <tr>
-              <th>№</th>
-              <th>Время</th>
-              <th>Вт, 15.12</th>
-              <th>Ср, 16.12</th>
-              <th>Чт, 17.12</th>
-              <th>Пт, 18.12</th>
-              <th>Сб, 19.12</th>
-              <th>Вс, 20.12</th>
-            </tr>
+            <tr id="schedule-head"></tr>
           </thead>
           <tbody id="schedule-body"></tbody>
         </table>
       </div>
+
       <div class="legend">
         <span><i class="dot" style="background:#10b981"></i> Пара</span>
         <span><i class="dot" style="background:#7dd3fc"></i> Online</span>
@@ -401,28 +301,23 @@
       </div>
     </section>
 
-    <!-- Долги и задания -->
     <section class="card">
       <h2>📝 Долги и задания</h2>
       <div class="task-form">
         <input type="text" id="taskInput" placeholder="Что сдать? Например: Лаба по механике">
-        <input type="date" id="taskDate" title="Дедлайн">
+        <input type="date" id="taskDate">
         <button onclick="addTask()">Добавить</button>
       </div>
-
       <div class="filters">
         <button class="filter-btn active" onclick="setFilter('all', this)">Все</button>
         <button class="filter-btn" onclick="setFilter('active', this)">Активные</button>
         <button class="filter-btn" onclick="setFilter('done', this)">Выполненные</button>
       </div>
-
       <ul class="task-list" id="taskList"></ul>
     </section>
-
   </div>
 
   <script>
-    // Слоты времени
     const slots = [
       { num: 1, time: "08:30–10:05" },
       { num: 2, time: "10:25–12:00" },
@@ -432,79 +327,138 @@
       { num: 6, time: "17:30–19:00" }
     ];
 
-    // Расписание (только ЭМ-25 ИУП)
-    const days = [
-      {
-        label: "Вт, 15.12",
-        lessons: {
-          6: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 17.12.2026", transfer: true }
-        }
+    // Расписание по датам (ключ — YYYY-MM-DD)
+    const scheduleData = {
+      // Неделя 15.12 – 20.12
+      "2026-12-15": {
+        6: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 17.12.2026", transfer: true }
       },
-      {
-        label: "Ср, 16.12",
-        lessons: {
-          1: { title: "Учебная практика", room: "ул. Ульянова, 10" },
-          2: { title: "Учебная практика", room: "ул. Ульянова, 10" },
-          6: { title: "Механика (Практ.)", teacher: "Лазуткина Н. А.", room: "Online", online: true }
-        }
+      "2026-12-16": {
+        1: { title: "Учебная практика", room: "ул. Ульянова, 10" },
+        2: { title: "Учебная практика", room: "ул. Ульянова, 10" },
+        6: { title: "Механика (Практ.)", teacher: "Лазуткина Н. А.", room: "Online", online: true }
       },
-      {
-        label: "Чт, 17.12",
-        lessons: {
-          6: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", room: "12", note: "ПЕРЕНОС с 15.12.2026", transfer: true }
-        }
+      "2026-12-17": {
+        6: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", room: "12", note: "ПЕРЕНОС с 15.12.2026", transfer: true }
       },
-      { label: "Пт, 18.12", lessons: {} },
-      {
-        label: "Сб, 19.12",
-        lessons: {
-          1: { title: "Материаловедение (Лекц.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 27.12.2026", transfer: true },
-          2: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 27.12.2026", transfer: true }
-        }
+      "2026-12-19": {
+        1: { title: "Материаловедение (Лекц.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 27.12.2026", transfer: true },
+        2: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 27.12.2026", transfer: true }
       },
-      { label: "Вс, 20.12", lessons: {} }
+
+      // Неделя 22.12 – 27.12
+      "2026-12-24": {
+        5: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", room: "12" }
+      },
+      "2026-12-25": {}, // у ЭМ-25 пар нет
+      "2026-12-26": {
+        1: { title: "Механика (Практ.)", teacher: "Лазуткина Н. А.", room: "Online", online: true },
+        2: { title: "Механика (Практ.)", teacher: "Лазуткина Н. А.", room: "Online", online: true }
+      },
+      "2026-12-27": {
+        1: { title: "Материаловедение (Лекц.)", teacher: "Коновалова К. А.", room: "12", note: "ПЕРЕНОС с 19.12.2026", transfer: true },
+        2: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", room: "12", note: "ПЕРЕНОС с 19.12.2026", transfer: true }
+      }
+    };
+
+    // Список недель (начало недели — понедельник или вторник, тут понедельник)
+    const weeks = [
+      { start: "2026-12-14", end: "2026-12-20", label: "15.12 – 20.12.2026" },
+      { start: "2026-12-21", end: "2026-12-27", label: "22.12 – 27.12.2026" }
     ];
 
-    const tbody = document.getElementById('schedule-body');
+    let currentWeek = 0;
 
-    slots.forEach(slot => {
-      const tr = document.createElement('tr');
+    function formatShort(iso) {
+      const [y, m, d] = iso.split('-');
+      const date = new Date(y, m - 1, d);
+      const days = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+      return `${days[date.getDay()]}, ${d}.${m}`;
+    }
 
-      const tdNum = document.createElement('td');
-      tdNum.className = 'col-num';
-      tdNum.textContent = slot.num;
-      tr.appendChild(tdNum);
+    function getDaysOfWeek(startIso, endIso) {
+      const [sy, sm, sd] = startIso.split('-').map(Number);
+      const [ey, em, ed] = endIso.split('-').map(Number);
+      const start = new Date(sy, sm - 1, sd);
+      const end = new Date(ey, em - 1, ed);
+      const days = [];
+      let cur = new Date(start);
+      while (cur <= end) {
+        const y = cur.getFullYear();
+        const m = String(cur.getMonth() + 1).padStart(2, '0');
+        const d = String(cur.getDate()).padStart(2, '0');
+        days.push(`${y}-${m}-${d}`);
+        cur.setDate(cur.getDate() + 1);
+      }
+      return days;
+    }
 
-      const tdTime = document.createElement('td');
-      tdTime.className = 'col-time';
-      tdTime.textContent = slot.time;
-      tr.appendChild(tdTime);
+    function renderWeek() {
+      const week = weeks[currentWeek];
+      const days = getDaysOfWeek(week.start, week.end);
 
-      days.forEach(day => {
-        const td = document.createElement('td');
-        td.className = 'col-day';
-        const l = day.lessons[slot.num];
+      // Заголовок недели
+      document.getElementById('weekLabel').textContent = week.label;
+      document.getElementById('monthBadge').textContent = week.label;
 
-        if (l) {
-          td.innerHTML = `
-            <div class="lesson-card">
-              <div class="lesson-title">${l.title}</div>
-              <div class="lesson-meta">
-                ${l.teacher ? `<span>👤 ${l.teacher}</span>` : ''}
-                ${l.room ? `<span class="pill ${l.online ? 'online' : ''}">${l.online ? '🌐 Online' : '🚪 ' + l.room}</span>` : ''}
+      // Кнопки
+      document.getElementById('prevWeek').disabled = currentWeek === 0;
+      document.getElementById('nextWeek').disabled = currentWeek === weeks.length - 1;
+
+      // Шапка таблицы
+      const head = document.getElementById('schedule-head');
+      head.innerHTML = `<th>№</th><th>Время</th>` + days.map(d => `<th>${formatShort(d)}</th>`).join('');
+
+      // Тело
+      const tbody = document.getElementById('schedule-body');
+      tbody.innerHTML = '';
+
+      slots.forEach(slot => {
+        const tr = document.createElement('tr');
+
+        const tdNum = document.createElement('td');
+        tdNum.className = 'col-num';
+        tdNum.textContent = slot.num;
+        tr.appendChild(tdNum);
+
+        const tdTime = document.createElement('td');
+        tdTime.className = 'col-time';
+        tdTime.textContent = slot.time;
+        tr.appendChild(tdTime);
+
+        days.forEach(dateIso => {
+          const td = document.createElement('td');
+          td.className = 'col-day';
+          const dayLessons = scheduleData[dateIso] || {};
+          const l = dayLessons[slot.num];
+
+          if (l) {
+            td.innerHTML = `
+              <div class="lesson-card">
+                <div class="lesson-title">${l.title}</div>
+                <div class="lesson-meta">
+                  ${l.teacher ? `<span>👤 ${l.teacher}</span>` : ''}
+                  ${l.room ? `<span class="pill ${l.online ? 'online' : ''}">${l.online ? '🌐 Online' : '🚪 ' + l.room}</span>` : ''}
+                </div>
+                ${l.note ? `<div class="transfer-note">${l.note}</div>` : ''}
               </div>
-              ${l.note ? `<div class="transfer-note">${l.note}</div>` : ''}
-            </div>
-          `;
-        } else {
-          td.innerHTML = `<div class="empty-cell">—</div>`;
-        }
+            `;
+          } else {
+            td.innerHTML = `<div class="empty-cell">—</div>`;
+          }
+          tr.appendChild(td);
+        });
 
-        tr.appendChild(td);
+        tbody.appendChild(tr);
       });
+    }
 
-      tbody.appendChild(tr);
-    });
+    function changeWeek(delta) {
+      const next = currentWeek + delta;
+      if (next < 0 || next >= weeks.length) return;
+      currentWeek = next;
+      renderWeek();
+    }
 
     // Задачи
     let tasks = JSON.parse(localStorage.getItem('em25_tasks')) || [];
@@ -520,19 +474,16 @@
     function renderTasks() {
       const list = document.getElementById('taskList');
       list.innerHTML = '';
-
       const filtered = tasks.filter(t => {
         if (currentFilter === 'active') return !t.done;
         if (currentFilter === 'done') return t.done;
         return true;
       });
-
       if (filtered.length === 0) {
         list.innerHTML = '<div class="empty-state">Здесь пока пусто ✨</div>';
         return;
       }
-
-      filtered.forEach((task) => {
+      filtered.forEach(task => {
         const index = tasks.indexOf(task);
         const li = document.createElement('li');
         li.className = `task-item ${task.done ? 'done' : ''}`;
@@ -542,11 +493,10 @@
             <div class="task-name">${task.name}</div>
             ${task.date ? `<div class="task-date">Дедлайн: ${formatDate(task.date)}</div>` : ''}
           </div>
-          <button class="task-delete" onclick="deleteTask(${index})" title="Удалить">✕</button>
+          <button class="task-delete" onclick="deleteTask(${index})">✕</button>
         `;
         list.appendChild(li);
       });
-
       localStorage.setItem('em25_tasks', JSON.stringify(tasks));
     }
 
@@ -575,6 +525,7 @@
       return `${d}.${m}.${y}`;
     }
 
+    renderWeek();
     renderTasks();
   </script>
 </body>
