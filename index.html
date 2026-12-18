@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GROUPEM-25 — Портал группы ЭМ-25 ИУП</title>
+  <title>ЭМ-25 ИУП — Портал группы</title>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -58,41 +58,23 @@
       font-weight: 600;
     }
 
-    /* Навигация по вкладкам */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 10px 18px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
-      transition: all 0.15s;
+      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-weight: 600;
+      font-size: 14px; cursor: pointer; transition: all 0.15s;
     }
     .tab-btn:hover { background: var(--surface-2); color: var(--text); }
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
+    .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
     .tab-panel { display: none; }
     .tab-panel.active { display: grid; gap: 20px; }
 
     .card {
-      background: var(--surface);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      padding: 22px;
+      background: var(--surface); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 22px;
     }
     .card h2 { margin: 0 0 16px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
 
-    /* Навигация по неделям */
     .week-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 14px; }
     .week-nav button {
       width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
@@ -101,7 +83,6 @@
     .week-nav button:disabled { opacity: 0.35; cursor: not-allowed; }
     .week-label { font-weight: 700; font-size: 15.5px; min-width: 200px; text-align: center; }
 
-    /* Таблица */
     .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px; }
     thead th {
@@ -137,7 +118,6 @@
     .legend { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
     .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
-    /* Модальное окно */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(17,24,39,0.55); backdrop-filter: blur(3px);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
@@ -158,7 +138,6 @@
       padding: 10px 12px; font-size: 12.5px; color: #065f46; margin-bottom: 14px; display: grid; gap: 4px;
     }
 
-    /* Внутренние вкладки в модалке */
     .modal-tabs { display: flex; gap: 6px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
     .modal-tab-btn {
       padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
@@ -194,13 +173,44 @@
     .item-del:hover { color: var(--danger); }
     .modal-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 14px; }
 
-    /* Студенты */
-    .about-info { font-size: 14px; color: var(--text); line-height: 1.6; }
-    .about-info b { color: #1e3a8a; }
-    .student-search { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+    /* Красивое оформление "О группе" */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+    .about-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .about-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .about-value {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #111827;
+    }
+    .about-note {
+      margin-top: 14px;
+      padding: 10px 14px;
+      background: var(--primary-soft);
+      border-radius: 10px;
+      font-size: 13px;
+      color: #1e3a8a;
+    }
+
+    .student-search { display: flex; gap: 10px; margin: 6px 0 12px; flex-wrap: wrap; }
     .student-search input { flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 14px; }
     .student-result {
-      margin-top: 10px; padding: 14px; border-radius: 12px; background: var(--primary-soft);
+      margin-top: 6px; padding: 14px; border-radius: 12px; background: var(--primary-soft);
       border: 1px solid #93c5fd; font-size: 14px; display: none;
     }
     .student-result.show { display: block; }
@@ -208,6 +218,16 @@
     .students-table th, .students-table td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
     .students-table th { background: var(--surface-2); color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
     .students-table tr:hover { background: #f9fafb; }
+    .role-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+    .role-head { background: #dbeafe; color: #1e40af; }
+    .role-deputy { background: #dcfce7; color: #166534; }
 
     .complaint-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
     .complaint-item { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; }
@@ -221,13 +241,12 @@
   <div class="page">
     <header>
       <div>
-        <h1>GROUPEM-25</h1>
+        <h1>Добро пожаловать</h1>
         <p>ЭМ-25 ИУП · Электрометаллургия · Индивидуальный учебный план</p>
       </div>
       <div class="header-badge">ВФ НИТУ «МИСИС» · 2 курс</div>
     </header>
 
-    <!-- Вкладки -->
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('schedule', this)">📅 Расписание</button>
       <button class="tab-btn" onclick="switchTab('about', this)">👥 О группе / Студенты</button>
@@ -263,15 +282,41 @@
     <div class="tab-panel" id="tab-about">
       <section class="card">
         <h2>🎓 О группе</h2>
-        <div class="about-info">
-          <p><b>Группа:</b> ЭМ-25 ИУП (GROUPEM-25)</p>
-          <p><b>Направление:</b> 22.03.02 Металлургия</p>
-          <p><b>Кафедра:</b> ЭМ — Электрометаллургия</p>
-          <p><b>Форма обучения:</b> Очная</p>
-          <p><b>Курс:</b> Второй · <b>Квалификация:</b> Бакалавр</p>
-          <p><b>Институт:</b> Выксунский филиал НИТУ «МИСИС»</p>
-          <p><b>ИУП</b> — индивидуальный учебный план.</p>
+        <div class="about-grid">
+          <div class="about-item">
+            <div class="about-label">Группа</div>
+            <div class="about-value">ЭМ-25 ИУП</div>
+          </div>
+          <div class="about-item">
+            <div class="about-label">Направление</div>
+            <div class="about-value">22.03.02 Металлургия</div>
+          </div>
+          <div class="about-item">
+            <div class="about-label">Профиль</div>
+            <div class="about-value">Металлургия чёрных металлов</div>
+          </div>
+          <div class="about-item">
+            <div class="about-label">Кафедра</div>
+            <div class="about-value">ЭМ — Электрометаллургия</div>
+          </div>
+          <div class="about-item">
+            <div class="about-label">Форма обучения</div>
+            <div class="about-value">Очная</div>
+          </div>
+          <div class="about-item">
+            <div class="about-label">Направление подготовки</div>
+            <div class="about-value">Металлургия 22.03.02</div>
+          </div>
+          <div class="about-item">
+            <div class="about-label">Курс / квалификация</div>
+            <div class="about-value">Второй · Бакалавр</div>
+          </div>
+          <div class="about-item">
+            <div class="about-label">Институт</div>
+            <div class="about-value">Выксунский филиал НИТУ «МИСИС»</div>
+          </div>
         </div>
+        <div class="about-note">ИУП — индивидуальный учебный план.</div>
       </section>
 
       <section class="card">
@@ -280,7 +325,6 @@
           <input type="text" id="studentSearchInput" placeholder="Введите ФИО или фамилию (например: Абрамов)" oninput="searchStudent()">
         </div>
         <div class="student-result" id="studentResult"></div>
-        <p style="font-size:12px;color:var(--muted);">* Вариант привязан к порядковому номеру в списке группы. Если преподаватель выдал другую нумерацию, это можно поправить в коде.</p>
       </section>
 
       <section class="card">
@@ -288,7 +332,7 @@
         <div class="table-wrap">
           <table class="students-table">
             <thead>
-              <tr><th>№</th><th>Номер</th><th>Фамилия</th><th>Имя</th><th>Отчество</th><th>Вариант</th></tr>
+              <tr><th>№</th><th>Номер</th><th>ФИО</th><th>Вариант</th><th>Роль</th></tr>
             </thead>
             <tbody id="students-body"></tbody>
           </table>
@@ -348,7 +392,7 @@
         <ul class="modal-list" id="taskList"></ul>
       </div>
 
-      <!-- Объявления (без галочек) -->
+      <!-- Объявления -->
       <div class="modal-tab-panel" id="m-announcements">
         <div class="form-row">
           <input type="text" id="annInput" placeholder="Важное объявление по предмету..." onkeydown="if(event.key==='Enter') addAnn()">
@@ -360,7 +404,7 @@
       <!-- Опоздания / отсутствие -->
       <div class="modal-tab-panel" id="m-absence">
         <div class="form-row">
-          <select id="absenceType">
+          <select id="absenceType" onchange="updateReasonOptions()">
             <option value="late">Опоздаю</option>
             <option value="skip">Не приду</option>
           </select>
@@ -373,14 +417,7 @@
         </div>
         <div class="form-row">
           <input type="text" id="absenceCustomTime" placeholder="Своё время (например 10:30)" style="max-width:160px;">
-          <select id="absenceReason">
-            <option value="Без причины">Без причины</option>
-            <option value="Болезнь">Болезнь</option>
-            <option value="Уважительная причина">Уважительная причина</option>
-            <option value="Семейные обстоятельства">Семейные обстоятельства</option>
-            <option value="Дорога / пробки">Дорога / пробки</option>
-            <option value="Другое">Другое</option>
-          </select>
+          <select id="absenceReason"></select>
         </div>
         <div class="form-row">
           <input type="text" id="absenceComment" placeholder="Комментарий / детали (необязательно)">
@@ -436,36 +473,35 @@
       { start: "2026-12-21", end: "2026-12-27", label: "22.12 – 27.12.2026" }
     ];
 
-    // Список студентов из фото (28 чел.)
     const students = [
-      { n: 1, code: "2511214", last: "Абрамов", first: "Иван", patronymic: "Вадимович" },
-      { n: 2, code: "2500617", last: "Андриянов", first: "Никита", patronymic: "Евгеньевич" },
-      { n: 3, code: "2410889", last: "Анисимов", first: "Никита", patronymic: "Владимирович" },
-      { n: 4, code: "2504658", last: "Белов", first: "Денис", patronymic: "Игоревич" },
-      { n: 5, code: "2500354", last: "Буканов", first: "Михаил", patronymic: "Андреевич" },
-      { n: 6, code: "2503775", last: "Гурьев", first: "Иван", patronymic: "Александрович" },
-      { n: 7, code: "2506405", last: "Дулин", first: "Ян", patronymic: "Игоревич" },
-      { n: 8, code: "2509772", last: "Касаткин", first: "Дмитрий", patronymic: "Васильевич" },
-      { n: 9, code: "2505333", last: "Кожевников", first: "Руслан", patronymic: "Денисович" },
-      { n: 10, code: "2507107", last: "Козырев", first: "Иван", patronymic: "Алексеевич" },
-      { n: 11, code: "2504329", last: "Кононов", first: "Алексей", patronymic: "Васильевич" },
-      { n: 12, code: "2508280", last: "Маринин", first: "Пётр", patronymic: "Андреевич" },
-      { n: 13, code: "2500364", last: "Морозова", first: "Анастасия", patronymic: "Александровна" },
-      { n: 14, code: "2511946", last: "Николаев", first: "Александр", patronymic: "Евгеньевич" },
-      { n: 15, code: "2203278", last: "Орловская", first: "Мария", patronymic: "Алексеевна" },
-      { n: 16, code: "2506605", last: "Родионов", first: "Даниил", patronymic: "Дмитриевич" },
-      { n: 17, code: "2508207", last: "Сальников", first: "Дмитрий", patronymic: "Михайлович" },
-      { n: 18, code: "2505023", last: "Селезнёв", first: "Владислав", patronymic: "Александрович" },
-      { n: 19, code: "2408616", last: "Соколов", first: "Антон", patronymic: "Алексеевич" },
-      { n: 20, code: "2507668", last: "Стрижов", first: "Матвей", patronymic: "Павлович" },
-      { n: 21, code: "2510727", last: "Сычев", first: "Максим", patronymic: "Сергеевич" },
-      { n: 22, code: "2508595", last: "Тимохин", first: "Дмитрий", patronymic: "Александрович" },
-      { n: 23, code: "2505839", last: "Федосеев", first: "Никита", patronymic: "Андреевич" },
-      { n: 24, code: "2508554", last: "Фомичев", first: "Матвей", patronymic: "Артемович" },
-      { n: 25, code: "2401348", last: "Шабаев", first: "Константин", patronymic: "Алексеевич" },
-      { n: 26, code: "2507315", last: "Шаланов", first: "Захар", patronymic: "Николаевич" },
-      { n: 27, code: "2508451", last: "Шульпин", first: "Иван", patronymic: "Сергеевич" },
-      { n: 28, code: "2508598", last: "Юшеров", first: "Никита", patronymic: "Александрович" }
+      { n: 1, code: "2511214", last: "Абрамов", first: "Иван", patronymic: "Вадимович", role: "" },
+      { n: 2, code: "2500617", last: "Андриянов", first: "Никита", patronymic: "Евгеньевич", role: "" },
+      { n: 3, code: "2410889", last: "Анисимов", first: "Никита", patronymic: "Владимирович", role: "" },
+      { n: 4, code: "2504658", last: "Белов", first: "Денис", patronymic: "Игоревич", role: "Староста" },
+      { n: 5, code: "2500354", last: "Буканов", first: "Михаил", patronymic: "Андреевич", role: "" },
+      { n: 6, code: "2503775", last: "Гурьев", first: "Иван", patronymic: "Александрович", role: "" },
+      { n: 7, code: "2506405", last: "Дулин", first: "Ян", patronymic: "Игоревич", role: "" },
+      { n: 8, code: "2509772", last: "Касаткин", first: "Дмитрий", patronymic: "Васильевич", role: "" },
+      { n: 9, code: "2505333", last: "Кожевников", first: "Руслан", patronymic: "Денисович", role: "" },
+      { n: 10, code: "2507107", last: "Козырев", first: "Иван", patronymic: "Алексеевич", role: "" },
+      { n: 11, code: "2504329", last: "Кононов", first: "Алексей", patronymic: "Васильевич", role: "" },
+      { n: 12, code: "2508280", last: "Маринин", first: "Пётр", patronymic: "Андреевич", role: "" },
+      { n: 13, code: "2500364", last: "Морозова", first: "Анастасия", patronymic: "Александровна", role: "" },
+      { n: 14, code: "2511946", last: "Николаев", first: "Александр", patronymic: "Евгеньевич", role: "" },
+      { n: 15, code: "2203278", last: "Орловская", first: "Мария", patronymic: "Алексеевна", role: "" },
+      { n: 16, code: "2506605", last: "Родионов", first: "Даниил", patronymic: "Дмитриевич", role: "" },
+      { n: 17, code: "2508207", last: "Сальников", first: "Дмитрий", patronymic: "Михайлович", role: "" },
+      { n: 18, code: "2505023", last: "Селезнёв", first: "Владислав", patronymic: "Александрович", role: "" },
+      { n: 19, code: "2408616", last: "Соколов", first: "Антон", patronymic: "Алексеевич", role: "" },
+      { n: 20, code: "2507668", last: "Стрижов", first: "Матвей", patronymic: "Павлович", role: "" },
+      { n: 21, code: "2510727", last: "Сычев", first: "Максим", patronymic: "Сергеевич", role: "" },
+      { n: 22, code: "2508595", last: "Тимохин", first: "Дмитрий", patronymic: "Александрович", role: "" },
+      { n: 23, code: "2505839", last: "Федосеев", first: "Никита", patronymic: "Андреевич", role: "" },
+      { n: 24, code: "2508554", last: "Фомичев", first: "Матвей", patronymic: "Артемович", role: "" },
+      { n: 25, code: "2401348", last: "Шабаев", first: "Константин", patronymic: "Алексеевич", role: "Зам. старосты" },
+      { n: 26, code: "2507315", last: "Шаланов", first: "Захар", patronymic: "Николаевич", role: "" },
+      { n: 27, code: "2508451", last: "Шульпин", first: "Иван", patronymic: "Сергеевич", role: "" },
+      { n: 28, code: "2508598", last: "Юшеров", first: "Никита", patronymic: "Александрович", role: "" }
     ];
 
     let currentWeek = 0;
@@ -580,7 +616,6 @@
       renderWeek();
     }
 
-    // ===== МОДАЛКА =====
     function openModal(lesson, dateIso, slotNum) {
       activeSubjectKey = getSubjectKey(lesson.title);
       activeLessonMeta = { ...lesson, dateIso, slotNum };
@@ -596,9 +631,9 @@
 
       renderModalTasks();
       renderModalAnn();
+      updateReasonOptions();
       renderModalAbsence();
 
-      // Сброс на вкладку заданий
       document.querySelectorAll('.modal-tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
       document.querySelectorAll('.modal-tab-panel').forEach((p, i) => p.classList.toggle('active', i === 0));
 
@@ -653,7 +688,6 @@
       saveAll(); renderModalTasks(); renderWeek();
     }
 
-    // Объявления
     function renderModalAnn() {
       const list = document.getElementById('annList');
       list.innerHTML = '';
@@ -680,7 +714,22 @@
       saveAll(); renderModalAnn(); renderWeek();
     }
 
-    // Опоздания / не приду
+    function updateReasonOptions() {
+      const type = document.getElementById('absenceType').value;
+      const select = document.getElementById('absenceReason');
+      const timeSelect = document.getElementById('absenceTime');
+
+      const skipReasons = ['Без причины', 'Плохое самочувствие', 'Запись к врачу', 'Работа', 'Семейные обстоятельства'];
+      const lateReasons = ['Без причины', 'Плохое самочувствие', 'Запись к врачу', 'Работа', 'Семейные обстоятельства', 'Пробки / дороги'];
+
+      const reasons = type === 'late' ? lateReasons : skipReasons;
+      select.innerHTML = reasons.map(r => `<option value="${r}">${r}</option>`).join('');
+
+      // Для "Не приду" время опоздания не нужно
+      timeSelect.disabled = type === 'skip';
+      document.getElementById('absenceCustomTime').disabled = type === 'skip';
+    }
+
     function renderModalAbsence() {
       const list = document.getElementById('absenceList');
       list.innerHTML = '';
@@ -705,10 +754,11 @@
     function saveAbsence() {
       if (!activeLessonMeta) return;
       const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
+      const type = document.getElementById('absenceType').value;
       absenceStore[key] = {
-        type: document.getElementById('absenceType').value,
-        time: document.getElementById('absenceTime').value,
-        customTime: document.getElementById('absenceCustomTime').value.trim(),
+        type,
+        time: type === 'late' ? document.getElementById('absenceTime').value : '',
+        customTime: type === 'late' ? document.getElementById('absenceCustomTime').value.trim() : '',
         reason: document.getElementById('absenceReason').value,
         comment: document.getElementById('absenceComment').value.trim()
       };
@@ -720,7 +770,6 @@
       saveAll(); renderModalAbsence(); renderWeek();
     }
 
-    // ===== ВКЛАДКИ ГЛАВНЫЕ =====
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -728,24 +777,28 @@
       document.getElementById('tab-' + name).classList.add('active');
     }
 
-    // ===== СТУДЕНТЫ И ВАРИАНТЫ =====
-    // Вариант по умолчанию = порядковый номер в списке
     function getVariant(student) {
       return student.n;
     }
 
     function renderStudents() {
       const tbody = document.getElementById('students-body');
-      tbody.innerHTML = students.map(s => `
-        <tr>
-          <td>${s.n}</td>
-          <td>${s.code}</td>
-          <td>${s.last}</td>
-          <td>${s.first}</td>
-          <td>${s.patronymic}</td>
-          <td><b>${getVariant(s)}</b></td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = students.map(s => {
+        const roleBadge = s.role === 'Староста'
+          ? '<span class="role-badge role-head">Староста</span>'
+          : s.role === 'Зам. старосты'
+            ? '<span class="role-badge role-deputy">Зам. старосты</span>'
+            : '';
+        return `
+          <tr>
+            <td>${s.n}</td>
+            <td>${s.code}</td>
+            <td><b>${s.last}</b> ${s.first} ${s.patronymic}${roleBadge}</td>
+            <td><b>${getVariant(s)}</b></td>
+            <td>${s.role || '—'}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function searchStudent() {
@@ -759,10 +812,10 @@
       );
       if (found) {
         res.innerHTML = `
-          <b>${found.last} ${found.first} ${found.patronymic}</b><br>
+          <b>${found.last} ${found.first} ${found.patronymic}</b>
+          ${found.role ? `<span class="role-badge ${found.role === 'Староста' ? 'role-head' : 'role-deputy'}">${found.role}</span>` : ''}<br>
           Номер в списке: ${found.n} · Личный номер: ${found.code}<br>
           <span style="font-size:16px;font-weight:700;color:#1e3a8a;">Ваш вариант: ${getVariant(found)}</span>
-          <div style="margin-top:6px;font-size:12px;color:#374151;">Если вариант задан преподавателем иначе — уточни у старосты, можно внести вручную.</div>
         `;
         res.classList.add('show');
       } else {
@@ -771,7 +824,6 @@
       }
     }
 
-    // ===== ЖАЛОБЫ / ПРЕДЛОЖЕНИЯ =====
     function renderFeedback() {
       const list = document.getElementById('feedbackList');
       list.innerHTML = '';
