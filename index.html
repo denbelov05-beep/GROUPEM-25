@@ -3,145 +3,426 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ЭМ-25 ИУП — Расписание</title>
+  <title>ЭМ-25 ИУП — Расписание и долги</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --text: #222;
-      --muted: #666;
-      --border: #d1d5db;
-      --slot-bg: #f3f4f6;
-      --green-bg: #e6f4ea;
-      --green-border: #a8d5b5;
-      --green-text: #1e4620;
-      --red-text: #b91c1c;
-      --orange: #f59e0b;
+      --bg: #f3f4f6;
+      --surface: #ffffff;
+      --surface-2: #f9fafb;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #2563eb;
+      --primary-soft: #dbeafe;
+      --green-bg: #ecfdf5;
+      --green-border: #a7f3d0;
+      --green-text: #065f46;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
     }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: Arial, sans-serif;
       margin: 0;
-      padding: 20px;
-      background: #fff;
+      padding: 24px 16px 64px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
       color: var(--text);
+      line-height: 1.45;
     }
-    h1 {
-      text-align: center;
-      letter-spacing: 2px;
-      margin-bottom: 20px;
-    }
-    .schedule-wrapper {
-      max-width: 1200px;
+
+    .page {
+      max-width: 1240px;
       margin: 0 auto;
+      display: grid;
+      gap: 24px;
+    }
+
+    /* Шапка */
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin: 6px 0 0;
+      opacity: 0.85;
+      font-size: 14px;
+    }
+    .header-badge {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Карточка секции */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .card h2 {
+      margin: 0 0 18px;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Таблица расписания */
+    .table-wrap {
       overflow-x: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
     }
     table {
       width: 100%;
       border-collapse: collapse;
+      min-width: 820px;
       font-size: 13px;
-      min-width: 800px;
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 6px;
-      vertical-align: top;
     }
     thead th {
-      background: #e5e7eb;
-      text-align: center;
+      background: var(--surface-2);
+      color: var(--muted);
       font-weight: 700;
-      padding: 10px 6px;
-    }
-    .time-col {
-      background: var(--slot-bg);
-      width: 90px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      font-size: 11.5px;
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--border);
       text-align: center;
-      font-size: 11px;
-      color: #374151;
     }
-    .num-col {
-      background: var(--slot-bg);
-      width: 35px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 16px;
-    }
-    .cell-empty {
+    tbody td {
+      border-bottom: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      padding: 8px;
+      vertical-align: top;
       background: #fff;
     }
-    .card {
+    tbody td:last-child { border-right: none; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .col-num {
+      width: 44px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface-2) !important;
+      font-size: 15px;
+    }
+    .col-time {
+      width: 96px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--muted);
+      background: var(--surface-2) !important;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .col-day {
+      min-width: 150px;
+    }
+
+    /* Ячейка с парой */
+    .lesson-card {
       background: var(--green-bg);
       border: 1px solid var(--green-border);
-      border-radius: 6px;
-      padding: 6px;
+      border-left: 4px solid #10b981;
+      border-radius: 8px;
+      padding: 8px 10px;
       color: var(--green-text);
-      line-height: 1.3;
-      font-size: 12px;
+      display: grid;
+      gap: 3px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
     }
-    .card .title {
+    .lesson-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.15);
+    }
+    .lesson-title {
       font-weight: 700;
       font-size: 12.5px;
-      margin-bottom: 2px;
+      line-height: 1.25;
+      color: #064e3b;
     }
-    .card .meta {
+    .lesson-meta {
+      font-size: 11.5px;
       color: #374151;
-      font-size: 11px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      align-items: center;
     }
-    .card .room {
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 10.5px;
       font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+      white-space: nowrap;
+    }
+    .pill.online {
+      background: #e0f2fe;
+      border-color: #7dd3fc;
+      color: #075985;
+    }
+    .transfer-note {
       margin-top: 2px;
-    }
-    .transfer {
-      color: var(--red-text);
+      font-size: 10.5px;
       font-weight: 700;
-      font-size: 11px;
-      margin-top: 3px;
-    }
-    .badge {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-radius: 5px;
+      padding: 2px 6px;
       display: inline-block;
-      padding: 1px 5px;
-      border-radius: 4px;
-      font-size: 10px;
-      font-weight: 700;
-      margin-top: 3px;
     }
-    .badge-online { background: #dcfce7; color: #166534; }
-    .badge-offline { background: #fef3c7; color: #92400e; }
 
+    /* Пустая ячейка */
+    .empty-cell {
+      color: #d1d5db;
+      text-align: center;
+      font-size: 12px;
+      padding: 10px 4px;
+    }
+
+    /* Легенда */
     .legend {
       margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
       font-size: 12px;
       color: var(--muted);
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    /* Задачи */
+    .task-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .task-form input[type="text"] {
+      flex: 1;
+      min-width: 220px;
+    }
+    input, select {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+    button {
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: none;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      transition: background 0.15s;
+    }
+    button:hover { background: #1d4ed8; }
+
+    /* Фильтры задач */
+    .filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      background: var(--surface-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      font-size: 12.5px;
+    }
+    .filter-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #93c5fd;
+    }
+
+    /* Список задач */
+    .task-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      transition: background 0.15s;
+    }
+    .task-item:hover { background: #f3f4f6; }
+    .task-item.done { opacity: 0.6; }
+    .task-item.done .task-name { text-decoration: line-through; }
+
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #9ca3af;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #fff;
+      transition: all 0.15s;
+    }
+    .checkbox.checked {
+      background: #10b981;
+      border-color: #10b981;
+      color: #fff;
+    }
+    .task-info { flex: 1; }
+    .task-name { font-weight: 600; font-size: 14px; }
+    .task-date {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .task-delete {
+      background: transparent;
+      color: #9ca3af;
+      padding: 6px 8px;
+      font-size: 16px;
+    }
+    .task-delete:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .empty-state {
       text-align: center;
+      color: var(--muted);
+      padding: 24px 8px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      header { padding: 20px; }
+      header h1 { font-size: 20px; }
+      .card { padding: 16px; }
     }
   </style>
 </head>
 <body>
+  <div class="page">
 
-  <h1>РАСПИСАНИЕ ЗАНЯТИЙ — ЭМ-25 ИУП</h1>
+    <!-- Шапка -->
+    <header>
+      <div>
+        <h1>ЭМ-25 ИУП</h1>
+        <p>Расписание занятий и список долгов / заданий</p>
+      </div>
+      <div class="header-badge">Декабрь 2026</div>
+    </header>
 
-  <div class="schedule-wrapper">
-    <table>
-      <thead>
-        <tr>
-          <th colspan="2">Время / №</th>
-          <th>Вт, 15.12</th>
-          <th>Ср, 16.12</th>
-          <th>Чт, 17.12</th>
-          <th>Пт, 18.12</th>
-          <th>Сб, 19.12</th>
-          <th>Вс, 20.12</th>
-        </tr>
-      </thead>
-      <tbody id="schedule-body"></tbody>
-    </table>
-  </div>
+    <!-- Расписание -->
+    <section class="card">
+      <h2>📅 Расписание занятий</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Время</th>
+              <th>Вт, 15.12</th>
+              <th>Ср, 16.12</th>
+              <th>Чт, 17.12</th>
+              <th>Пт, 18.12</th>
+              <th>Сб, 19.12</th>
+              <th>Вс, 20.12</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#10b981"></i> Пара</span>
+        <span><i class="dot" style="background:#7dd3fc"></i> Online</span>
+        <span><i class="dot" style="background:#dc2626"></i> Перенос</span>
+      </div>
+    </section>
 
-  <div class="legend">
-    * Жёлтая плашка — аудитория / формат, красным выделены переносы занятий.
+    <!-- Долги и задания -->
+    <section class="card">
+      <h2>📝 Долги и задания</h2>
+      <div class="task-form">
+        <input type="text" id="taskInput" placeholder="Что сдать? Например: Лаба по механике">
+        <input type="date" id="taskDate" title="Дедлайн">
+        <button onclick="addTask()">Добавить</button>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">Все</button>
+        <button class="filter-btn" onclick="setFilter('active', this)">Активные</button>
+        <button class="filter-btn" onclick="setFilter('done', this)">Выполненные</button>
+      </div>
+
+      <ul class="task-list" id="taskList"></ul>
+    </section>
+
   </div>
 
   <script>
-    // Слоты по номерам пар (из твоих скриншотов)
+    // Слоты времени
     const slots = [
       { num: 1, time: "08:30–10:05" },
       { num: 2, time: "10:25–12:00" },
@@ -151,8 +432,7 @@
       { num: 6, time: "17:30–19:00" }
     ];
 
-    // Данные по дням недели (только ЭМ-25 ИУП)
-    // Ключ — номер пары (slot.num)
+    // Расписание (только ЭМ-25 ИУП)
     const days = [
       {
         label: "Вт, 15.12",
@@ -174,10 +454,7 @@
           6: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", room: "12", note: "ПЕРЕНОС с 15.12.2026", transfer: true }
         }
       },
-      {
-        label: "Пт, 18.12",
-        lessons: {} // выходной / пар нет
-      },
+      { label: "Пт, 18.12", lessons: {} },
       {
         label: "Сб, 19.12",
         lessons: {
@@ -185,10 +462,7 @@
           2: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 27.12.2026", transfer: true }
         }
       },
-      {
-        label: "Вс, 20.12",
-        lessons: {} // выходной
-      }
+      { label: "Вс, 20.12", lessons: {} }
     ];
 
     const tbody = document.getElementById('schedule-body');
@@ -196,37 +470,112 @@
     slots.forEach(slot => {
       const tr = document.createElement('tr');
 
-      // Номер пары
       const tdNum = document.createElement('td');
-      tdNum.className = 'num-col';
+      tdNum.className = 'col-num';
       tdNum.textContent = slot.num;
       tr.appendChild(tdNum);
 
-      // Время
       const tdTime = document.createElement('td');
-      tdTime.className = 'time-col';
+      tdTime.className = 'col-time';
       tdTime.textContent = slot.time;
       tr.appendChild(tdTime);
 
-      // Ячейки по дням
       days.forEach(day => {
         const td = document.createElement('td');
-        const lesson = day.lessons[slot.num];
-        if (lesson) {
-          let html = `<div class="card">
-            <div class="title">${lesson.title}</div>
-            ${lesson.teacher ? `<div class="meta">${lesson.teacher}</div>` : ''}
-            ${lesson.room ? `<div class="room">${lesson.room}</div>` : ''}
-            ${lesson.online ? `<span class="badge badge-online">Online</span>` : ''}
-            ${lesson.note ? `<div class="transfer">${lesson.note}</div>` : ''}
-          </div>`;
-          td.innerHTML = html;
+        td.className = 'col-day';
+        const l = day.lessons[slot.num];
+
+        if (l) {
+          td.innerHTML = `
+            <div class="lesson-card">
+              <div class="lesson-title">${l.title}</div>
+              <div class="lesson-meta">
+                ${l.teacher ? `<span>👤 ${l.teacher}</span>` : ''}
+                ${l.room ? `<span class="pill ${l.online ? 'online' : ''}">${l.online ? '🌐 Online' : '🚪 ' + l.room}</span>` : ''}
+              </div>
+              ${l.note ? `<div class="transfer-note">${l.note}</div>` : ''}
+            </div>
+          `;
+        } else {
+          td.innerHTML = `<div class="empty-cell">—</div>`;
         }
+
         tr.appendChild(td);
       });
 
       tbody.appendChild(tr);
     });
+
+    // Задачи
+    let tasks = JSON.parse(localStorage.getItem('em25_tasks')) || [];
+    let currentFilter = 'all';
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderTasks();
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+
+      const filtered = tasks.filter(t => {
+        if (currentFilter === 'active') return !t.done;
+        if (currentFilter === 'done') return t.done;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        list.innerHTML = '<div class="empty-state">Здесь пока пусто ✨</div>';
+        return;
+      }
+
+      filtered.forEach((task) => {
+        const index = tasks.indexOf(task);
+        const li = document.createElement('li');
+        li.className = `task-item ${task.done ? 'done' : ''}`;
+        li.innerHTML = `
+          <div class="checkbox ${task.done ? 'checked' : ''}" onclick="toggleTask(${index})">${task.done ? '✓' : ''}</div>
+          <div class="task-info">
+            <div class="task-name">${task.name}</div>
+            ${task.date ? `<div class="task-date">Дедлайн: ${formatDate(task.date)}</div>` : ''}
+          </div>
+          <button class="task-delete" onclick="deleteTask(${index})" title="Удалить">✕</button>
+        `;
+        list.appendChild(li);
+      });
+
+      localStorage.setItem('em25_tasks', JSON.stringify(tasks));
+    }
+
+    function addTask() {
+      const name = document.getElementById('taskInput').value.trim();
+      const date = document.getElementById('taskDate').value;
+      if (!name) return;
+      tasks.push({ name, date, done: false });
+      document.getElementById('taskInput').value = '';
+      document.getElementById('taskDate').value = '';
+      renderTasks();
+    }
+
+    function toggleTask(i) {
+      tasks[i].done = !tasks[i].done;
+      renderTasks();
+    }
+
+    function deleteTask(i) {
+      tasks.splice(i, 1);
+      renderTasks();
+    }
+
+    function formatDate(iso) {
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
+
+    renderTasks();
   </script>
 </body>
 </html>
