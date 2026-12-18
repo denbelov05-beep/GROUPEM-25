@@ -305,7 +305,7 @@
               <option value="subject">📌 Закрепить на всех колонках этого предмета</option>
               <option value="lesson">📎 Только на этой паре</option>
             </select>
-            <button onclick="addTask()">+ Добавить</button>
+            <button type="button" onclick="addTask()">+ Добавить</button>
           </div>
         </div>
         <ul class="modal-list" id="taskList"></ul>
@@ -321,7 +321,7 @@
               <option value="subject">📌 Закрепить на всех колонках этого предмета</option>
               <option value="lesson">📎 Только на этой паре</option>
             </select>
-            <button onclick="addAnn()">+ Добавить</button>
+            <button type="button" onclick="addAnn()">+ Добавить</button>
           </div>
         </div>
         <ul class="modal-list" id="annList"></ul>
@@ -349,7 +349,7 @@
         </div>
         <div class="form-row">
           <input type="text" id="absenceComment" placeholder="Комментарий...">
-          <button onclick="saveAbsence()">Отметить</button>
+          <button type="button" onclick="saveAbsence()">Отметить</button>
         </div>
         <ul class="modal-list" id="absenceList"></ul>
       </div>
@@ -510,7 +510,6 @@
       document.getElementById('notifCount').textContent = arr.length > 0 ? `(${arr.length})` : '';
     }
 
-    // === АДМИН ===
     function openAuth() {
       if (isAdmin) {
         if (confirm('Выйти из режима старосты?')) {
@@ -553,11 +552,11 @@
       renderFeedback();
     }
 
-    // === ЗАДАНИЯ И ОБЪЯВЛЕНИЯ (с учётом закрепления) ===
     function getLessonItems(store, subjectKey, dateIso, slotNum) {
       const subjectItems = store[subjectKey] || {};
       const merged = [];
       Object.entries(subjectItems).forEach(([id, item]) => {
+        if (!item) return;
         if (item.scope === 'lesson') {
           if (item.lessonKey === dateIso + '|' + slotNum) merged.push([id, item]);
         } else {
@@ -567,7 +566,6 @@
       return merged;
     }
 
-    // === РАСПИСАНИЕ ===
     function renderWeek() {
       const week = weeks[currentWeek];
       const days = getDaysOfWeek(week.start, week.end);
@@ -707,7 +705,7 @@
               ${dateBadge}
               ${scopeBadge}
               <div class="task-title">${t.text}</div>
-              ${isAdmin ? `<div class="task-actions"><button class="item-del" onclick="deleteTask('${id}')">✕</button></div>` : ''}
+              ${isAdmin ? `<div class="task-actions"><button type="button" class="item-del" onclick="deleteTask('${id}')">✕</button></div>` : ''}
             </div>
             ${noteHtml}
           </div>
@@ -717,18 +715,22 @@
     }
 
     function addTask() {
-      if (!isAdmin || !activeLessonMeta) return;
+      console.log('addTask called', {isAdmin, activeSubjectKey, activeLessonMeta});
+      if (!isAdmin) { alert('Только староста может добавлять задания'); return; }
+      if (!activeLessonMeta || !activeSubjectKey) { alert('Откройте пару заново'); return; }
       const action = document.getElementById('taskAction').value;
       const date = document.getElementById('taskDate').value;
       const text = document.getElementById('taskInput').value.trim();
       const note = document.getElementById('taskNote').value.trim();
       const scope = document.getElementById('taskScope').value;
-      if (!text || !activeSubjectKey) return;
+      if (!text) { alert('Введите текст задания'); return; }
       const payload = { action, date, text, note, done: false, scope };
       if (scope === 'lesson') {
         payload.lessonKey = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
       }
-      db.ref('tasks/' + activeSubjectKey).push(payload);
+      db.ref('tasks/' + activeSubjectKey).push(payload)
+        .then(() => console.log('Task added'))
+        .catch(err => { console.error(err); alert('Ошибка Firebase: ' + err.message); });
       pushNotif(`Добавлено задание по «${activeSubjectKey}»: ${text}`);
       document.getElementById('taskInput').value = '';
       document.getElementById('taskNote').value = '';
@@ -761,7 +763,7 @@
               <span class="task-type-badge" style="background:#e0f2fe;color:#075985;">Объявление</span>
               ${scopeBadge}
               <div class="task-title">📢 ${a.text}</div>
-              ${isAdmin ? `<div class="task-actions"><button class="item-del" onclick="deleteAnn('${id}')">✕</button></div>` : ''}
+              ${isAdmin ? `<div class="task-actions"><button type="button" class="item-del" onclick="deleteAnn('${id}')">✕</button></div>` : ''}
             </div>
           </div>
         `;
@@ -770,16 +772,20 @@
     }
 
     function addAnn() {
-      if (!isAdmin || !activeLessonMeta) return;
+      console.log('addAnn called', {isAdmin, activeSubjectKey, activeLessonMeta});
+      if (!isAdmin) { alert('Только староста может добавлять объявления'); return; }
+      if (!activeLessonMeta || !activeSubjectKey) { alert('Откройте пару заново'); return; }
       const inp = document.getElementById('annInput');
       const text = inp.value.trim();
       const scope = document.getElementById('annScope').value;
-      if (!text || !activeSubjectKey) return;
+      if (!text) { alert('Введите текст объявления'); return; }
       const payload = { text, scope };
       if (scope === 'lesson') {
         payload.lessonKey = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
       }
-      db.ref('announcements/' + activeSubjectKey).push(payload);
+      db.ref('announcements/' + activeSubjectKey).push(payload)
+        .then(() => console.log('Ann added'))
+        .catch(err => { console.error(err); alert('Ошибка Firebase: ' + err.message); });
       pushNotif(`Новое объявление по «${activeSubjectKey}»: ${text}`);
       inp.value = '';
     }
@@ -821,7 +827,7 @@
                 ${a.type === 'late' ? 'Опоздание' : 'Отсутствие'}
               </span>
               <div class="task-title">${a.fio}${timeText ? ' — ' + timeText : ''}</div>
-              ${canDelete ? `<div class="task-actions"><button class="item-del" onclick="deleteAbsence('${id}')">✕</button></div>` : ''}
+              ${canDelete ? `<div class="task-actions"><button type="button" class="item-del" onclick="deleteAbsence('${id}')">✕</button></div>` : ''}
             </div>
             <div class="task-note">Причина: ${a.reason}${a.comment ? ' · ' + a.comment : ''}</div>
           </div>
@@ -854,7 +860,6 @@
       db.ref('absence/' + key + '/' + id).remove();
     }
 
-    // === ВКЛАДКИ ===
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -982,4 +987,3 @@
   </script>
 </body>
 </html>
-        
