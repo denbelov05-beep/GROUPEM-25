@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GROUPEM-25 — Расписание и задания</title>
+  <title>GROUPEM-25 — Портал группы ЭМ-25 ИУП</title>
   <style>
     :root {
       --bg: #f3f4f6;
@@ -19,6 +19,8 @@
       --green-text: #065f46;
       --danger: #dc2626;
       --danger-soft: #fee2e2;
+      --warn: #d97706;
+      --warn-soft: #fef3c7;
       --radius: 14px;
       --shadow: 0 4px 16px rgba(17, 24, 39, 0.06);
     }
@@ -31,13 +33,13 @@
       color: var(--text);
       line-height: 1.45;
     }
-    .page { max-width: 1240px; margin: 0 auto; display: grid; gap: 24px; }
+    .page { max-width: 1240px; margin: 0 auto; display: grid; gap: 20px; }
 
     header {
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
       border-radius: var(--radius);
-      padding: 28px 32px;
+      padding: 24px 28px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
@@ -45,8 +47,8 @@
       align-items: center;
       gap: 16px;
     }
-    header h1 { margin: 0; font-size: 26px; }
-    header p { margin: 6px 0 0; opacity: 0.85; font-size: 14px; }
+    header h1 { margin: 0; font-size: 25px; }
+    header p { margin: 5px 0 0; opacity: 0.88; font-size: 13.5px; }
     .header-badge {
       background: rgba(255,255,255,0.15);
       border: 1px solid rgba(255,255,255,0.3);
@@ -56,290 +58,163 @@
       font-weight: 600;
     }
 
+    /* Навигация по вкладкам */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tab-btn:hover { background: var(--surface-2); color: var(--text); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: grid; gap: 20px; }
+
     .card {
       background: var(--surface);
       border-radius: var(--radius);
       box-shadow: var(--shadow);
-      padding: 24px;
+      padding: 22px;
     }
-    .card h2 { margin: 0 0 18px; font-size: 19px; display: flex; align-items: center; gap: 8px; }
+    .card h2 { margin: 0 0 16px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
 
-    .week-nav {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
+    /* Навигация по неделям */
+    .week-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 14px; }
     .week-nav button {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 18px;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: all 0.15s;
-    }
-    .week-nav button:hover:not(:disabled) {
-      background: var(--primary-soft);
-      color: var(--primary);
-      border-color: #93c5fd;
+      width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); font-size: 17px; cursor: pointer;
     }
     .week-nav button:disabled { opacity: 0.35; cursor: not-allowed; }
-    .week-label { font-weight: 700; font-size: 16px; min-width: 220px; text-align: center; }
+    .week-label { font-weight: 700; font-size: 15.5px; min-width: 200px; text-align: center; }
 
-    .table-wrap {
-      overflow-x: auto;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
+    /* Таблица */
+    .table-wrap { overflow-x: auto; border-radius: 10px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; min-width: 820px; font-size: 13px; }
     thead th {
-      background: var(--surface-2);
-      color: var(--muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-      font-size: 11.5px;
-      padding: 12px 8px;
-      border-bottom: 1px solid var(--border);
-      text-align: center;
+      background: var(--surface-2); color: var(--muted); font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.4px; font-size: 11.5px;
+      padding: 11px 8px; border-bottom: 1px solid var(--border); text-align: center;
     }
-    tbody td {
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      padding: 8px;
-      vertical-align: top;
-      background: #fff;
-    }
+    tbody td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 8px; vertical-align: top; background: #fff; }
     tbody td:last-child { border-right: none; }
     tbody tr:last-child td { border-bottom: none; }
-
-    .col-num {
-      width: 44px;
-      text-align: center;
-      font-weight: 700;
-      color: var(--muted);
-      background: var(--surface-2) !important;
-      font-size: 15px;
-    }
-    .col-time {
-      width: 96px;
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-      background: var(--surface-2) !important;
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
+    .col-num { width: 40px; text-align: center; font-weight: 700; color: var(--muted); background: var(--surface-2) !important; font-size: 14px; }
+    .col-time { width: 90px; text-align: center; font-size: 11px; color: var(--muted); background: var(--surface-2) !important; white-space: nowrap; }
     .col-day { min-width: 150px; }
 
-    /* Кликабельная карточка пары */
     .lesson-card {
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      border-left: 4px solid #10b981;
-      border-radius: 8px;
-      padding: 8px 10px;
-      color: var(--green-text);
-      display: grid;
-      gap: 3px;
-      cursor: pointer;
-      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
-      position: relative;
+      background: var(--green-bg); border: 1px solid var(--green-border); border-left: 4px solid #10b981;
+      border-radius: 8px; padding: 8px 10px; color: var(--green-text); display: grid; gap: 3px;
+      cursor: pointer; transition: transform 0.12s, box-shadow 0.12s;
     }
-    .lesson-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(16, 185, 129, 0.18);
-      background: #d1fae5;
-    }
+    .lesson-card:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(16,185,129,0.18); background: #d1fae5; }
     .lesson-title { font-weight: 700; font-size: 12.5px; color: #064e3b; }
-    .lesson-meta {
-      font-size: 11.5px;
-      color: #374151;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 8px;
-      align-items: center;
-    }
+    .lesson-meta { font-size: 11.5px; color: #374151; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      font-size: 10.5px;
-      font-weight: 600;
-      background: #fff;
-      border: 1px solid var(--green-border);
-      color: var(--green-text);
+      display: inline-flex; align-items: center; gap: 3px; padding: 1px 7px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 600; background: #fff; border: 1px solid var(--green-border); color: var(--green-text);
     }
     .pill.online { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
-    .transfer-note {
-      margin-top: 2px;
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--danger);
-      background: var(--danger-soft);
-      border-radius: 5px;
-      padding: 2px 6px;
-      display: inline-block;
-    }
+    .transfer-note { margin-top: 2px; font-size: 10.5px; font-weight: 700; color: var(--danger); background: var(--danger-soft); border-radius: 5px; padding: 2px 6px; display: inline-block; }
+    .absence-tag { margin-top: 2px; font-size: 10.5px; font-weight: 700; padding: 2px 6px; border-radius: 5px; display: inline-block; }
+    .absence-tag.late { background: var(--warn-soft); color: #92400e; }
+    .absence-tag.skip { background: var(--danger-soft); color: var(--danger); }
     .empty-cell { color: #d1d5db; text-align: center; font-size: 12px; padding: 10px 4px; }
+    .legend { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 
-    .legend {
-      margin-top: 16px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .legend span { display: inline-flex; align-items: center; gap: 6px; }
-    .dot { width: 10px; height: 10px; border-radius: 3px; }
-
-    /* ===== МОДАЛЬНОЕ ОКНО ===== */
+    /* Модальное окно */
     .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.55);
-      backdrop-filter: blur(3px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
+      position: fixed; inset: 0; background: rgba(17,24,39,0.55); backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
     }
     .modal-overlay.open { display: flex; }
-
     .modal {
-      background: #fff;
-      width: 100%;
-      max-width: 520px;
-      border-radius: 16px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
-      padding: 22px;
-      animation: pop 0.18s ease-out;
-      max-height: 90vh;
-      overflow-y: auto;
+      background: #fff; width: 100%; max-width: 560px; border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25); padding: 20px; max-height: 90vh; overflow-y: auto;
     }
-    @keyframes pop {
-      from { transform: scale(0.95); opacity: 0; }
-      to { transform: scale(1); opacity: 1; }
-    }
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .modal-title { font-size: 18px; font-weight: 700; margin: 0; color: #111827; }
-    .modal-subtitle { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
-    .modal-close {
-      background: #f3f4f6;
-      border: none;
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      font-size: 18px;
-      cursor: pointer;
-      color: #374151;
-      flex-shrink: 0;
-    }
-    .modal-close:hover { background: #fee2e2; color: #dc2626; }
+    .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+    .modal-title { font-size: 17px; font-weight: 700; margin: 0; }
+    .modal-subtitle { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .modal-close { background: #f3f4f6; border: none; width: 32px; height: 32px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    .modal-close:hover { background: var(--danger-soft); color: var(--danger); }
 
     .modal-lesson-info {
-      background: var(--green-bg);
-      border: 1px solid var(--green-border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-      color: #065f46;
-      margin-bottom: 16px;
-      display: grid;
-      gap: 4px;
+      background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 10px;
+      padding: 10px 12px; font-size: 12.5px; color: #065f46; margin-bottom: 14px; display: grid; gap: 4px;
     }
 
-    .modal-add-form {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
+    /* Внутренние вкладки в модалке */
+    .modal-tabs { display: flex; gap: 6px; margin-bottom: 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    .modal-tab-btn {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 12.5px; font-weight: 600; color: var(--muted); cursor: pointer;
     }
-    .modal-add-form input {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      outline: none;
-    }
-    .modal-add-form input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
-    }
-    .modal-add-form button {
-      padding: 9px 14px;
-      border-radius: 8px;
-      border: none;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-      font-size: 13.5px;
-      cursor: pointer;
-    }
-    .modal-add-form button:hover { background: #1d4ed8; }
+    .modal-tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: #93c5fd; }
+    .modal-tab-panel { display: none; }
+    .modal-tab-panel.active { display: block; }
 
-    .modal-task-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 8px;
+    .form-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .form-row input, .form-row select {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); font-size: 13px; flex: 1; min-width: 140px;
     }
-    .modal-task-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--surface-2);
+    .form-row button, .btn-primary {
+      padding: 8px 14px; border-radius: 8px; border: none; background: var(--primary); color: #fff; font-weight: 600; font-size: 13px; cursor: pointer;
     }
-    .modal-task-item.done { opacity: 0.65; }
-    .modal-task-item.done .task-text { text-decoration: line-through; }
+    .btn-primary:hover { background: #1d4ed8; }
+
+    .modal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .modal-list li {
+      display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--border);
+      border-radius: 10px; background: var(--surface-2); font-size: 13px;
+    }
+    .modal-list li.done { opacity: 0.65; }
+    .modal-list li.done .task-text { text-decoration: line-through; }
     .checkbox {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      border: 2px solid #9ca3af;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      background: #fff;
+      width: 20px; height: 20px; border-radius: 6px; border: 2px solid #9ca3af; display: grid;
+      place-items: center; cursor: pointer; flex-shrink: 0; background: #fff;
     }
     .checkbox.checked { background: #10b981; border-color: #10b981; color: #fff; }
-    .task-text { flex: 1; font-size: 13.5px; font-weight: 500; }
-    .task-del {
-      background: transparent;
-      border: none;
-      color: #9ca3af;
-      font-size: 15px;
-      cursor: pointer;
-      padding: 4px 6px;
+    .task-text { flex: 1; }
+    .item-del { background: transparent; border: none; color: #9ca3af; cursor: pointer; font-size: 15px; }
+    .item-del:hover { color: var(--danger); }
+    .modal-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 14px; }
+
+    /* Студенты */
+    .about-info { font-size: 14px; color: var(--text); line-height: 1.6; }
+    .about-info b { color: #1e3a8a; }
+    .student-search { display: flex; gap: 10px; margin: 14px 0; flex-wrap: wrap; }
+    .student-search input { flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 14px; }
+    .student-result {
+      margin-top: 10px; padding: 14px; border-radius: 12px; background: var(--primary-soft);
+      border: 1px solid #93c5fd; font-size: 14px; display: none;
     }
-    .task-del:hover { color: var(--danger); }
-    .modal-empty {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      padding: 16px;
-    }
+    .student-result.show { display: block; }
+    .students-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    .students-table th, .students-table td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
+    .students-table th { background: var(--surface-2); color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+    .students-table tr:hover { background: #f9fafb; }
+
+    .complaint-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .complaint-item { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; }
+    .complaint-type { font-weight: 700; font-size: 11.5px; padding: 2px 7px; border-radius: 999px; display: inline-block; margin-bottom: 4px; }
+    .type-жалоба { background: #fee2e2; color: #991b1b; }
+    .type-предложение { background: #dcfce7; color: #166534; }
+    .type-вопрос { background: #e0f2fe; color: #075985; }
   </style>
 </head>
 <body>
@@ -347,43 +222,110 @@
     <header>
       <div>
         <h1>GROUPEM-25</h1>
-        <p>Расписание занятий — нажми на пару, чтобы открыть задания</p>
+        <p>ЭМ-25 ИУП · Электрометаллургия · Индивидуальный учебный план</p>
       </div>
-      <div class="header-badge" id="monthBadge">15.12 – 20.12.2026</div>
+      <div class="header-badge">ВФ НИТУ «МИСИС» · 2 курс</div>
     </header>
 
-    <section class="card">
-      <h2>📅 Расписание занятий</h2>
+    <!-- Вкладки -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('schedule', this)">📅 Расписание</button>
+      <button class="tab-btn" onclick="switchTab('about', this)">👥 О группе / Студенты</button>
+      <button class="tab-btn" onclick="switchTab('feedback', this)">💬 Жалобы и предложения</button>
+    </div>
 
-      <div class="week-nav">
-        <button id="prevWeek" onclick="changeWeek(-1)" title="Предыдущая неделя">◀</button>
-        <div class="week-label" id="weekLabel"></div>
-        <button id="nextWeek" onclick="changeWeek(1)" title="Следующая неделя">▶</button>
-      </div>
+    <!-- Вкладка 1: Расписание -->
+    <div class="tab-panel active" id="tab-schedule">
+      <section class="card">
+        <h2>📅 Расписание занятий</h2>
+        <div class="week-nav">
+          <button id="prevWeek" onclick="changeWeek(-1)">◀</button>
+          <div class="week-label" id="weekLabel"></div>
+          <button id="nextWeek" onclick="changeWeek(1)">▶</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="schedule-head"></tr></thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#10b981"></i> Пара (кликни для заданий и объявлений)</span>
+          <span><i class="dot" style="background:#7dd3fc"></i> Online</span>
+          <span><i class="dot" style="background:#dc2626"></i> Перенос</span>
+          <span><i class="dot" style="background:#fef3c7; border:1px solid #d97706;"></i> Опоздание</span>
+          <span><i class="dot" style="background:#fee2e2; border:1px solid #dc2626;"></i> Не приду</span>
+        </div>
+      </section>
+    </div>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr id="schedule-head"></tr>
-          </thead>
-          <tbody id="schedule-body"></tbody>
-        </table>
-      </div>
+    <!-- Вкладка 2: О группе -->
+    <div class="tab-panel" id="tab-about">
+      <section class="card">
+        <h2>🎓 О группе</h2>
+        <div class="about-info">
+          <p><b>Группа:</b> ЭМ-25 ИУП (GROUPEM-25)</p>
+          <p><b>Направление:</b> 22.03.02 Металлургия</p>
+          <p><b>Кафедра:</b> ЭМ — Электрометаллургия</p>
+          <p><b>Форма обучения:</b> Очная</p>
+          <p><b>Курс:</b> Второй · <b>Квалификация:</b> Бакалавр</p>
+          <p><b>Институт:</b> Выксунский филиал НИТУ «МИСИС»</p>
+          <p><b>ИУП</b> — индивидуальный учебный план.</p>
+        </div>
+      </section>
 
-      <div class="legend">
-        <span><i class="dot" style="background:#10b981"></i> Пара (кликабельно)</span>
-        <span><i class="dot" style="background:#7dd3fc"></i> Online</span>
-        <span><i class="dot" style="background:#dc2626"></i> Перенос</span>
-      </div>
-    </section>
+      <section class="card">
+        <h2>🔎 Узнать свой вариант</h2>
+        <div class="student-search">
+          <input type="text" id="studentSearchInput" placeholder="Введите ФИО или фамилию (например: Абрамов)" oninput="searchStudent()">
+        </div>
+        <div class="student-result" id="studentResult"></div>
+        <p style="font-size:12px;color:var(--muted);">* Вариант привязан к порядковому номеру в списке группы. Если преподаватель выдал другую нумерацию, это можно поправить в коде.</p>
+      </section>
+
+      <section class="card">
+        <h2>📋 Список студентов (28 чел.)</h2>
+        <div class="table-wrap">
+          <table class="students-table">
+            <thead>
+              <tr><th>№</th><th>Номер</th><th>Фамилия</th><th>Имя</th><th>Отчество</th><th>Вариант</th></tr>
+            </thead>
+            <tbody id="students-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Вкладка 3: Жалобы и предложения -->
+    <div class="tab-panel" id="tab-feedback">
+      <section class="card">
+        <h2>💬 Жалобы и предложения</h2>
+        <div class="form-row">
+          <select id="feedbackType">
+            <option value="предложение">Предложение</option>
+            <option value="жалоба">Жалоба</option>
+            <option value="вопрос">Вопрос</option>
+          </select>
+          <input type="text" id="feedbackAuthor" placeholder="Кто вы? (необязательно)">
+        </div>
+        <div class="form-row">
+          <input type="text" id="feedbackText" placeholder="Опишите суть жалобы, предложения или вопроса..." style="min-width: 100%;">
+        </div>
+        <div class="form-row">
+          <button class="btn-primary" onclick="addFeedback()">Отправить</button>
+          <button class="btn-primary" style="background:#6b7280;" onclick="copyFeedback()">Скопировать всё для старосты</button>
+        </div>
+        <ul class="complaint-list" id="feedbackList"></ul>
+      </section>
+    </div>
   </div>
 
-  <!-- Модальное окно заданий -->
+  <!-- Модальное окно пары -->
   <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) closeModal()">
     <div class="modal">
       <div class="modal-header">
         <div>
-          <h3 class="modal-title" id="modalTitle">Предмет</h3>
+          <h3 class="modal-title" id="modalTitle"></h3>
           <div class="modal-subtitle" id="modalSubtitle"></div>
         </div>
         <button class="modal-close" onclick="closeModal()">✕</button>
@@ -391,12 +333,61 @@
 
       <div class="modal-lesson-info" id="modalLessonInfo"></div>
 
-      <div class="modal-add-form">
-        <input type="text" id="modalTaskInput" placeholder="Новое задание..." onkeydown="if(event.key==='Enter') addModalTask()">
-        <button onclick="addModalTask()">Добавить</button>
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" onclick="switchModalTab('tasks', this)">📝 Задания</button>
+        <button class="modal-tab-btn" onclick="switchModalTab('announcements', this)">📢 Объявления</button>
+        <button class="modal-tab-btn" onclick="switchModalTab('absence', this)">🕒 Не приду / Опоздаю</button>
       </div>
 
-      <ul class="modal-task-list" id="modalTaskList"></ul>
+      <!-- Задания -->
+      <div class="modal-tab-panel active" id="m-tasks">
+        <div class="form-row">
+          <input type="text" id="taskInput" placeholder="Добавить задание..." onkeydown="if(event.key==='Enter') addTask()">
+          <button onclick="addTask()">+</button>
+        </div>
+        <ul class="modal-list" id="taskList"></ul>
+      </div>
+
+      <!-- Объявления (без галочек) -->
+      <div class="modal-tab-panel" id="m-announcements">
+        <div class="form-row">
+          <input type="text" id="annInput" placeholder="Важное объявление по предмету..." onkeydown="if(event.key==='Enter') addAnn()">
+          <button onclick="addAnn()">+</button>
+        </div>
+        <ul class="modal-list" id="annList"></ul>
+      </div>
+
+      <!-- Опоздания / отсутствие -->
+      <div class="modal-tab-panel" id="m-absence">
+        <div class="form-row">
+          <select id="absenceType">
+            <option value="late">Опоздаю</option>
+            <option value="skip">Не приду</option>
+          </select>
+          <select id="absenceTime">
+            <option value="После 1-й пары">После 1-й пары</option>
+            <option value="После 2-й пары">После 2-й пары</option>
+            <option value="После 3-й пары">После 3-й пары</option>
+            <option value="Своё время">Своё время</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="text" id="absenceCustomTime" placeholder="Своё время (например 10:30)" style="max-width:160px;">
+          <select id="absenceReason">
+            <option value="Без причины">Без причины</option>
+            <option value="Болезнь">Болезнь</option>
+            <option value="Уважительная причина">Уважительная причина</option>
+            <option value="Семейные обстоятельства">Семейные обстоятельства</option>
+            <option value="Дорога / пробки">Дорога / пробки</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="text" id="absenceComment" placeholder="Комментарий / детали (необязательно)">
+          <button onclick="saveAbsence()">Отметить</button>
+        </div>
+        <ul class="modal-list" id="absenceList"></ul>
+      </div>
     </div>
   </div>
 
@@ -409,12 +400,6 @@
       { num: 5, time: "16:00–17:30" },
       { num: 6, time: "17:30–19:00" }
     ];
-
-    // Ключ пары для хранения заданий: subject + "|" + date + "|" + num
-    // Но удобнее привязать к названию предмета (без даты), чтобы долги по предмету были общими.
-    function getSubjectKey(title) {
-      return title.replace(/\s+/g, ' ').trim();
-    }
 
     const scheduleData = {
       "2026-12-15": {
@@ -451,195 +436,31 @@
       { start: "2026-12-21", end: "2026-12-27", label: "22.12 – 27.12.2026" }
     ];
 
-    let currentWeek = 0;
-    let activeSubjectKey = null;
-    let activeLessonMeta = null;
-
-    // Хранилище заданий: { "Материаловедение (Практ.)": [{text, done}, ...] }
-    let tasksStore = JSON.parse(localStorage.getItem('groupem25_subject_tasks')) || {};
-
-    function saveTasks() {
-      localStorage.setItem('groupem25_subject_tasks', JSON.stringify(tasksStore));
-    }
-
-    function formatShort(iso) {
-      const [y, m, d] = iso.split('-');
-      const date = new Date(y, m - 1, d);
-      const days = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
-      return `${days[date.getDay()]}, ${d}.${m}`;
-    }
-
-    function getDaysOfWeek(startIso, endIso) {
-      const [sy, sm, sd] = startIso.split('-').map(Number);
-      const [ey, em, ed] = endIso.split('-').map(Number);
-      const start = new Date(sy, sm - 1, sd);
-      const end = new Date(ey, em - 1, ed);
-      const days = [];
-      let cur = new Date(start);
-      while (cur <= end) {
-        const y = cur.getFullYear();
-        const m = String(cur.getMonth() + 1).padStart(2, '0');
-        const d = String(cur.getDate()).padStart(2, '0');
-        days.push(`${y}-${m}-${d}`);
-        cur.setDate(cur.getDate() + 1);
-      }
-      return days;
-    }
-
-    function countTasksForSubject(subjectKey) {
-      const arr = tasksStore[subjectKey] || [];
-      const active = arr.filter(t => !t.done).length;
-      return { total: arr.length, active };
-    }
-
-    function renderWeek() {
-      const week = weeks[currentWeek];
-      const days = getDaysOfWeek(week.start, week.end);
-
-      document.getElementById('weekLabel').textContent = week.label;
-      document.getElementById('monthBadge').textContent = week.label;
-
-      document.getElementById('prevWeek').disabled = currentWeek === 0;
-      document.getElementById('nextWeek').disabled = currentWeek === weeks.length - 1;
-
-      const head = document.getElementById('schedule-head');
-      head.innerHTML = `<th>№</th><th>Время</th>` + days.map(d => `<th>${formatShort(d)}</th>`).join('');
-
-      const tbody = document.getElementById('schedule-body');
-      tbody.innerHTML = '';
-
-      slots.forEach(slot => {
-        const tr = document.createElement('tr');
-
-        const tdNum = document.createElement('td');
-        tdNum.className = 'col-num';
-        tdNum.textContent = slot.num;
-        tr.appendChild(tdNum);
-
-        const tdTime = document.createElement('td');
-        tdTime.className = 'col-time';
-        tdTime.textContent = slot.time;
-        tr.appendChild(tdTime);
-
-        days.forEach(dateIso => {
-          const td = document.createElement('td');
-          td.className = 'col-day';
-          const dayLessons = scheduleData[dateIso] || {};
-          const l = dayLessons[slot.num];
-
-          if (l) {
-            const key = getSubjectKey(l.title);
-            const { active } = countTasksForSubject(key);
-            const badge = active > 0 ? `<span class="pill" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b;margin-left:4px;">📌 ${active}</span>` : '';
-
-            td.innerHTML = `
-              <div class="lesson-card" onclick='openModal(${JSON.stringify(l)}, "${dateIso}")'>
-                <div class="lesson-title">${l.title} ${badge}</div>
-                <div class="lesson-meta">
-                  ${l.teacher ? `<span>👤 ${l.teacher}</span>` : ''}
-                  ${l.room ? `<span class="pill ${l.online ? 'online' : ''}">${l.online ? '🌐 Online' : '🚪 ' + l.room}</span>` : ''}
-                </div>
-                ${l.note ? `<div class="transfer-note">${l.note}</div>` : ''}
-              </div>
-            `;
-          } else {
-            td.innerHTML = `<div class="empty-cell">—</div>`;
-          }
-          tr.appendChild(td);
-        });
-
-        tbody.appendChild(tr);
-      });
-    }
-
-    function changeWeek(delta) {
-      const next = currentWeek + delta;
-      if (next < 0 || next >= weeks.length) return;
-      currentWeek = next;
-      renderWeek();
-    }
-
-    // ===== МОДАЛЬНОЕ ОКНО =====
-    function openModal(lesson, dateIso) {
-      activeSubjectKey = getSubjectKey(lesson.title);
-      activeLessonMeta = { ...lesson, dateIso };
-
-      document.getElementById('modalTitle').textContent = lesson.title;
-      document.getElementById('modalSubtitle').textContent = formatShort(dateIso);
-
-      let info = '';
-      if (lesson.teacher) info += `<div>👤 Преподаватель: <b>${lesson.teacher}</b></div>`;
-      if (lesson.room) info += `<div>${lesson.online ? '🌐 Формат: Online' : '🚪 Аудитория: <b>' + lesson.room + '</b>'}</div>`;
-      if (lesson.note) info += `<div style="color:#dc2626;font-weight:700;">${lesson.note}</div>`;
-      document.getElementById('modalLessonInfo').innerHTML = info || '<div>Информация о паре</div>';
-
-      document.getElementById('modalTaskInput').value = '';
-      renderModalTasks();
-      document.getElementById('modalOverlay').classList.add('open');
-    }
-
-    function closeModal() {
-      document.getElementById('modalOverlay').classList.remove('open');
-      activeSubjectKey = null;
-      activeLessonMeta = null;
-      renderWeek(); // обновить счётчики на карточках
-    }
-
-    function renderModalTasks() {
-      const list = document.getElementById('modalTaskList');
-      list.innerHTML = '';
-      const arr = tasksStore[activeSubjectKey] || [];
-
-      if (arr.length === 0) {
-        list.innerHTML = '<div class="modal-empty">Заданий пока нет. Добавь первое!</div>';
-        return;
-      }
-
-      arr.forEach((task, i) => {
-        const li = document.createElement('li');
-        li.className = `modal-task-item ${task.done ? 'done' : ''}`;
-        li.innerHTML = `
-          <div class="checkbox ${task.done ? 'checked' : ''}" onclick="toggleModalTask(${i})">${task.done ? '✓' : ''}</div>
-          <div class="task-text">${task.text}</div>
-          <button class="task-del" onclick="deleteModalTask(${i})">✕</button>
-        `;
-        list.appendChild(li);
-      });
-    }
-
-    function addModalTask() {
-      const input = document.getElementById('modalTaskInput');
-      const text = input.value.trim();
-      if (!text || !activeSubjectKey) return;
-
-      if (!tasksStore[activeSubjectKey]) tasksStore[activeSubjectKey] = [];
-      tasksStore[activeSubjectKey].push({ text, done: false });
-      saveTasks();
-      input.value = '';
-      renderModalTasks();
-      renderWeek();
-    }
-
-    function toggleModalTask(i) {
-      tasksStore[activeSubjectKey][i].done = !tasksStore[activeSubjectKey][i].done;
-      saveTasks();
-      renderModalTasks();
-      renderWeek();
-    }
-
-    function deleteModalTask(i) {
-      tasksStore[activeSubjectKey].splice(i, 1);
-      saveTasks();
-      renderModalTasks();
-      renderWeek();
-    }
-
-    // Закрытие по Esc
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    renderWeek();
-  </script>
-</body>
-</html>
+    // Список студентов из фото (28 чел.)
+    const students = [
+      { n: 1, code: "2511214", last: "Абрамов", first: "Иван", patronymic: "Вадимович" },
+      { n: 2, code: "2500617", last: "Андриянов", first: "Никита", patronymic: "Евгеньевич" },
+      { n: 3, code: "2410889", last: "Анисимов", first: "Никита", patronymic: "Владимирович" },
+      { n: 4, code: "2504658", last: "Белов", first: "Денис", patronymic: "Игоревич" },
+      { n: 5, code: "2500354", last: "Буканов", first: "Михаил", patronymic: "Андреевич" },
+      { n: 6, code: "2503775", last: "Гурьев", first: "Иван", patronymic: "Александрович" },
+      { n: 7, code: "2506405", last: "Дулин", first: "Ян", patronymic: "Игоревич" },
+      { n: 8, code: "2509772", last: "Касаткин", first: "Дмитрий", patronymic: "Васильевич" },
+      { n: 9, code: "2505333", last: "Кожевников", first: "Руслан", patronymic: "Денисович" },
+      { n: 10, code: "2507107", last: "Козырев", first: "Иван", patronymic: "Алексеевич" },
+      { n: 11, code: "2504329", last: "Кононов", first: "Алексей", patronymic: "Васильевич" },
+      { n: 12, code: "2508280", last: "Маринин", first: "Пётр", patronymic: "Андреевич" },
+      { n: 13, code: "2500364", last: "Морозова", first: "Анастасия", patronymic: "Александровна" },
+      { n: 14, code: "2511946", last: "Николаев", first: "Александр", patronymic: "Евгеньевич" },
+      { n: 15, code: "2203278", last: "Орловская", first: "Мария", patronymic: "Алексеевна" },
+      { n: 16, code: "2506605", last: "Родионов", first: "Даниил", patronymic: "Дмитриевич" },
+      { n: 17, code: "2508207", last: "Сальников", first: "Дмитрий", patronymic: "Михайлович" },
+      { n: 18, code: "2505023", last: "Селезнёв", first: "Владислав", patronymic: "Александрович" },
+      { n: 19, code: "2408616", last: "Соколов", first: "Антон", patronymic: "Алексеевич" },
+      { n: 20, code: "2507668", last: "Стрижов", first: "Матвей", patronymic: "Павлович" },
+      { n: 21, code: "2510727", last: "Сычев", first: "Максим", patronymic: "Сергеевич" },
+      { n: 22, code: "2508595", last: "Тимохин", first: "Дмитрий", patronymic: "Александрович" },
+      { n: 23, code: "2505839", last: "Федосеев", first: "Никита", patronymic: "Андреевич" },
+      { n: 24, code: "2508554", last: "Фомичев", first: "Матвей", patronymic: "Артемович" },
+      { n: 25, code: "2401348", last: "Шабаев", first: "Константин", patronymic: "Алексеевич" },
+      { n: 26, code: "
