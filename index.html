@@ -50,24 +50,13 @@
     header h1 { margin: 0; font-size: 24px; }
     header p { margin: 5px 0 0; opacity: 0.88; font-size: 13.5px; }
     .user-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: rgba(255,255,255,0.14);
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 8px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
     }
     .user-box button {
-      background: rgba(255,255,255,0.2);
-      border: none;
-      color: #fff;
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-size: 12px;
-      cursor: pointer;
+      background: rgba(255,255,255,0.2); border: none; color: #fff;
+      padding: 4px 9px; border-radius: 999px; font-size: 12px; cursor: pointer;
     }
     .user-box button:hover { background: rgba(255,255,255,0.35); }
 
@@ -227,6 +216,15 @@
     }
     .notif-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
 
+    .admin-tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .admin-tab-btn {
+      padding: 7px 13px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2);
+      font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .admin-tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: #93c5fd; }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+
     .auth-overlay {
       position: fixed; inset: 0; background: rgba(17,24,39,0.65); backdrop-filter: blur(4px);
       display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 2000;
@@ -242,16 +240,9 @@
       width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
       font-size: 14px; margin-bottom: 10px;
     }
-    .auth-list {
-      list-style: none; margin: 0 0 14px; padding: 0; max-height: 220px; overflow-y: auto;
-      border: 1px solid var(--border); border-radius: 10px;
-    }
-    .auth-list li {
-      padding: 9px 12px; cursor: pointer; border-bottom: 1px solid var(--border); font-size: 13.5px;
-    }
-    .auth-list li:last-child { border-bottom: none; }
-    .auth-list li:hover { background: var(--primary-soft); }
-    .auth-confirm { width: 100%; padding: 12px; font-size: 15px; }
+    .auth-hint { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .auth-btn { width: 100%; padding: 12px; font-size: 15px; }
+    .auth-conflict { color: var(--danger); font-size: 12.5px; margin-bottom: 8px; }
   </style>
 </head>
 <body>
@@ -275,7 +266,7 @@
       <button class="tab-btn" id="adminTabBtn" onclick="switchTab('admin', this)" style="display:none;">🔔 Для старосты <span id="notifCount"></span></button>
     </div>
 
-    <!-- Вкладка 1: Расписание -->
+    <!-- Вкладка 1 -->
     <div class="tab-panel active" id="tab-schedule">
       <section class="card">
         <h2>📅 Расписание занятий</h2>
@@ -291,7 +282,7 @@
           </table>
         </div>
         <div class="legend">
-          <span><i class="dot" style="background:#10b981"></i> Пара (кликни для заданий и объявлений)</span>
+          <span><i class="dot" style="background:#10b981"></i> Пара (кликни)</span>
           <span><i class="dot" style="background:#7dd3fc"></i> Online</span>
           <span><i class="dot" style="background:#dc2626"></i> Перенос</span>
           <span><i class="dot" style="background:#fef3c7; border:1px solid #d97706;"></i> Опоздание</span>
@@ -300,7 +291,7 @@
       </section>
     </div>
 
-    <!-- Вкладка 2: О группе -->
+    <!-- Вкладка 2 -->
     <div class="tab-panel" id="tab-about">
       <section class="card">
         <h2>🎓 О группе</h2>
@@ -336,7 +327,7 @@
       </section>
     </div>
 
-    <!-- Вкладка 3: Жалобы -->
+    <!-- Вкладка 3 -->
     <div class="tab-panel" id="tab-feedback">
       <section class="card">
         <h2>💬 Жалобы и предложения</h2>
@@ -346,7 +337,6 @@
             <option value="жалоба">Жалоба</option>
             <option value="вопрос">Вопрос</option>
           </select>
-          <input type="text" id="feedbackAuthor" placeholder="Кто вы? (необязательно)">
         </div>
         <div class="form-row">
           <input type="text" id="feedbackText" placeholder="Опишите суть жалобы, предложения или вопроса..." style="min-width: 100%;">
@@ -358,12 +348,24 @@
       </section>
     </div>
 
-    <!-- Вкладка 4: Для старосты -->
+    <!-- Вкладка 4: Админ (только староста/зам) -->
     <div class="tab-panel" id="tab-admin">
       <section class="card">
-        <h2>🔔 Уведомления для старосты</h2>
-        <p style="font-size:13px;color:var(--muted);margin-top:-8px;">Здесь собираются все действия студентов группы: опоздания, отсутствия, задания, объявления, жалобы и предложения.</p>
-        <ul class="notif-list" id="notifList"></ul>
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" onclick="switchAdminTab('notifs', this)">🔔 Уведомления</button>
+          <button class="admin-tab-btn" onclick="switchAdminTab('users', this)">👥 Пользователи и привязки</button>
+        </div>
+
+        <div class="admin-panel active" id="admin-notifs">
+          <h2>Уведомления</h2>
+          <ul class="notif-list" id="notifList"></ul>
+        </div>
+
+        <div class="admin-panel" id="admin-users">
+          <h2>Управление пользователями</h2>
+          <p style="font-size:13px;color:var(--muted);">Здесь можно сбросить привязку ФИО, если кто-то занял чужое имя или один студент ввёл ФИО дважды.</p>
+          <ul class="notif-list" id="usersList"></ul>
+        </div>
       </section>
     </div>
   </div>
@@ -429,14 +431,15 @@
     </div>
   </div>
 
-  <!-- Экран выбора студента -->
+  <!-- Экран ввода ФИО -->
   <div class="auth-overlay" id="authOverlay">
     <div class="auth-box">
-      <h2>Кто вы?</h2>
-      <p>Выберите себя из списка группы ЭМ-25 ИУП. Это нужно сделать один раз — потом сайт запомнит вас.</p>
-      <input type="text" id="authSearch" placeholder="Начните вводить фамилию..." oninput="renderAuthList()">
-      <ul class="auth-list" id="authList"></ul>
-      <button class="btn-primary auth-confirm" onclick="confirmUser()">Это я</button>
+      <h2>Введите ваше ФИО</h2>
+      <p>Введите фамилию, имя и отчество (или только фамилию — подсказка покажет варианты). Выбор закрепляется навсегда за этим браузером.</p>
+      <input type="text" id="authInput" placeholder="Например: Белов Денис Игоревич" oninput="renderAuthHints()">
+      <div class="auth-hint" id="authHint"></div>
+      <div class="auth-conflict" id="authConflict"></div>
+      <button class="btn-primary auth-btn" onclick="confirmUser()">Войти</button>
     </div>
   </div>
 
@@ -511,7 +514,6 @@
     ];
 
     let currentUser = null;
-    let pendingUser = null;
     let currentWeek = 0;
     let activeSubjectKey = null;
     let activeLessonMeta = null;
@@ -521,7 +523,17 @@
     let absenceStore = JSON.parse(localStorage.getItem('groupem25_absence')) || {};
     let feedbackStore = JSON.parse(localStorage.getItem('groupem25_feedback')) || [];
     let notifStore = JSON.parse(localStorage.getItem('groupem25_notifications')) || [];
+    let bindStore = JSON.parse(localStorage.getItem('groupem25_bindings')) || {}; // key: student.n -> deviceId
     let savedUser = JSON.parse(localStorage.getItem('groupem25_current_user')) || null;
+
+    const deviceId = (() => {
+      let id = localStorage.getItem('groupem25_device_id');
+      if (!id) {
+        id = 'dev-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+        localStorage.setItem('groupem25_device_id', id);
+      }
+      return id;
+    })();
 
     function saveAll() {
       localStorage.setItem('groupem25_tasks', JSON.stringify(tasksStore));
@@ -529,23 +541,17 @@
       localStorage.setItem('groupem25_absence', JSON.stringify(absenceStore));
       localStorage.setItem('groupem25_feedback', JSON.stringify(feedbackStore));
       localStorage.setItem('groupem25_notifications', JSON.stringify(notifStore));
+      localStorage.setItem('groupem25_bindings', JSON.stringify(bindStore));
     }
 
-    function fullName(s) {
-      return `${s.last} ${s.first} ${s.patronymic}`;
-    }
-
-    function getSubjectKey(title) {
-      return title.replace(/\s+/g, ' ').trim();
-    }
-
+    function fullName(s) { return `${s.last} ${s.first} ${s.patronymic}`; }
+    function getSubjectKey(title) { return title.replace(/\s+/g, ' ').trim(); }
     function formatShort(iso) {
       const [y, m, d] = iso.split('-');
       const date = new Date(y, m - 1, d);
       const days = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
       return `${days[date.getDay()]}, ${d}.${m}`;
     }
-
     function getDaysOfWeek(startIso, endIso) {
       const [sy, sm, sd] = startIso.split('-').map(Number);
       const [ey, em, ed] = endIso.split('-').map(Number);
@@ -563,7 +569,6 @@
       return days;
     }
 
-    // === УВЕДОМЛЕНИЯ ===
     function pushNotif(text) {
       notifStore.push({
         text,
@@ -576,48 +581,91 @@
 
     function updateNotifBadge() {
       const badge = document.getElementById('notifCount');
-      const unread = notifStore.length;
-      badge.textContent = unread > 0 ? `(${unread})` : '';
+      badge.textContent = notifStore.length > 0 ? `(${notifStore.length})` : '';
     }
 
     function isHead() {
       return currentUser && (currentUser.role === 'Староста' || currentUser.role === 'Зам. старосты');
     }
 
-    // === АВТОРИЗАЦИЯ ===
-    function renderAuthList() {
-      const q = document.getElementById('authSearch').value.trim().toLowerCase();
-      const list = document.getElementById('authList');
-      const filtered = students.filter(s =>
-        fullName(s).toLowerCase().includes(q) || s.last.toLowerCase().includes(q)
-      );
-      list.innerHTML = filtered.map(s => `
-        <li onclick="selectAuth(${s.n})" class="${pendingUser && pendingUser.n === s.n ? 'selected' : ''}">
-          <b>${s.last}</b> ${s.first} ${s.patronymic} ${s.role ? `<span class="role-badge ${s.role === 'Староста' ? 'role-head' : 'role-deputy'}">${s.role}</span>` : ''}
-        </li>
-      `).join('');
+    // === АВТОРИЗАЦИЯ ПО ВВОДУ ФИО ===
+    function findStudentByInput(value) {
+      const q = value.trim().toLowerCase().replace(/\s+/g, ' ');
+      if (!q) return null;
+      // Точное совпадение полного ФИО
+      const exact = students.find(s => fullName(s).toLowerCase() === q);
+      if (exact) return exact;
+      // Совпадение по фамилии (если уникальна)
+      const byLast = students.filter(s => s.last.toLowerCase() === q);
+      if (byLast.length === 1) return byLast[0];
+      // Частичное совпадение (начинается с)
+      const starts = students.filter(s => fullName(s).toLowerCase().startsWith(q));
+      if (starts.length === 1) return starts[0];
+      return null;
     }
 
-    function selectAuth(n) {
-      pendingUser = students.find(s => s.n === n);
-      renderAuthList();
+    function renderAuthHints() {
+      const val = document.getElementById('authInput').value.trim();
+      const hint = document.getElementById('authHint');
+      const conflict = document.getElementById('authConflict');
+      hint.textContent = '';
+      conflict.textContent = '';
+
+      if (!val) return;
+
+      const matches = students.filter(s =>
+        fullName(s).toLowerCase().includes(val.toLowerCase()) ||
+        s.last.toLowerCase().includes(val.toLowerCase())
+      );
+
+      if (matches.length === 0) {
+        hint.textContent = 'Такого студента нет в списке группы.';
+      } else if (matches.length <= 5) {
+        hint.innerHTML = 'Возможные варианты: ' + matches.map(s => `<b>${fullName(s)}</b>`).join('; ');
+      } else {
+        hint.textContent = `Найдено ${matches.length} совпадений — уточните фамилию и имя.`;
+      }
     }
 
     function confirmUser() {
-      if (!pendingUser) { alert('Выберите себя из списка'); return; }
-      currentUser = pendingUser;
+      const val = document.getElementById('authInput').value.trim();
+      const conflictEl = document.getElementById('authConflict');
+      conflictEl.textContent = '';
+
+      if (!val) { conflictEl.textContent = 'Введите ФИО.'; return; }
+
+      // Ищем точное совпадение по полному ФИО
+      const found = students.find(s => fullName(s).toLowerCase() === val.toLowerCase());
+      if (!found) {
+        conflictEl.textContent = 'Введите полное ФИО точно как в списке (например: Белов Денис Игоревич).';
+        return;
+      }
+
+      // Проверка: занято ли ФИО другим устройством
+      if (bindStore[found.n] && bindStore[found.n] !== deviceId) {
+        // Кто-то уже занял это ФИО
+        pushNotif(`ПОПЫТКА ВХОДА ПОД ЧУЖИМ ФИО: ${fullName(found)} (устройство ${deviceId.slice(0, 8)}...)`);
+        conflictEl.textContent = 'Это ФИО уже занято другим устройством. Обратитесь к старосте, чтобы он сбросил привязку.';
+        return;
+      }
+
+      // Привязываем
+      bindStore[found.n] = deviceId;
+      currentUser = found;
       localStorage.setItem('groupem25_current_user', JSON.stringify(currentUser));
+      saveAll();
+
       document.getElementById('authOverlay').classList.add('hidden');
       updateUserUI();
     }
 
     function logout() {
       currentUser = null;
-      pendingUser = null;
       localStorage.removeItem('groupem25_current_user');
       document.getElementById('authOverlay').classList.remove('hidden');
-      document.getElementById('authSearch').value = '';
-      renderAuthList();
+      document.getElementById('authInput').value = '';
+      document.getElementById('authHint').textContent = '';
+      document.getElementById('authConflict').textContent = '';
       updateUserUI();
     }
 
@@ -628,7 +676,7 @@
 
       if (currentUser) {
         box.style.display = 'flex';
-        label.textContent = `${currentUser.last} ${currentUser.first}`;
+        label.textContent = `${currentUser.last} ${currentUser.first}${currentUser.role ? ' · ' + currentUser.role : ''}`;
         adminBtn.style.display = isHead() ? 'inline-block' : 'none';
       } else {
         box.style.display = 'none';
@@ -641,7 +689,6 @@
     function renderWeek() {
       const week = weeks[currentWeek];
       const days = getDaysOfWeek(week.start, week.end);
-
       document.getElementById('weekLabel').textContent = week.label;
       document.getElementById('prevWeek').disabled = currentWeek === 0;
       document.getElementById('nextWeek').disabled = currentWeek === weeks.length - 1;
@@ -761,12 +808,13 @@
     }
 
     function addTask() {
+      if (!currentUser) return;
       const inp = document.getElementById('taskInput');
       const text = inp.value.trim();
       if (!text || !activeSubjectKey) return;
       if (!tasksStore[activeSubjectKey]) tasksStore[activeSubjectKey] = [];
       tasksStore[activeSubjectKey].push({ text, done: false });
-      pushNotif(`Добавлено задание по предмету «${activeSubjectKey}»: ${text}`);
+      pushNotif(`Добавлено задание по «${activeSubjectKey}»: ${text}`);
       saveAll(); inp.value = ''; renderModalTasks(); renderWeek();
     }
 
@@ -793,6 +841,7 @@
     }
 
     function addAnn() {
+      if (!currentUser) return;
       const inp = document.getElementById('annInput');
       const text = inp.value.trim();
       if (!text || !activeSubjectKey) return;
@@ -844,6 +893,7 @@
     }
 
     function saveAbsence() {
+      if (!currentUser) return;
       if (!activeLessonMeta) return;
       const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
       const type = document.getElementById('absenceType').value;
@@ -863,13 +913,22 @@
       saveAll(); renderModalAbsence(); renderWeek();
     }
 
-    // === ГЛАВНЫЕ ВКЛАДКИ ===
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
-      if (name === 'admin') renderNotifList();
+      if (name === 'admin') {
+        renderNotifList();
+        renderUsersList();
+      }
+    }
+
+    function switchAdminTab(name, btn) {
+      document.querySelectorAll('.admin-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('admin-' + name).classList.add('active');
     }
 
     function getVariant(student) { return student.n; }
@@ -944,12 +1003,13 @@
     }
 
     function addFeedback() {
+      if (!currentUser) { alert('Сначала войдите (укажите ФИО)'); return; }
       const type = document.getElementById('feedbackType').value;
-      const author = document.getElementById('feedbackAuthor').value.trim() || (currentUser ? fullName(currentUser) : '');
+      const author = currentUser ? fullName(currentUser) : 'Неизвестный';
       const text = document.getElementById('feedbackText').value.trim();
       if (!text) return;
       feedbackStore.push({ type, author, text, agreedBy: [] });
-      pushNotif(`Новая запись (${type}) от ${author || 'неизвестного'}: ${text}`);
+      pushNotif(`Новая запись (${type}) от ${author}: ${text}`);
       saveAll();
       document.getElementById('feedbackText').value = '';
       renderFeedback();
@@ -967,11 +1027,12 @@
     }
 
     function deleteFeedback(i) {
+      if (!isHead()) return;
       feedbackStore.splice(i, 1);
       saveAll(); renderFeedback();
     }
 
-    // === УВЕДОМЛЕНИЯ СТАРОСТЫ ===
+    // === АДМИН ===
     function renderNotifList() {
       const list = document.getElementById('notifList');
       list.innerHTML = '';
@@ -979,28 +1040,59 @@
         list.innerHTML = '<div class="modal-empty">Уведомлений пока нет</div>';
         return;
       }
-      notifStore.slice().reverse().forEach((n, idx) => {
-        const realIndex = notifStore.length - 1 - idx;
+      notifStore.slice().reverse().forEach((n) => {
+        const li = document.createElement('li');
+        li.className = 'notif-item';
+        li.innerHTML = `<div><b>${n.user}</b>: ${n.text}</div><div class="notif-time">${n.time}</div>`;
+        list.appendChild(li);
+      });
+    }
+
+    function renderUsersList() {
+      const list = document.getElementById('usersList');
+      list.innerHTML = '';
+      const entries = Object.entries(bindStore);
+      if (entries.length === 0) {
+        list.innerHTML = '<div class="modal-empty">Пока никто не закреплён</div>';
+        return;
+      }
+      entries.forEach(([nStr, dev]) => {
+        const student = students.find(s => s.n === Number(nStr));
+        if (!student) return;
         const li = document.createElement('li');
         li.className = 'notif-item';
         li.innerHTML = `
           <div>
-            <b>${n.user}</b>: ${n.text}
+            <b>${fullName(student)}</b> ${student.role ? `(${student.role})` : ''}<br>
+            <span style="font-size:11px;color:var(--muted);">Устройство: ${dev.slice(0, 8)}...</span>
           </div>
-          <div class="notif-time">${n.time}</div>
+          <button class="btn-primary" style="background:#dc2626; padding:6px 10px; font-size:12px;" onclick="resetBinding(${student.n})">Сбросить привязку</button>
         `;
         list.appendChild(li);
       });
     }
 
+    function resetBinding(n) {
+      if (!isHead()) return;
+      delete bindStore[n];
+      saveAll();
+      pushNotif(`Староста сбросил привязку ФИО для №${n}`);
+      renderUsersList();
+      renderNotifList();
+    }
+
+    // === ЗАПУСК ===
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
-    // Инициализация
     if (savedUser) {
       currentUser = savedUser;
+      if (!bindStore[currentUser.n]) {
+        bindStore[currentUser.n] = deviceId;
+        saveAll();
+      }
       document.getElementById('authOverlay').classList.add('hidden');
     } else {
-      renderAuthList();
+      document.getElementById('authOverlay').classList.remove('hidden');
     }
 
     updateUserUI();
@@ -1008,6 +1100,7 @@
     renderStudents();
     renderFeedback();
     renderNotifList();
+    renderUsersList();
   </script>
 </body>
 </html>
