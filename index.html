@@ -463,4 +463,363 @@
       { n: 23, code: "2505839", last: "Федосеев", first: "Никита", patronymic: "Андреевич" },
       { n: 24, code: "2508554", last: "Фомичев", first: "Матвей", patronymic: "Артемович" },
       { n: 25, code: "2401348", last: "Шабаев", first: "Константин", patronymic: "Алексеевич" },
-      { n: 26, code: "
+      { n: 26, code: "2507315", last: "Шаланов", first: "Захар", patronymic: "Николаевич" },
+      { n: 27, code: "2508451", last: "Шульпин", first: "Иван", patronymic: "Сергеевич" },
+      { n: 28, code: "2508598", last: "Юшеров", first: "Никита", patronymic: "Александрович" }
+    ];
+
+    let currentWeek = 0;
+    let activeSubjectKey = null;
+    let activeLessonMeta = null;
+
+    let tasksStore = JSON.parse(localStorage.getItem('groupem25_tasks')) || {};
+    let annStore = JSON.parse(localStorage.getItem('groupem25_ann')) || {};
+    let absenceStore = JSON.parse(localStorage.getItem('groupem25_absence')) || {};
+    let feedbackStore = JSON.parse(localStorage.getItem('groupem25_feedback')) || [];
+
+    function saveAll() {
+      localStorage.setItem('groupem25_tasks', JSON.stringify(tasksStore));
+      localStorage.setItem('groupem25_ann', JSON.stringify(annStore));
+      localStorage.setItem('groupem25_absence', JSON.stringify(absenceStore));
+      localStorage.setItem('groupem25_feedback', JSON.stringify(feedbackStore));
+    }
+
+    function getSubjectKey(title) {
+      return title.replace(/\s+/g, ' ').trim();
+    }
+
+    function formatShort(iso) {
+      const [y, m, d] = iso.split('-');
+      const date = new Date(y, m - 1, d);
+      const days = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
+      return `${days[date.getDay()]}, ${d}.${m}`;
+    }
+
+    function getDaysOfWeek(startIso, endIso) {
+      const [sy, sm, sd] = startIso.split('-').map(Number);
+      const [ey, em, ed] = endIso.split('-').map(Number);
+      const start = new Date(sy, sm - 1, sd);
+      const end = new Date(ey, em - 1, ed);
+      const days = [];
+      let cur = new Date(start);
+      while (cur <= end) {
+        const y = cur.getFullYear();
+        const m = String(cur.getMonth() + 1).padStart(2, '0');
+        const d = String(cur.getDate()).padStart(2, '0');
+        days.push(`${y}-${m}-${d}`);
+        cur.setDate(cur.getDate() + 1);
+      }
+      return days;
+    }
+
+    function renderWeek() {
+      const week = weeks[currentWeek];
+      const days = getDaysOfWeek(week.start, week.end);
+
+      document.getElementById('weekLabel').textContent = week.label;
+      document.getElementById('prevWeek').disabled = currentWeek === 0;
+      document.getElementById('nextWeek').disabled = currentWeek === weeks.length - 1;
+
+      const head = document.getElementById('schedule-head');
+      head.innerHTML = `<th>№</th><th>Время</th>` + days.map(d => `<th>${formatShort(d)}</th>`).join('');
+
+      const tbody = document.getElementById('schedule-body');
+      tbody.innerHTML = '';
+
+      slots.forEach(slot => {
+        const tr = document.createElement('tr');
+        const tdNum = document.createElement('td'); tdNum.className = 'col-num'; tdNum.textContent = slot.num; tr.appendChild(tdNum);
+        const tdTime = document.createElement('td'); tdTime.className = 'col-time'; tdTime.textContent = slot.time; tr.appendChild(tdTime);
+
+        days.forEach(dateIso => {
+          const td = document.createElement('td'); td.className = 'col-day';
+          const l = (scheduleData[dateIso] || {})[slot.num];
+
+          if (l) {
+            const key = getSubjectKey(l.title);
+            const activeTasks = (tasksStore[key] || []).filter(t => !t.done).length;
+            const annCount = (annStore[key] || []).length;
+            const absence = (absenceStore[dateIso + '|' + slot.num]) || null;
+
+            let absenceHtml = '';
+            if (absence) {
+              if (absence.type === 'late') {
+                const timeText = absence.time === 'Своё время' ? absence.customTime : absence.time;
+                absenceHtml = `<div class="absence-tag late">⏰ Опоздаю (${timeText})${absence.reason !== 'Без причины' ? ' · ' + absence.reason : ''}</div>`;
+              } else {
+                absenceHtml = `<div class="absence-tag skip">🚫 Не приду${absence.reason !== 'Без причины' ? ' · ' + absence.reason : ''}</div>`;
+              }
+            }
+
+            td.innerHTML = `
+              <div class="lesson-card" onclick='openModal(${JSON.stringify(l)}, "${dateIso}", ${slot.num})'>
+                <div class="lesson-title">${l.title}</div>
+                <div class="lesson-meta">
+                  ${l.teacher ? `<span>👤 ${l.teacher}</span>` : ''}
+                  ${l.room ? `<span class="pill ${l.online ? 'online' : ''}">${l.online ? '🌐 Online' : '🚪 ' + l.room}</span>` : ''}
+                </div>
+                ${l.note ? `<div class="transfer-note">${l.note}</div>` : ''}
+                ${activeTasks > 0 ? `<div class="pill" style="background:#fee2e2;border-color:#fca5a5;color:#991b1b;width:max-content;">📌 Заданий: ${activeTasks}</div>` : ''}
+                ${annCount > 0 ? `<div class="pill" style="background:#e0f2fe;border-color:#7dd3fc;color:#075985;width:max-content;">📢 Объявлений: ${annCount}</div>` : ''}
+                ${absenceHtml}
+              </div>
+            `;
+          } else {
+            td.innerHTML = `<div class="empty-cell">—</div>`;
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    function changeWeek(d) {
+      const next = currentWeek + d;
+      if (next < 0 || next >= weeks.length) return;
+      currentWeek = next;
+      renderWeek();
+    }
+
+    // ===== МОДАЛКА =====
+    function openModal(lesson, dateIso, slotNum) {
+      activeSubjectKey = getSubjectKey(lesson.title);
+      activeLessonMeta = { ...lesson, dateIso, slotNum };
+
+      document.getElementById('modalTitle').textContent = lesson.title;
+      document.getElementById('modalSubtitle').textContent = formatShort(dateIso);
+
+      let info = '';
+      if (lesson.teacher) info += `<div>👤 ${lesson.teacher}</div>`;
+      if (lesson.room) info += `<div>${lesson.online ? '🌐 Online' : '🚪 Ауд. ' + lesson.room}</div>`;
+      if (lesson.note) info += `<div style="color:#dc2626;font-weight:700;">${lesson.note}</div>`;
+      document.getElementById('modalLessonInfo').innerHTML = info || '<div>Информация о паре</div>';
+
+      renderModalTasks();
+      renderModalAnn();
+      renderModalAbsence();
+
+      // Сброс на вкладку заданий
+      document.querySelectorAll('.modal-tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      document.querySelectorAll('.modal-tab-panel').forEach((p, i) => p.classList.toggle('active', i === 0));
+
+      document.getElementById('modalOverlay').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('open');
+      renderWeek();
+    }
+
+    function switchModalTab(name, btn) {
+      document.querySelectorAll('.modal-tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.modal-tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('m-' + name).classList.add('active');
+    }
+
+    function renderModalTasks() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+      const arr = tasksStore[activeSubjectKey] || [];
+      if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Заданий пока нет</div>'; return; }
+      arr.forEach((t, i) => {
+        const li = document.createElement('li');
+        li.className = t.done ? 'done' : '';
+        li.innerHTML = `
+          <div class="checkbox ${t.done ? 'checked' : ''}" onclick="toggleTask(${i})">${t.done ? '✓' : ''}</div>
+          <div class="task-text">${t.text}</div>
+          <button class="item-del" onclick="deleteTask(${i})">✕</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function addTask() {
+      const inp = document.getElementById('taskInput');
+      const text = inp.value.trim();
+      if (!text || !activeSubjectKey) return;
+      if (!tasksStore[activeSubjectKey]) tasksStore[activeSubjectKey] = [];
+      tasksStore[activeSubjectKey].push({ text, done: false });
+      saveAll(); inp.value = ''; renderModalTasks(); renderWeek();
+    }
+
+    function toggleTask(i) {
+      tasksStore[activeSubjectKey][i].done = !tasksStore[activeSubjectKey][i].done;
+      saveAll(); renderModalTasks(); renderWeek();
+    }
+
+    function deleteTask(i) {
+      tasksStore[activeSubjectKey].splice(i, 1);
+      saveAll(); renderModalTasks(); renderWeek();
+    }
+
+    // Объявления
+    function renderModalAnn() {
+      const list = document.getElementById('annList');
+      list.innerHTML = '';
+      const arr = annStore[activeSubjectKey] || [];
+      if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Объявлений нет</div>'; return; }
+      arr.forEach((a, i) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<div class="task-text">📢 ${a.text}</div><button class="item-del" onclick="deleteAnn(${i})">✕</button>`;
+        list.appendChild(li);
+      });
+    }
+
+    function addAnn() {
+      const inp = document.getElementById('annInput');
+      const text = inp.value.trim();
+      if (!text || !activeSubjectKey) return;
+      if (!annStore[activeSubjectKey]) annStore[activeSubjectKey] = [];
+      annStore[activeSubjectKey].push({ text });
+      saveAll(); inp.value = ''; renderModalAnn(); renderWeek();
+    }
+
+    function deleteAnn(i) {
+      annStore[activeSubjectKey].splice(i, 1);
+      saveAll(); renderModalAnn(); renderWeek();
+    }
+
+    // Опоздания / не приду
+    function renderModalAbsence() {
+      const list = document.getElementById('absenceList');
+      list.innerHTML = '';
+      if (!activeLessonMeta) return;
+      const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
+      const a = absenceStore[key];
+      if (!a) { list.innerHTML = '<div class="modal-empty">Отметок нет</div>'; return; }
+      const timeText = a.type === 'late' ? (a.time === 'Своё время' ? a.customTime : a.time) : '';
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <div class="task-text">
+          ${a.type === 'late' ? '⏰ Опоздаю' : '🚫 Не приду'} 
+          ${timeText ? '(' + timeText + ')' : ''} 
+          · Причина: ${a.reason}
+          ${a.comment ? ' · ' + a.comment : ''}
+        </div>
+        <button class="item-del" onclick="deleteAbsence('${key}')">✕</button>
+      `;
+      list.appendChild(li);
+    }
+
+    function saveAbsence() {
+      if (!activeLessonMeta) return;
+      const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
+      absenceStore[key] = {
+        type: document.getElementById('absenceType').value,
+        time: document.getElementById('absenceTime').value,
+        customTime: document.getElementById('absenceCustomTime').value.trim(),
+        reason: document.getElementById('absenceReason').value,
+        comment: document.getElementById('absenceComment').value.trim()
+      };
+      saveAll(); renderModalAbsence(); renderWeek();
+    }
+
+    function deleteAbsence(key) {
+      delete absenceStore[key];
+      saveAll(); renderModalAbsence(); renderWeek();
+    }
+
+    // ===== ВКЛАДКИ ГЛАВНЫЕ =====
+    function switchTab(name, btn) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+    }
+
+    // ===== СТУДЕНТЫ И ВАРИАНТЫ =====
+    // Вариант по умолчанию = порядковый номер в списке
+    function getVariant(student) {
+      return student.n;
+    }
+
+    function renderStudents() {
+      const tbody = document.getElementById('students-body');
+      tbody.innerHTML = students.map(s => `
+        <tr>
+          <td>${s.n}</td>
+          <td>${s.code}</td>
+          <td>${s.last}</td>
+          <td>${s.first}</td>
+          <td>${s.patronymic}</td>
+          <td><b>${getVariant(s)}</b></td>
+        </tr>
+      `).join('');
+    }
+
+    function searchStudent() {
+      const q = document.getElementById('studentSearchInput').value.trim().toLowerCase();
+      const res = document.getElementById('studentResult');
+      if (!q) { res.classList.remove('show'); return; }
+      const found = students.find(s =>
+        (s.last + ' ' + s.first + ' ' + s.patronymic).toLowerCase().includes(q) ||
+        s.last.toLowerCase().includes(q) ||
+        s.code.includes(q)
+      );
+      if (found) {
+        res.innerHTML = `
+          <b>${found.last} ${found.first} ${found.patronymic}</b><br>
+          Номер в списке: ${found.n} · Личный номер: ${found.code}<br>
+          <span style="font-size:16px;font-weight:700;color:#1e3a8a;">Ваш вариант: ${getVariant(found)}</span>
+          <div style="margin-top:6px;font-size:12px;color:#374151;">Если вариант задан преподавателем иначе — уточни у старосты, можно внести вручную.</div>
+        `;
+        res.classList.add('show');
+      } else {
+        res.innerHTML = 'Студент не найден. Проверь написание фамилии.';
+        res.classList.add('show');
+      }
+    }
+
+    // ===== ЖАЛОБЫ / ПРЕДЛОЖЕНИЯ =====
+    function renderFeedback() {
+      const list = document.getElementById('feedbackList');
+      list.innerHTML = '';
+      if (feedbackStore.length === 0) {
+        list.innerHTML = '<div class="modal-empty">Пока нет записей</div>';
+        return;
+      }
+      feedbackStore.slice().reverse().forEach((f, idx) => {
+        const realIndex = feedbackStore.length - 1 - idx;
+        const li = document.createElement('li');
+        li.className = 'complaint-item';
+        li.innerHTML = `
+          <span class="complaint-type type-${f.type}">${f.type.toUpperCase()}</span>
+          ${f.author ? `<span style="font-weight:600;">${f.author}</span> · ` : ''}
+          <span>${f.text}</span>
+          <button class="item-del" style="float:right;" onclick="deleteFeedback(${realIndex})">✕</button>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    function addFeedback() {
+      const type = document.getElementById('feedbackType').value;
+      const author = document.getElementById('feedbackAuthor').value.trim();
+      const text = document.getElementById('feedbackText').value.trim();
+      if (!text) return;
+      feedbackStore.push({ type, author, text });
+      saveAll();
+      document.getElementById('feedbackText').value = '';
+      renderFeedback();
+    }
+
+    function deleteFeedback(i) {
+      feedbackStore.splice(i, 1);
+      saveAll(); renderFeedback();
+    }
+
+    function copyFeedback() {
+      if (feedbackStore.length === 0) { alert('Нет записей для копирования'); return; }
+      const text = feedbackStore.map((f, i) => `${i + 1}. [${f.type}] ${f.author ? f.author + ': ' : ''}${f.text}`).join('\n');
+      navigator.clipboard.writeText(text).then(() => alert('Скопировано! Можно вставить старосте в чат.'));
+    }
+
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    renderWeek();
+    renderStudents();
+    renderFeedback();
+  </script>
+</body>
+</html>
