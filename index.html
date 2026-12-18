@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EM-25 | Расписание и задания</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f6f8; }
+    h1 { text-align: center; }
+    .container { max-width: 900px; margin: auto; display: grid; gap: 20px; }
+    .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+    input, button { padding: 8px 12px; margin: 4px; border-radius: 6px; border: 1px solid #ccc; }
+    button { background: #2563eb; color: white; border: none; cursor: pointer; }
+    button:hover { background: #1d4ed8; }
+    ul { list-style: none; padding: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #eee; }
+    .done { text-decoration: line-through; color: #888; }
+  </style>
+</head>
+<body>
+  <h1>Группа EM-25</h1>
+  <div class="container">
+    
+    <!-- Расписание -->
+    <div class="card">
+      <h2>Расписание</h2>
+      <div id="schedule"></div>
+    </div>
+
+    <!-- Долги / Задания -->
+    <div class="card">
+      <h2>Долги и задания</h2>
+      <div>
+        <input type="text" id="taskInput" placeholder="Название задания (например: Лаба по физике)">
+        <input type="date" id="taskDate">
+        <button onclick="addTask()">Добавить</button>
+      </div>
+      <ul id="taskList"></ul>
+    </div>
+
+  </div>
+
+  <script>
+    // Простое расписание (можно менять в коде)
+    const schedule = [
+      { day: "Понедельник", lessons: ["Матан 9:00", "Физика 10:40", "Программирование 12:20"] },
+      { day: "Вторник", lessons: ["История 9:00", "Английский 10:40"] },
+      { day: "Среда", lessons: ["Матан 9:00", "Базы данных 10:40"] },
+      { day: "Четверг", lessons: ["Физкультура 9:00", "ООП 10:40"] },
+      { day: "Пятница", lessons: ["Сети 9:00", "Практика 10:40"] }
+    ];
+
+    // Рендер расписания
+    const scheduleDiv = document.getElementById('schedule');
+    schedule.forEach(day => {
+      scheduleDiv.innerHTML += `<h3>${day.day}</h3><ul>${day.lessons.map(l => `<li>${l}</li>`).join('')}</ul>`;
+    });
+
+    // Задания с сохранением в localStorage (чтобы не пропадали при перезагрузке)
+    let tasks = JSON.parse(localStorage.getItem('em25_tasks')) || [];
+
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      list.innerHTML = '';
+      tasks.forEach((task, index) => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span class="${task.done ? 'done' : ''}">${task.name} (до ${task.date || 'без даты'})</span>
+          <div>
+            <button onclick="toggleTask(${index})">✓</button>
+            <button onclick="deleteTask(${index})">✕</button>
+          </div>
+        `;
+        list.appendChild(li);
+      });
+      localStorage.setItem('em25_tasks', JSON.stringify(tasks));
+    }
+
+    function addTask() {
+      const name = document.getElementById('taskInput').value.trim();
+      const date = document.getElementById('taskDate').value;
+      if (!name) return;
+      tasks.push({ name, date, done: false });
+      document.getElementById('taskInput').value = '';
+      renderTasks();
+    }
+
+    function toggleTask(i) {
+      tasks[i].done = !tasks[i].done;
+      renderTasks();
+    }
+
+    function deleteTask(i) {
+      tasks.splice(i, 1);
+      renderTasks();
+    }
+
+    renderTasks();
+  </script>
+</body>
+</html>
