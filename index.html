@@ -3,36 +3,74 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>EM-25 | Расписание и задания</title>
+  <title>ЭМ-25 ИУП | Расписание и долги</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f6f8; }
-    h1 { text-align: center; }
-    .container { max-width: 900px; margin: auto; display: grid; gap: 20px; }
-    .card { background: white; padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
-    input, button { padding: 8px 12px; margin: 4px; border-radius: 6px; border: 1px solid #ccc; }
-    button { background: #2563eb; color: white; border: none; cursor: pointer; }
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #2563eb;
+      --danger: #dc2626;
+      --border: #e5e7eb;
+    }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; margin: 0; padding: 20px; background: var(--bg); color: var(--text); }
+    h1 { text-align: center; margin-bottom: 8px; }
+    .subtitle { text-align: center; color: var(--muted); margin-bottom: 24px; font-size: 14px; }
+    .container { max-width: 960px; margin: auto; display: grid; gap: 20px; }
+    .card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+    h2 { margin-top: 0; border-bottom: 2px solid var(--border); padding-bottom: 10px; }
+    
+    /* Расписание */
+    .day-block { margin-bottom: 16px; padding: 12px; border-radius: 8px; background: #f9fafb; border: 1px solid var(--border); }
+    .day-title { font-weight: 700; margin-bottom: 8px; font-size: 16px; color: var(--primary); }
+    .lesson { display: grid; grid-template-columns: 130px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 14px; }
+    .lesson:last-child { border-bottom: none; }
+    .time { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .lesson-title { font-weight: 600; }
+    .lesson-meta { font-size: 12px; color: var(--muted); }
+    .transfer { color: var(--danger); font-weight: 600; font-size: 12px; }
+    .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; background: #dbeafe; color: #1e40af; font-size: 11px; margin-left: 6px; }
+    .online-badge { background: #dcfce7; color: #166534; }
+    .offline-badge { background: #fef3c7; color: #92400e; }
+
+    /* Задачи */
+    .task-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    input, button { padding: 8px 12px; border-radius: 6px; border: 1px solid #d1d5db; font-size: 14px; }
+    input[type="text"] { flex: 1; min-width: 200px; }
+    button { background: var(--primary); color: white; border: none; cursor: pointer; font-weight: 600; }
     button:hover { background: #1d4ed8; }
-    ul { list-style: none; padding: 0; }
-    li { display: flex; justify-content: space-between; align-items: center; padding: 8px; border-bottom: 1px solid #eee; }
-    .done { text-decoration: line-through; color: #888; }
+    button.secondary { background: #e5e7eb; color: #374151; }
+    button.secondary:hover { background: #d1d5db; }
+    button.danger { background: var(--danger); }
+    button.danger:hover { background: #b91c1c; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid var(--border); gap: 10px; }
+    li:last-child { border-bottom: none; }
+    .done { text-decoration: line-through; color: var(--muted); }
+    .task-info { flex: 1; }
+    .task-date { font-size: 12px; color: var(--muted); margin-left: 8px; }
+    .task-actions { display: flex; gap: 6px; }
   </style>
 </head>
 <body>
-  <h1>Группа EM-25</h1>
+  <h1>Группа ЭМ-25 ИУП</h1>
+  <div class="subtitle">Расписание пар и список долгов / заданий</div>
+
   <div class="container">
     
     <!-- Расписание -->
     <div class="card">
-      <h2>Расписание</h2>
+      <h2>📅 Расписание (декабрь 2026)</h2>
       <div id="schedule"></div>
     </div>
 
-    <!-- Долги / Задания -->
+    <!-- Задания -->
     <div class="card">
-      <h2>Долги и задания</h2>
-      <div>
-        <input type="text" id="taskInput" placeholder="Название задания (например: Лаба по физике)">
-        <input type="date" id="taskDate">
+      <h2>📝 Долги и задания</h2>
+      <div class="task-form">
+        <input type="text" id="taskInput" placeholder="Что сдать? (например: Лаба по механике)">
+        <input type="date" id="taskDate" title="Дедлайн">
         <button onclick="addTask()">Добавить</button>
       </div>
       <ul id="taskList"></ul>
@@ -41,34 +79,108 @@
   </div>
 
   <script>
-    // Простое расписание (можно менять в коде)
+    // Твоё расписание (пропущенные дни = выходные)
     const schedule = [
-      { day: "Понедельник", lessons: ["Матан 9:00", "Физика 10:40", "Программирование 12:20"] },
-      { day: "Вторник", lessons: ["История 9:00", "Английский 10:40"] },
-      { day: "Среда", lessons: ["Матан 9:00", "Базы данных 10:40"] },
-      { day: "Четверг", lessons: ["Физкультура 9:00", "ООП 10:40"] },
-      { day: "Пятница", lessons: ["Сети 9:00", "Практика 10:40"] }
+      {
+        date: "15.12.2026, Вторник",
+        lessons: [
+          { time: "17:00 - 19:00", title: "Материаловедение (Практические)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 17.12.2026", transfer: true }
+        ]
+      },
+      {
+        date: "16.12.2026, Среда",
+        lessons: [
+          { time: "09:00 - 10:35", title: "Учебная практика", room: "ул. Ульянова, 10" },
+          { time: "10:25 - 12:00", title: "Учебная практика", room: "ул. Ульянова, 10" },
+          { time: "17:00 - 19:00", title: "Механика (Практические)", teacher: "Лазуткина Н. А.", room: "Online", online: true }
+        ]
+      },
+      {
+        date: "17.12.2026, Четверг",
+        lessons: [
+          { time: "17:00 - 19:00", title: "Материаловедение (Практические)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС с 15.12.2026", transfer: true, room: "12" }
+        ]
+      },
+      {
+        date: "19.12.2026, Суббота",
+        lessons: [
+          { time: "08:30 - 10:05", title: "Материаловедение (Лекционные)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 27.12.2026", transfer: true },
+          { time: "10:25 - 12:00", title: "Материаловедение (Практические)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 27.12.2026", transfer: true }
+        ]
+      },
+      {
+        date: "24.12.2026, Четверг",
+        lessons: [
+          { time: "17:00 - 19:00", title: "Материаловедение (Практические)", teacher: "Коновалова К. А.", room: "12" }
+        ]
+      },
+      {
+        date: "25.12.2026, Пятница",
+        lessons: [] // В пятницу у ЭМ-25 пар нет
+      },
+      {
+        date: "26.12.2026, Суббота",
+        lessons: [
+          { time: "08:30 - 10:05", title: "Механика (Практические)", teacher: "Лазуткина Н. А.", room: "Online", online: true },
+          { time: "10:25 - 12:00", title: "Механика (Практические)", teacher: "Лазуткина Н. А.", room: "Online", online: true }
+        ]
+      },
+      {
+        date: "27.12.2026, Воскресенье",
+        lessons: [
+          { time: "08:30 - 10:05", title: "Материаловедение (Лекционные)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС с 19.12.2026", transfer: true, room: "12" },
+          { time: "10:25 - 12:00", title: "Материаловедение (Практические)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС с 19.12.2026", transfer: true, room: "12" }
+        ]
+      }
     ];
 
-    // Рендер расписания
     const scheduleDiv = document.getElementById('schedule');
     schedule.forEach(day => {
-      scheduleDiv.innerHTML += `<h3>${day.day}</h3><ul>${day.lessons.map(l => `<li>${l}</li>`).join('')}</ul>`;
+      const lessonsHtml = day.lessons.length 
+        ? day.lessons.map(l => `
+            <div class="lesson">
+              <div class="time">${l.time}</div>
+              <div>
+                <div class="lesson-title">
+                  ${l.title}
+                  ${l.online ? '<span class="badge online-badge">Online</span>' : ''}
+                  ${l.room && !l.online ? `<span class="badge offline-badge">ауд. ${l.room}</span>` : ''}
+                </div>
+                <div class="lesson-meta">${l.teacher ? `Преп.: ${l.teacher}` : ''}</div>
+                ${l.note ? `<div class="transfer">${l.note}</div>` : ''}
+              </div>
+            </div>
+          `).join('')
+        : '<div class="lesson-meta">Пар нет</div>';
+
+      scheduleDiv.innerHTML += `
+        <div class="day-block">
+          <div class="day-title">${day.date}</div>
+          ${lessonsHtml}
+        </div>
+      `;
     });
 
-    // Задания с сохранением в localStorage (чтобы не пропадали при перезагрузке)
+    // Задания с сохранением в localStorage
     let tasks = JSON.parse(localStorage.getItem('em25_tasks')) || [];
 
     function renderTasks() {
       const list = document.getElementById('taskList');
       list.innerHTML = '';
+      if (tasks.length === 0) {
+        list.innerHTML = '<li><span class="lesson-meta">Пока нет добавленных заданий</span></li>';
+        return;
+      }
       tasks.forEach((task, index) => {
         const li = document.createElement('li');
         li.innerHTML = `
-          <span class="${task.done ? 'done' : ''}">${task.name} (до ${task.date || 'без даты'})</span>
-          <div>
-            <button onclick="toggleTask(${index})">✓</button>
-            <button onclick="deleteTask(${index})">✕</button>
+          <div class="task-info">
+            <span class="${task.done ? 'done' : ''}">${task.name}</span>
+            ${task.date ? `<span class="task-date">до ${task.date}</span>` : ''}
+          </div>
+          <div class="task-actions">
+            <button class="secondary" onclick="toggleTask(${index})">${task.done ? '↩' : '✓'}</button>
+            <button class="danger" onclick="deleteTask(${index})">✕</button>
           </div>
         `;
         list.appendChild(li);
@@ -82,6 +194,7 @@
       if (!name) return;
       tasks.push({ name, date, done: false });
       document.getElementById('taskInput').value = '';
+      document.getElementById('taskDate').value = '';
       renderTasks();
     }
 
