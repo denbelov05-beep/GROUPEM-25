@@ -106,6 +106,7 @@
     .task-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .task-type-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1e40af; text-transform: uppercase; letter-spacing: 0.3px; }
     .task-date-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; }
+    .pin-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e0e7ff; color: #3730a3; }
     .task-title { font-weight: 700; font-size: 13.5px; color: #0f172a; }
     .task-note { font-size: 12px; color: #475569; background: #fff; border: 1px dashed var(--border); border-radius: 8px; padding: 6px 10px; }
     .task-actions { display: flex; gap: 6px; margin-left: auto; }
@@ -164,7 +165,7 @@
         <p>ЭМ-25 ИУП · Электрометаллургия · Индивидуальный учебный план</p>
       </div>
       <div class="user-box">
-        <span id="adminStatus">Режим просмотра</span>
+        <span id="adminStatus">Студент ЭМ-25</span>
         <button id="adminBtn" onclick="openAuth()">🔒 Староста</button>
       </div>
     </header>
@@ -298,6 +299,12 @@
           </div>
           <div class="form-row">
             <input type="text" id="taskNote" placeholder="Примечание (ссылка, страница, детали)">
+          </div>
+          <div class="form-row">
+            <select id="taskScope">
+              <option value="subject">📌 Закрепить на всех колонках этого предмета</option>
+              <option value="lesson">📎 Только на этой паре</option>
+            </select>
             <button onclick="addTask()">+ Добавить</button>
           </div>
         </div>
@@ -308,6 +315,12 @@
         <div id="annAdminForm" style="display:none;">
           <div class="form-row">
             <input type="text" id="annInput" placeholder="Текст объявления...">
+          </div>
+          <div class="form-row">
+            <select id="annScope">
+              <option value="subject">📌 Закрепить на всех колонках этого предмета</option>
+              <option value="lesson">📎 Только на этой паре</option>
+            </select>
             <button onclick="addAnn()">+ Добавить</button>
           </div>
         </div>
@@ -373,7 +386,6 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // Пароль старосты
     const ADMIN_PASSWORD = "GROUPEM-25_MasterKey!2026";
     let isAdmin = sessionStorage.getItem('em25_admin') === '1';
 
@@ -530,7 +542,7 @@
     }
 
     function updateAdminUI() {
-      document.getElementById('adminStatus').textContent = isAdmin ? 'Режим старосты ✎' : 'Режим просмотра';
+      document.getElementById('adminStatus').textContent = isAdmin ? 'Староста ЭМ-25 ✎' : 'Студент ЭМ-25';
       document.getElementById('adminBtn').textContent = isAdmin ? 'Выйти' : '🔒 Староста';
       document.getElementById('taskAdminForm').style.display = isAdmin ? 'block' : 'none';
       document.getElementById('annAdminForm').style.display = isAdmin ? 'block' : 'none';
@@ -542,6 +554,23 @@
     }
 
     // === РАСПИСАНИЕ ===
+    function getLessonItems(store, subjectKey, dateIso, slotNum) {
+      const subjectItems = store[subjectKey] || {};
+      const lessonItems = store['__lesson__' + dateIso + '|' + slotNum] || {};
+      const merged = [];
+      Object.entries(subjectItems).forEach(([id, item]) => {
+        if (item.scope === 'lesson') {
+          if (item.lessonKey === dateIso + '|' + slotNum) merged.push([id, item, true]);
+        } else {
+          merged.push([id, item, false]);
+        }
+      });
+      Object.entries(lessonItems).forEach(([id, item]) => {
+        merged.push([id, item, true]);
+      });
+      return merged;
+    }
+
     function renderWeek() {
       const week = weeks[currentWeek];
       const days = getDaysOfWeek(week.start, week.end);
@@ -566,10 +595,10 @@
 
           if (l) {
             const key = getSubjectKey(l.title);
-            const tasksArr = tasksStore[key] ? Object.values(tasksStore[key]) : [];
-            const activeTasks = tasksArr.filter(t => !t.done).length;
-            const annArr = annStore[key] ? Object.values(annStore[key]) : [];
-            const annCount = annArr.length;
+            const tasks = getLessonItems(tasksStore, key, dateIso, slot.num);
+            const activeTasks = tasks.filter(([, t]) => !t.done).length;
+            const anns = getLessonItems(annStore, key, dateIso, slot.num);
+            const annCount = anns.length;
             const absenceMap = absenceStore[dateIso + '|' + slot.num] || {};
             const absenceList = Object.values(absenceMap);
 
@@ -665,21 +694,23 @@
     function renderModalTasks() {
       const list = document.getElementById('taskList');
       list.innerHTML = '';
-      const raw = tasksStore[activeSubjectKey] || {};
-      const arr = Object.entries(raw);
-      if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Заданий пока нет</div>'; return; }
-      arr.forEach(([id, t]) => {
+      if (!activeSubjectKey || !activeLessonMeta) return;
+      const items = getLessonItems(tasksStore, activeSubjectKey, activeLessonMeta.dateIso, activeLessonMeta.slotNum);
+      if (items.length === 0) { list.innerHTML = '<div class="modal-empty">Заданий пока нет</div>'; return; }
+      items.forEach(([id, t, isLesson]) => {
         const dateBadge = t.date ? `<span class="task-date-badge">до ${t.date.split('-').reverse().join('.')}</span>` : '';
+        const scopeBadge = t.scope === 'lesson' ? `<span class="pin-badge">📎 эта пара</span>` : `<span class="pin-badge">📌 весь предмет</span>`;
         const noteHtml = t.note ? `<div class="task-note">📝 ${t.note}</div>` : '';
         const li = document.createElement('li');
         li.innerHTML = `
           <div class="task-card ${t.done ? 'done' : ''}">
             <div class="task-head">
-              ${isAdmin ? `<div class="checkbox ${t.done ? 'checked' : ''}" onclick="toggleTask('${id}')">${t.done ? '✓' : ''}</div>` : ''}
+              ${isAdmin ? `<div class="checkbox ${t.done ? 'checked' : ''}" onclick="toggleTask('${id}', ${isLesson})">${t.done ? '✓' : ''}</div>` : ''}
               <span class="task-type-badge">${t.action || 'Задание'}</span>
               ${dateBadge}
+              ${scopeBadge}
               <div class="task-title">${t.text}</div>
-              ${isAdmin ? `<div class="task-actions"><button class="item-del" onclick="deleteTask('${id}')">✕</button></div>` : ''}
+              ${isAdmin ? `<div class="task-actions"><button class="item-del" onclick="deleteTask('${id}', ${isLesson})">✕</button></div>` : ''}
             </div>
             ${noteHtml}
           </div>
@@ -694,21 +725,28 @@
       const date = document.getElementById('taskDate').value;
       const text = document.getElementById('taskInput').value.trim();
       const note = document.getElementById('taskNote').value.trim();
+      const scope = document.getElementById('taskScope').value;
       if (!text || !activeSubjectKey) return;
-      db.ref('tasks/' + activeSubjectKey).push({ action, date, text, note, done: false });
+      const payload = { action, date, text, note, done: false, scope };
+      if (scope === 'lesson') {
+        payload.lessonKey = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
+        db.ref('tasks/' + activeSubjectKey).push(payload);
+      } else {
+        db.ref('tasks/' + activeSubjectKey).push(payload);
+      }
       pushNotif(`Добавлено задание по «${activeSubjectKey}»: ${text}`);
       document.getElementById('taskInput').value = '';
       document.getElementById('taskNote').value = '';
       document.getElementById('taskDate').value = '';
     }
 
-    function toggleTask(id) {
+    function toggleTask(id, isLesson) {
       if (!isAdmin) return;
       const ref = db.ref('tasks/' + activeSubjectKey + '/' + id + '/done');
       ref.once('value').then(snap => ref.set(!snap.val()));
     }
 
-    function deleteTask(id) {
+    function deleteTask(id, isLesson) {
       if (!isAdmin) return;
       db.ref('tasks/' + activeSubjectKey + '/' + id).remove();
     }
@@ -716,17 +754,19 @@
     function renderModalAnn() {
       const list = document.getElementById('annList');
       list.innerHTML = '';
-      const raw = annStore[activeSubjectKey] || {};
-      const arr = Object.entries(raw);
-      if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Объявлений нет</div>'; return; }
-      arr.forEach(([id, a]) => {
+      if (!activeSubjectKey || !activeLessonMeta) return;
+      const items = getLessonItems(annStore, activeSubjectKey, activeLessonMeta.dateIso, activeLessonMeta.slotNum);
+      if (items.length === 0) { list.innerHTML = '<div class="modal-empty">Объявлений нет</div>'; return; }
+      items.forEach(([id, a, isLesson]) => {
+        const scopeBadge = a.scope === 'lesson' ? `<span class="pin-badge">📎 эта пара</span>` : `<span class="pin-badge">📌 весь предмет</span>`;
         const li = document.createElement('li');
         li.innerHTML = `
           <div class="task-card">
             <div class="task-head">
               <span class="task-type-badge" style="background:#e0f2fe;color:#075985;">Объявление</span>
+              ${scopeBadge}
               <div class="task-title">📢 ${a.text}</div>
-              ${isAdmin ? `<div class="task-actions"><button class="item-del" onclick="deleteAnn('${id}')">✕</button></div>` : ''}
+              ${isAdmin ? `<div class="task-actions"><button class="item-del" onclick="deleteAnn('${id}', ${isLesson})">✕</button></div>` : ''}
             </div>
           </div>
         `;
@@ -738,13 +778,18 @@
       if (!isAdmin) return;
       const inp = document.getElementById('annInput');
       const text = inp.value.trim();
+      const scope = document.getElementById('annScope').value;
       if (!text || !activeSubjectKey) return;
-      db.ref('announcements/' + activeSubjectKey).push({ text });
+      const payload = { text, scope };
+      if (scope === 'lesson') {
+        payload.lessonKey = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
+      }
+      db.ref('announcements/' + activeSubjectKey).push(payload);
       pushNotif(`Новое объявление по «${activeSubjectKey}»: ${text}`);
       inp.value = '';
     }
 
-    function deleteAnn(id) {
+    function deleteAnn(id, isLesson) {
       if (!isAdmin) return;
       db.ref('announcements/' + activeSubjectKey + '/' + id).remove();
     }
@@ -772,6 +817,7 @@
       if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Отметок нет</div>'; return; }
       arr.forEach(([id, a]) => {
         const timeText = a.type === 'late' ? (a.time === 'Своё время' ? a.customTime : a.time) : '';
+        const canDelete = isAdmin || (localStorage.getItem('em25_my_fio') === a.fio);
         const li = document.createElement('li');
         li.innerHTML = `
           <div class="task-card">
@@ -780,7 +826,7 @@
                 ${a.type === 'late' ? 'Опоздание' : 'Отсутствие'}
               </span>
               <div class="task-title">${a.fio}${timeText ? ' — ' + timeText : ''}</div>
-              ${isAdmin ? `<div class="task-actions"><button class="item-del" onclick="deleteAbsence('${id}')">✕</button></div>` : ''}
+              ${canDelete ? `<div class="task-actions"><button class="item-del" onclick="deleteAbsence('${id}')">✕</button></div>` : ''}
             </div>
             <div class="task-note">Причина: ${a.reason}${a.comment ? ' · ' + a.comment : ''}</div>
           </div>
@@ -793,6 +839,7 @@
       if (!activeLessonMeta) return;
       const fio = document.getElementById('absenceFio').value.trim();
       if (!fio) { alert('Введите ФИО'); return; }
+      localStorage.setItem('em25_my_fio', fio);
       const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
       const type = document.getElementById('absenceType').value;
       const time = type === 'late' ? document.getElementById('absenceTime').value : '';
@@ -807,7 +854,7 @@
     }
 
     function deleteAbsence(id) {
-      if (!isAdmin || !activeLessonMeta) return;
+      if (!activeLessonMeta) return;
       const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
       db.ref('absence/' + key + '/' + id).remove();
     }
@@ -902,11 +949,8 @@
       const ref = db.ref('feedback/' + id + '/agreedBy');
       ref.once('value').then(snap => {
         const obj = snap.val() || {};
-        const key = 'guest-' + (localStorage.getItem('em25_guest_id') || (() => {
-          const g = 'g-' + Math.random().toString(36).slice(2);
-          localStorage.setItem('em25_guest_id', g);
-          return g;
-        })());
+        let key = localStorage.getItem('em25_guest_id');
+        if (!key) { key = 'g-' + Math.random().toString(36).slice(2); localStorage.setItem('em25_guest_id', key); }
         if (obj[key]) return;
         obj[key] = true;
         ref.set(obj);
