@@ -39,7 +39,7 @@
       background: linear-gradient(135deg, #1e3a8a, #2563eb);
       color: #fff;
       border-radius: var(--radius);
-      padding: 24px 28px;
+      padding: 22px 26px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
@@ -47,22 +47,35 @@
       align-items: center;
       gap: 16px;
     }
-    header h1 { margin: 0; font-size: 25px; }
+    header h1 { margin: 0; font-size: 24px; }
     header p { margin: 5px 0 0; opacity: 0.88; font-size: 13.5px; }
-    .header-badge {
-      background: rgba(255,255,255,0.15);
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.14);
       border: 1px solid rgba(255,255,255,0.3);
-      padding: 8px 14px;
+      padding: 8px 12px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
     }
+    .user-box button {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      color: #fff;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .user-box button:hover { background: rgba(255,255,255,0.35); }
 
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
     .tab-btn {
-      padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--surface); color: var(--muted); font-weight: 600;
-      font-size: 14px; cursor: pointer; transition: all 0.15s;
+      font-size: 13.5px; cursor: pointer; transition: all 0.15s;
     }
     .tab-btn:hover { background: var(--surface-2); color: var(--text); }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
@@ -173,39 +186,11 @@
     .item-del:hover { color: var(--danger); }
     .modal-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 14px; }
 
-    /* Красивое оформление "О группе" */
-    .about-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
-    }
-    .about-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .about-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      color: var(--muted);
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-    .about-value {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: #111827;
-    }
-    .about-note {
-      margin-top: 14px;
-      padding: 10px 14px;
-      background: var(--primary-soft);
-      border-radius: 10px;
-      font-size: 13px;
-      color: #1e3a8a;
-    }
+    .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .about-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .about-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+    .about-value { font-size: 14.5px; font-weight: 600; color: #111827; }
+    .about-note { margin-top: 14px; padding: 10px 14px; background: var(--primary-soft); border-radius: 10px; font-size: 13px; color: #1e3a8a; }
 
     .student-search { display: flex; gap: 10px; margin: 6px 0 12px; flex-wrap: wrap; }
     .student-search input { flex: 1; min-width: 220px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 14px; }
@@ -218,14 +203,7 @@
     .students-table th, .students-table td { border-bottom: 1px solid var(--border); padding: 7px 8px; text-align: left; }
     .students-table th { background: var(--surface-2); color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
     .students-table tr:hover { background: #f9fafb; }
-    .role-badge {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 2px 7px;
-      border-radius: 999px;
-      margin-left: 6px;
-    }
+    .role-badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
     .role-head { background: #dbeafe; color: #1e40af; }
     .role-deputy { background: #dcfce7; color: #166534; }
 
@@ -235,6 +213,45 @@
     .type-жалоба { background: #fee2e2; color: #991b1b; }
     .type-предложение { background: #dcfce7; color: #166534; }
     .type-вопрос { background: #e0f2fe; color: #075985; }
+    .agree-btn {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 4px 9px;
+      font-size: 12px; font-weight: 600; color: #374151; cursor: pointer; margin-left: 8px;
+    }
+    .agree-btn:hover { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); }
+    .agree-btn.active { background: #10b981; border-color: #10b981; color: #fff; }
+
+    .notif-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+    .notif-item {
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); font-size: 13px; display: flex; justify-content: space-between; gap: 10px;
+    }
+    .notif-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+    .auth-overlay {
+      position: fixed; inset: 0; background: rgba(17,24,39,0.65); backdrop-filter: blur(4px);
+      display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 2000;
+    }
+    .auth-overlay.hidden { display: none; }
+    .auth-box {
+      background: #fff; border-radius: 18px; padding: 26px; width: 100%; max-width: 480px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    .auth-box h2 { margin: 0 0 6px; font-size: 20px; }
+    .auth-box p { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+    .auth-box input {
+      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border);
+      font-size: 14px; margin-bottom: 10px;
+    }
+    .auth-list {
+      list-style: none; margin: 0 0 14px; padding: 0; max-height: 220px; overflow-y: auto;
+      border: 1px solid var(--border); border-radius: 10px;
+    }
+    .auth-list li {
+      padding: 9px 12px; cursor: pointer; border-bottom: 1px solid var(--border); font-size: 13.5px;
+    }
+    .auth-list li:last-child { border-bottom: none; }
+    .auth-list li:hover { background: var(--primary-soft); }
+    .auth-confirm { width: 100%; padding: 12px; font-size: 15px; }
   </style>
 </head>
 <body>
@@ -244,13 +261,18 @@
         <h1>Добро пожаловать</h1>
         <p>ЭМ-25 ИУП · Электрометаллургия · Индивидуальный учебный план</p>
       </div>
-      <div class="header-badge">ВФ НИТУ «МИСИС» · 2 курс</div>
+      <div class="user-box" id="userBox" style="display:none;">
+        <span id="userLabel"></span>
+        <button onclick="logout()">Сменить</button>
+      </div>
+      <div class="header-badge" id="headerBadge">ВФ НИТУ «МИСИС» · 2 курс</div>
     </header>
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('schedule', this)">📅 Расписание</button>
       <button class="tab-btn" onclick="switchTab('about', this)">👥 О группе / Студенты</button>
       <button class="tab-btn" onclick="switchTab('feedback', this)">💬 Жалобы и предложения</button>
+      <button class="tab-btn" id="adminTabBtn" onclick="switchTab('admin', this)" style="display:none;">🔔 Для старосты <span id="notifCount"></span></button>
     </div>
 
     <!-- Вкладка 1: Расписание -->
@@ -283,38 +305,14 @@
       <section class="card">
         <h2>🎓 О группе</h2>
         <div class="about-grid">
-          <div class="about-item">
-            <div class="about-label">Группа</div>
-            <div class="about-value">ЭМ-25 ИУП</div>
-          </div>
-          <div class="about-item">
-            <div class="about-label">Направление</div>
-            <div class="about-value">22.03.02 Металлургия</div>
-          </div>
-          <div class="about-item">
-            <div class="about-label">Профиль</div>
-            <div class="about-value">Металлургия чёрных металлов</div>
-          </div>
-          <div class="about-item">
-            <div class="about-label">Кафедра</div>
-            <div class="about-value">ЭМ — Электрометаллургия</div>
-          </div>
-          <div class="about-item">
-            <div class="about-label">Форма обучения</div>
-            <div class="about-value">Очная</div>
-          </div>
-          <div class="about-item">
-            <div class="about-label">Направление подготовки</div>
-            <div class="about-value">Металлургия 22.03.02</div>
-          </div>
-          <div class="about-item">
-            <div class="about-label">Курс / квалификация</div>
-            <div class="about-value">Второй · Бакалавр</div>
-          </div>
-          <div class="about-item">
-            <div class="about-label">Институт</div>
-            <div class="about-value">Выксунский филиал НИТУ «МИСИС»</div>
-          </div>
+          <div class="about-item"><div class="about-label">Группа</div><div class="about-value">ЭМ-25 ИУП</div></div>
+          <div class="about-item"><div class="about-label">Направление</div><div class="about-value">22.03.02 Металлургия</div></div>
+          <div class="about-item"><div class="about-label">Профиль</div><div class="about-value">Металлургия чёрных металлов</div></div>
+          <div class="about-item"><div class="about-label">Кафедра</div><div class="about-value">ЭМ — Электрометаллургия</div></div>
+          <div class="about-item"><div class="about-label">Форма обучения</div><div class="about-value">Очная</div></div>
+          <div class="about-item"><div class="about-label">Направление подготовки</div><div class="about-value">Металлургия 22.03.02</div></div>
+          <div class="about-item"><div class="about-label">Курс / квалификация</div><div class="about-value">Второй · Бакалавр</div></div>
+          <div class="about-item"><div class="about-label">Институт</div><div class="about-value">Выксунский филиал НИТУ «МИСИС»</div></div>
         </div>
         <div class="about-note">ИУП — индивидуальный учебный план.</div>
       </section>
@@ -331,16 +329,14 @@
         <h2>📋 Список студентов (28 чел.)</h2>
         <div class="table-wrap">
           <table class="students-table">
-            <thead>
-              <tr><th>№</th><th>Номер</th><th>ФИО</th><th>Вариант</th><th>Роль</th></tr>
-            </thead>
+            <thead><tr><th>№</th><th>Номер</th><th>ФИО</th><th>Вариант</th><th>Роль</th></tr></thead>
             <tbody id="students-body"></tbody>
           </table>
         </div>
       </section>
     </div>
 
-    <!-- Вкладка 3: Жалобы и предложения -->
+    <!-- Вкладка 3: Жалобы -->
     <div class="tab-panel" id="tab-feedback">
       <section class="card">
         <h2>💬 Жалобы и предложения</h2>
@@ -357,9 +353,17 @@
         </div>
         <div class="form-row">
           <button class="btn-primary" onclick="addFeedback()">Отправить</button>
-          <button class="btn-primary" style="background:#6b7280;" onclick="copyFeedback()">Скопировать всё для старосты</button>
         </div>
         <ul class="complaint-list" id="feedbackList"></ul>
+      </section>
+    </div>
+
+    <!-- Вкладка 4: Для старосты -->
+    <div class="tab-panel" id="tab-admin">
+      <section class="card">
+        <h2>🔔 Уведомления для старосты</h2>
+        <p style="font-size:13px;color:var(--muted);margin-top:-8px;">Здесь собираются все действия студентов группы: опоздания, отсутствия, задания, объявления, жалобы и предложения.</p>
+        <ul class="notif-list" id="notifList"></ul>
       </section>
     </div>
   </div>
@@ -383,7 +387,6 @@
         <button class="modal-tab-btn" onclick="switchModalTab('absence', this)">🕒 Не приду / Опоздаю</button>
       </div>
 
-      <!-- Задания -->
       <div class="modal-tab-panel active" id="m-tasks">
         <div class="form-row">
           <input type="text" id="taskInput" placeholder="Добавить задание..." onkeydown="if(event.key==='Enter') addTask()">
@@ -392,7 +395,6 @@
         <ul class="modal-list" id="taskList"></ul>
       </div>
 
-      <!-- Объявления -->
       <div class="modal-tab-panel" id="m-announcements">
         <div class="form-row">
           <input type="text" id="annInput" placeholder="Важное объявление по предмету..." onkeydown="if(event.key==='Enter') addAnn()">
@@ -401,7 +403,6 @@
         <ul class="modal-list" id="annList"></ul>
       </div>
 
-      <!-- Опоздания / отсутствие -->
       <div class="modal-tab-panel" id="m-absence">
         <div class="form-row">
           <select id="absenceType" onchange="updateReasonOptions()">
@@ -428,6 +429,17 @@
     </div>
   </div>
 
+  <!-- Экран выбора студента -->
+  <div class="auth-overlay" id="authOverlay">
+    <div class="auth-box">
+      <h2>Кто вы?</h2>
+      <p>Выберите себя из списка группы ЭМ-25 ИУП. Это нужно сделать один раз — потом сайт запомнит вас.</p>
+      <input type="text" id="authSearch" placeholder="Начните вводить фамилию..." oninput="renderAuthList()">
+      <ul class="auth-list" id="authList"></ul>
+      <button class="btn-primary auth-confirm" onclick="confirmUser()">Это я</button>
+    </div>
+  </div>
+
   <script>
     const slots = [
       { num: 1, time: "08:30–10:05" },
@@ -439,24 +451,18 @@
     ];
 
     const scheduleData = {
-      "2026-12-15": {
-        6: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 17.12.2026", transfer: true }
-      },
+      "2026-12-15": { 6: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 17.12.2026", transfer: true } },
       "2026-12-16": {
         1: { title: "Учебная практика", room: "ул. Ульянова, 10" },
         2: { title: "Учебная практика", room: "ул. Ульянова, 10" },
         6: { title: "Механика (Практ.)", teacher: "Лазуткина Н. А.", room: "Online", online: true }
       },
-      "2026-12-17": {
-        6: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", room: "12", note: "ПЕРЕНОС с 15.12.2026", transfer: true }
-      },
+      "2026-12-17": { 6: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", room: "12", note: "ПЕРЕНОС с 15.12.2026", transfer: true } },
       "2026-12-19": {
         1: { title: "Материаловедение (Лекц.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 27.12.2026", transfer: true },
         2: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", note: "ПЕРЕНОС на 27.12.2026", transfer: true }
       },
-      "2026-12-24": {
-        5: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", room: "12" }
-      },
+      "2026-12-24": { 5: { title: "Материаловедение (Практ.)", teacher: "Коновалова К. А.", room: "12" } },
       "2026-12-25": {},
       "2026-12-26": {
         1: { title: "Механика (Практ.)", teacher: "Лазуткина Н. А.", room: "Online", online: true },
@@ -504,6 +510,8 @@
       { n: 28, code: "2508598", last: "Юшеров", first: "Никита", patronymic: "Александрович", role: "" }
     ];
 
+    let currentUser = null;
+    let pendingUser = null;
     let currentWeek = 0;
     let activeSubjectKey = null;
     let activeLessonMeta = null;
@@ -512,12 +520,19 @@
     let annStore = JSON.parse(localStorage.getItem('groupem25_ann')) || {};
     let absenceStore = JSON.parse(localStorage.getItem('groupem25_absence')) || {};
     let feedbackStore = JSON.parse(localStorage.getItem('groupem25_feedback')) || [];
+    let notifStore = JSON.parse(localStorage.getItem('groupem25_notifications')) || [];
+    let savedUser = JSON.parse(localStorage.getItem('groupem25_current_user')) || null;
 
     function saveAll() {
       localStorage.setItem('groupem25_tasks', JSON.stringify(tasksStore));
       localStorage.setItem('groupem25_ann', JSON.stringify(annStore));
       localStorage.setItem('groupem25_absence', JSON.stringify(absenceStore));
       localStorage.setItem('groupem25_feedback', JSON.stringify(feedbackStore));
+      localStorage.setItem('groupem25_notifications', JSON.stringify(notifStore));
+    }
+
+    function fullName(s) {
+      return `${s.last} ${s.first} ${s.patronymic}`;
     }
 
     function getSubjectKey(title) {
@@ -548,6 +563,81 @@
       return days;
     }
 
+    // === УВЕДОМЛЕНИЯ ===
+    function pushNotif(text) {
+      notifStore.push({
+        text,
+        user: currentUser ? fullName(currentUser) : 'Неизвестный',
+        time: new Date().toLocaleString('ru-RU')
+      });
+      saveAll();
+      updateNotifBadge();
+    }
+
+    function updateNotifBadge() {
+      const badge = document.getElementById('notifCount');
+      const unread = notifStore.length;
+      badge.textContent = unread > 0 ? `(${unread})` : '';
+    }
+
+    function isHead() {
+      return currentUser && (currentUser.role === 'Староста' || currentUser.role === 'Зам. старосты');
+    }
+
+    // === АВТОРИЗАЦИЯ ===
+    function renderAuthList() {
+      const q = document.getElementById('authSearch').value.trim().toLowerCase();
+      const list = document.getElementById('authList');
+      const filtered = students.filter(s =>
+        fullName(s).toLowerCase().includes(q) || s.last.toLowerCase().includes(q)
+      );
+      list.innerHTML = filtered.map(s => `
+        <li onclick="selectAuth(${s.n})" class="${pendingUser && pendingUser.n === s.n ? 'selected' : ''}">
+          <b>${s.last}</b> ${s.first} ${s.patronymic} ${s.role ? `<span class="role-badge ${s.role === 'Староста' ? 'role-head' : 'role-deputy'}">${s.role}</span>` : ''}
+        </li>
+      `).join('');
+    }
+
+    function selectAuth(n) {
+      pendingUser = students.find(s => s.n === n);
+      renderAuthList();
+    }
+
+    function confirmUser() {
+      if (!pendingUser) { alert('Выберите себя из списка'); return; }
+      currentUser = pendingUser;
+      localStorage.setItem('groupem25_current_user', JSON.stringify(currentUser));
+      document.getElementById('authOverlay').classList.add('hidden');
+      updateUserUI();
+    }
+
+    function logout() {
+      currentUser = null;
+      pendingUser = null;
+      localStorage.removeItem('groupem25_current_user');
+      document.getElementById('authOverlay').classList.remove('hidden');
+      document.getElementById('authSearch').value = '';
+      renderAuthList();
+      updateUserUI();
+    }
+
+    function updateUserUI() {
+      const box = document.getElementById('userBox');
+      const label = document.getElementById('userLabel');
+      const adminBtn = document.getElementById('adminTabBtn');
+
+      if (currentUser) {
+        box.style.display = 'flex';
+        label.textContent = `${currentUser.last} ${currentUser.first}`;
+        adminBtn.style.display = isHead() ? 'inline-block' : 'none';
+      } else {
+        box.style.display = 'none';
+        adminBtn.style.display = 'none';
+      }
+      updateNotifBadge();
+    }
+
+    // === РАСПИСАНИЕ ===
     function renderWeek() {
       const week = weeks[currentWeek];
       const days = getDaysOfWeek(week.start, week.end);
@@ -616,6 +706,7 @@
       renderWeek();
     }
 
+    // === МОДАЛКА ===
     function openModal(lesson, dateIso, slotNum) {
       activeSubjectKey = getSubjectKey(lesson.title);
       activeLessonMeta = { ...lesson, dateIso, slotNum };
@@ -675,6 +766,7 @@
       if (!text || !activeSubjectKey) return;
       if (!tasksStore[activeSubjectKey]) tasksStore[activeSubjectKey] = [];
       tasksStore[activeSubjectKey].push({ text, done: false });
+      pushNotif(`Добавлено задание по предмету «${activeSubjectKey}»: ${text}`);
       saveAll(); inp.value = ''; renderModalTasks(); renderWeek();
     }
 
@@ -706,6 +798,7 @@
       if (!text || !activeSubjectKey) return;
       if (!annStore[activeSubjectKey]) annStore[activeSubjectKey] = [];
       annStore[activeSubjectKey].push({ text });
+      pushNotif(`Новое объявление по «${activeSubjectKey}»: ${text}`);
       saveAll(); inp.value = ''; renderModalAnn(); renderWeek();
     }
 
@@ -725,7 +818,6 @@
       const reasons = type === 'late' ? lateReasons : skipReasons;
       select.innerHTML = reasons.map(r => `<option value="${r}">${r}</option>`).join('');
 
-      // Для "Не приду" время опоздания не нужно
       timeSelect.disabled = type === 'skip';
       document.getElementById('absenceCustomTime').disabled = type === 'skip';
     }
@@ -755,13 +847,14 @@
       if (!activeLessonMeta) return;
       const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
       const type = document.getElementById('absenceType').value;
-      absenceStore[key] = {
-        type,
-        time: type === 'late' ? document.getElementById('absenceTime').value : '',
-        customTime: type === 'late' ? document.getElementById('absenceCustomTime').value.trim() : '',
-        reason: document.getElementById('absenceReason').value,
-        comment: document.getElementById('absenceComment').value.trim()
-      };
+      const time = type === 'late' ? document.getElementById('absenceTime').value : '';
+      const customTime = type === 'late' ? document.getElementById('absenceCustomTime').value.trim() : '';
+      const reason = document.getElementById('absenceReason').value;
+      const comment = document.getElementById('absenceComment').value.trim();
+
+      absenceStore[key] = { type, time, customTime, reason, comment };
+      const typeText = type === 'late' ? 'Опоздание' : 'Отсутствие';
+      pushNotif(`${typeText} на «${activeLessonMeta.title}» (${formatShort(activeLessonMeta.dateIso)}). Причина: ${reason}${comment ? ', комментарий: ' + comment : ''}`);
       saveAll(); renderModalAbsence(); renderWeek();
     }
 
@@ -770,16 +863,16 @@
       saveAll(); renderModalAbsence(); renderWeek();
     }
 
+    // === ГЛАВНЫЕ ВКЛАДКИ ===
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
+      if (name === 'admin') renderNotifList();
     }
 
-    function getVariant(student) {
-      return student.n;
-    }
+    function getVariant(student) { return student.n; }
 
     function renderStudents() {
       const tbody = document.getElementById('students-body');
@@ -806,13 +899,13 @@
       const res = document.getElementById('studentResult');
       if (!q) { res.classList.remove('show'); return; }
       const found = students.find(s =>
-        (s.last + ' ' + s.first + ' ' + s.patronymic).toLowerCase().includes(q) ||
+        fullName(s).toLowerCase().includes(q) ||
         s.last.toLowerCase().includes(q) ||
         s.code.includes(q)
       );
       if (found) {
         res.innerHTML = `
-          <b>${found.last} ${found.first} ${found.patronymic}</b>
+          <b>${fullName(found)}</b>
           ${found.role ? `<span class="role-badge ${found.role === 'Староста' ? 'role-head' : 'role-deputy'}">${found.role}</span>` : ''}<br>
           Номер в списке: ${found.n} · Личный номер: ${found.code}<br>
           <span style="font-size:16px;font-weight:700;color:#1e3a8a;">Ваш вариант: ${getVariant(found)}</span>
@@ -833,13 +926,18 @@
       }
       feedbackStore.slice().reverse().forEach((f, idx) => {
         const realIndex = feedbackStore.length - 1 - idx;
+        const agreed = currentUser && f.agreedBy && f.agreedBy.includes(currentUser.n);
+        const count = (f.agreedBy || []).length;
         const li = document.createElement('li');
         li.className = 'complaint-item';
         li.innerHTML = `
           <span class="complaint-type type-${f.type}">${f.type.toUpperCase()}</span>
           ${f.author ? `<span style="font-weight:600;">${f.author}</span> · ` : ''}
           <span>${f.text}</span>
-          <button class="item-del" style="float:right;" onclick="deleteFeedback(${realIndex})">✕</button>
+          <button class="agree-btn ${agreed ? 'active' : ''}" onclick="toggleAgree(${realIndex})" ${agreed ? 'disabled' : ''}>
+            👍 Согласен (${count})
+          </button>
+          ${isHead() ? `<button class="item-del" style="float:right;" onclick="deleteFeedback(${realIndex})">✕</button>` : ''}
         `;
         list.appendChild(li);
       });
@@ -847,12 +945,24 @@
 
     function addFeedback() {
       const type = document.getElementById('feedbackType').value;
-      const author = document.getElementById('feedbackAuthor').value.trim();
+      const author = document.getElementById('feedbackAuthor').value.trim() || (currentUser ? fullName(currentUser) : '');
       const text = document.getElementById('feedbackText').value.trim();
       if (!text) return;
-      feedbackStore.push({ type, author, text });
+      feedbackStore.push({ type, author, text, agreedBy: [] });
+      pushNotif(`Новая запись (${type}) от ${author || 'неизвестного'}: ${text}`);
       saveAll();
       document.getElementById('feedbackText').value = '';
+      renderFeedback();
+    }
+
+    function toggleAgree(i) {
+      if (!currentUser) return;
+      const f = feedbackStore[i];
+      if (!f.agreedBy) f.agreedBy = [];
+      if (f.agreedBy.includes(currentUser.n)) return;
+      f.agreedBy.push(currentUser.n);
+      pushNotif(`${fullName(currentUser)} согласился с записью: ${f.text}`);
+      saveAll();
       renderFeedback();
     }
 
@@ -861,17 +971,43 @@
       saveAll(); renderFeedback();
     }
 
-    function copyFeedback() {
-      if (feedbackStore.length === 0) { alert('Нет записей для копирования'); return; }
-      const text = feedbackStore.map((f, i) => `${i + 1}. [${f.type}] ${f.author ? f.author + ': ' : ''}${f.text}`).join('\n');
-      navigator.clipboard.writeText(text).then(() => alert('Скопировано! Можно вставить старосте в чат.'));
+    // === УВЕДОМЛЕНИЯ СТАРОСТЫ ===
+    function renderNotifList() {
+      const list = document.getElementById('notifList');
+      list.innerHTML = '';
+      if (notifStore.length === 0) {
+        list.innerHTML = '<div class="modal-empty">Уведомлений пока нет</div>';
+        return;
+      }
+      notifStore.slice().reverse().forEach((n, idx) => {
+        const realIndex = notifStore.length - 1 - idx;
+        const li = document.createElement('li');
+        li.className = 'notif-item';
+        li.innerHTML = `
+          <div>
+            <b>${n.user}</b>: ${n.text}
+          </div>
+          <div class="notif-time">${n.time}</div>
+        `;
+        list.appendChild(li);
+      });
     }
 
     document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
+    // Инициализация
+    if (savedUser) {
+      currentUser = savedUser;
+      document.getElementById('authOverlay').classList.add('hidden');
+    } else {
+      renderAuthList();
+    }
+
+    updateUserUI();
     renderWeek();
     renderStudents();
     renderFeedback();
+    renderNotifList();
   </script>
 </body>
 </html>
