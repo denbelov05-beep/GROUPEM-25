@@ -14,12 +14,21 @@
       --warn: #d97706; --warn-soft: #fef3c7;
       --radius: 16px; --shadow: 0 8px 30px rgba(15, 23, 42, 0.08); --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
     }
+    body.dark {
+      --bg: #0b1220; --surface: #111a2e; --surface-2: #17233b;
+      --text: #e6edf7; --muted: #94a3b8; --border: #26344f;
+      --primary: #3b82f6; --primary-2: #2563eb; --primary-soft: #1e3a5f;
+      --green-bg: #0f2e26; --green-border: #1f6f5c; --green-text: #6ee7b7;
+      --danger: #f87171; --danger-soft: #3b1c1c;
+      --warn: #fbbf24; --warn-soft: #3b2f14;
+      --shadow: 0 8px 30px rgba(0, 0, 0, 0.5); --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0; padding: 24px 16px 64px;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-      background: radial-gradient(1200px 600px at 10% -10%, #dbeafe 0%, transparent 55%), radial-gradient(1000px 500px at 110% 10%, #e0f2fe 0%, transparent 50%), var(--bg);
-      color: var(--text); line-height: 1.45; min-height: 100vh;
+      background: var(--bg); color: var(--text); line-height: 1.45; min-height: 100vh;
+      transition: background 0.3s, color 0.3s;
     }
     .page { max-width: 1260px; margin: 0 auto; display: grid; gap: 22px; }
     header {
@@ -32,128 +41,168 @@
     header::after { content: ""; position: absolute; right: -80px; top: -100px; width: 280px; height: 280px; background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%); pointer-events: none; }
     header h1 { margin: 0; font-size: 26px; letter-spacing: 0.3px; }
     header p { margin: 6px 0 0; opacity: 0.85; font-size: 13.5px; }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .theme-btn {
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; width: 40px; height: 40px; border-radius: 50%;
+      cursor: pointer; font-size: 18px; display: grid; place-items: center;
+      transition: background 0.15s;
+    }
+    .theme-btn:hover { background: rgba(255,255,255,0.35); }
     .user-box { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; backdrop-filter: blur(6px); }
     .user-box button { background: rgba(255,255,255,0.22); border: none; color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: background 0.15s; }
     .user-box button:hover { background: rgba(255,255,255,0.38); }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; background: rgba(255,255,255,0.7); border: 1px solid var(--border); padding: 6px; border-radius: 14px; width: fit-content; max-width: 100%; backdrop-filter: blur(8px); box-shadow: var(--shadow-sm); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); padding: 6px; border-radius: 14px; width: fit-content; max-width: 100%; box-shadow: var(--shadow-sm); }
     .tab-btn { padding: 9px 16px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-weight: 600; font-size: 13.5px; cursor: pointer; transition: all 0.18s; }
-    .tab-btn:hover { color: var(--text); background: rgba(37,99,235,0.08); }
+    .tab-btn:hover { color: var(--text); background: var(--primary-soft); }
     .tab-btn.active { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; box-shadow: 0 6px 16px rgba(37,99,235,0.35); }
     .tab-panel { display: none; }
     .tab-panel.active { display: grid; gap: 22px; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; border: 1px solid rgba(226,232,240,0.8); }
+    .card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px; border: 1px solid var(--border); }
     .card h2 { margin: 0 0 18px; font-size: 18px; display: flex; align-items: center; gap: 8px; }
     .card h2 .accent { color: var(--primary); }
     .week-nav { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 16px; }
     .week-nav button { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 18px; cursor: pointer; transition: all 0.15s; display: grid; place-items: center; }
-    .week-nav button:hover:not(:disabled) { background: var(--primary-soft); color: var(--primary); border-color: #93c5fd; transform: translateY(-1px); }
+    .week-nav button:hover:not(:disabled) { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); transform: translateY(-1px); }
     .week-nav button:disabled { opacity: 0.35; cursor: not-allowed; }
     .week-label { font-weight: 800; font-size: 16px; min-width: 210px; text-align: center; }
-    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); }
-    table { width: 100%; border-collapse: collapse; min-width: 840px; font-size: 13px; }
-    thead th { background: linear-gradient(180deg, #f8fafc, #eef2f7); color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; font-size: 11.5px; padding: 12px 8px; border-bottom: 1px solid var(--border); text-align: center; }
-    tbody td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 8px; vertical-align: top; background: #fff; }
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; font-size: 13px; }
+    thead th { background: var(--surface-2); color: var(--muted); font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; font-size: 11.5px; padding: 12px 8px; border-bottom: 1px solid var(--border); text-align: center; }
+    tbody td { border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); padding: 8px; vertical-align: top; background: var(--surface); }
     tbody td:last-child { border-right: none; }
     tbody tr:last-child td { border-bottom: none; }
-    .col-num { width: 42px; text-align: center; font-weight: 800; color: var(--muted); background: var(--surface-2) !important; font-size: 15px; }
-    .col-time { width: 94px; text-align: center; font-size: 11.5px; color: var(--muted); background: var(--surface-2) !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .col-time { width: 96px; text-align: center; font-size: 11.5px; color: var(--muted); background: var(--surface-2) !important; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .col-day { min-width: 155px; }
     .lesson-card { position: relative; background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 10px; padding: 9px 11px 9px 14px; color: var(--green-text); display: grid; gap: 4px; cursor: pointer; transition: transform 0.14s, box-shadow 0.14s, background 0.14s; overflow: hidden; }
     .lesson-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, #10b981, #059669); }
-    .lesson-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.18); background: #d1fae5; }
-    .lesson-title { font-weight: 800; font-size: 12.5px; color: #064e3b; }
-    .lesson-meta { font-size: 11.5px; color: #374151; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
-    .pill { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; background: #fff; border: 1px solid var(--green-border); color: var(--green-text); width: max-content; }
-    .pill.online { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
-    .pill.factory { background: #fef3c7; border-color: #fcd34d; color: #92400e; }
-    .pill.tasks { background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
-    .pill.ann { background: #e0f2fe; border-color: #7dd3fc; color: #075985; }
+    .lesson-card:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(16, 185, 129, 0.18); }
+    .lesson-title { font-weight: 800; font-size: 12.5px; color: var(--green-text); }
+    .lesson-meta { font-size: 11.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+    .pill { display: inline-flex; align-items: center; gap: 3px; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 700; background: var(--surface); border: 1px solid var(--green-border); color: var(--green-text); width: max-content; }
+    .pill.online { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .pill.factory { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+    .pill.tasks { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
+    .pill.ann { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
     .transfer-note { margin-top: 2px; font-size: 10.5px; font-weight: 800; color: var(--danger); background: var(--danger-soft); border-radius: 6px; padding: 2px 7px; width: max-content; }
     .absence-tag { margin-top: 2px; font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; width: max-content; }
-    .absence-tag.late { background: var(--warn-soft); color: #92400e; }
+    .absence-tag.late { background: var(--warn-soft); color: var(--warn); }
     .absence-tag.skip { background: var(--danger-soft); color: var(--danger); }
-    .empty-cell { color: #cbd5e1; text-align: center; font-size: 13px; padding: 12px 4px; }
+    .empty-cell { color: var(--muted); opacity: 0.4; text-align: center; font-size: 13px; padding: 12px 4px; }
     .legend { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--muted); }
     .legend span { display: inline-flex; align-items: center; gap: 6px; }
     .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
-    .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 1000; }
     .modal-overlay.open { display: flex; }
-    .modal { background: #fff; width: 100%; max-width: 640px; border-radius: 20px; box-shadow: 0 30px 80px rgba(15, 23, 42, 0.35); padding: 24px; max-height: 90vh; overflow-y: auto; animation: pop 0.2s ease-out; }
+    .modal { background: var(--surface); width: 100%; max-width: 640px; border-radius: 20px; box-shadow: var(--shadow); padding: 24px; max-height: 90vh; overflow-y: auto; border: 1px solid var(--border); animation: pop 0.2s ease-out; }
     @keyframes pop { from { transform: scale(0.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     .modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
     .modal-title { font-size: 18px; font-weight: 800; margin: 0; }
     .modal-subtitle { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
-    .modal-close { background: #f1f5f9; border: none; width: 34px; height: 34px; border-radius: 10px; font-size: 16px; cursor: pointer; color: #475569; transition: all 0.15s; }
+    .modal-close { background: var(--surface-2); border: none; width: 34px; height: 34px; border-radius: 10px; font-size: 16px; cursor: pointer; color: var(--muted); transition: all 0.15s; }
     .modal-close:hover { background: var(--danger-soft); color: var(--danger); }
-    .modal-lesson-info { background: linear-gradient(135deg, #ecfdf5, #f0fdf4); border: 1px solid var(--green-border); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #065f46; margin-bottom: 16px; display: grid; gap: 5px; }
+    .modal-lesson-info { background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 12px; padding: 12px 14px; font-size: 13px; color: var(--green-text); margin-bottom: 16px; display: grid; gap: 5px; }
     .modal-tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; flex-wrap: wrap; }
     .modal-tab-btn { padding: 7px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); font-size: 12.5px; font-weight: 700; color: var(--muted); cursor: pointer; transition: all 0.15s; }
     .modal-tab-btn:hover { color: var(--text); }
-    .modal-tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: #93c5fd; }
+    .modal-tab-btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
     .modal-tab-panel { display: none; }
     .modal-tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
     .form-row { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .form-row input, .form-row select { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 13px; flex: 1; min-width: 130px; background: #fff; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+    .form-row input, .form-row select { padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); font-size: 13px; flex: 1; min-width: 130px; background: var(--surface); color: var(--text); outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
     .form-row input:focus, .form-row select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
     .form-row button, .btn-primary { padding: 9px 16px; border-radius: 10px; border: none; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; transition: transform 0.12s, box-shadow 0.12s; box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25); }
     .form-row button:hover, .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35); }
-    .btn-ghost { background: #f1f5f9 !important; color: #334155 !important; box-shadow: none !important; }
+    .btn-ghost { background: var(--surface-2) !important; color: var(--text) !important; box-shadow: none !important; }
     .modal-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
     .task-card { padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); font-size: 13px; display: grid; gap: 6px; }
     .task-card.done { opacity: 0.65; }
     .task-card.done .task-title { text-decoration: line-through; }
     .task-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .task-type-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #dbeafe; color: #1e40af; text-transform: uppercase; letter-spacing: 0.3px; }
-    .task-date-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: #fef3c7; color: #92400e; }
-    .pin-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #e0e7ff; color: #3730a3; }
-    .task-title { font-weight: 700; font-size: 13.5px; color: #0f172a; }
-    .task-note { font-size: 12px; color: #475569; background: #fff; border: 1px dashed var(--border); border-radius: 8px; padding: 6px 10px; }
+    .task-type-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); text-transform: uppercase; }
+    .task-date-badge { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); }
+    .pin-badge { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: var(--primary-soft); color: var(--primary); }
+    .task-title { font-weight: 700; font-size: 13.5px; color: var(--text); }
+    .task-note { font-size: 12px; color: var(--muted); background: var(--surface); border: 1px dashed var(--border); border-radius: 8px; padding: 6px 10px; }
     .task-actions { display: flex; gap: 6px; margin-left: auto; }
-    .checkbox { width: 22px; height: 22px; border-radius: 7px; border: 2px solid #94a3b8; display: grid; place-items: center; cursor: pointer; flex-shrink: 0; background: #fff; transition: all 0.15s; }
-    .checkbox.checked { background: linear-gradient(135deg, #10b981, #059669); border-color: #10b981; color: #fff; box-shadow: 0 4px 10px rgba(16,185,129,0.3); }
-    .item-del { background: transparent; border: none; color: #94a3b8; cursor: pointer; font-size: 15px; padding: 4px 6px; border-radius: 6px; transition: all 0.15s; }
+    .checkbox { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--muted); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; background: var(--surface); transition: all 0.15s; }
+    .checkbox.checked { background: linear-gradient(135deg, #10b981, #059669); border-color: #10b981; color: #fff; }
+    .item-del { background: transparent; border: none; color: var(--muted); cursor: pointer; font-size: 15px; padding: 4px 6px; border-radius: 6px; transition: all 0.15s; }
     .item-del:hover { color: var(--danger); background: var(--danger-soft); }
     .modal-empty { text-align: center; color: var(--muted); font-size: 13px; padding: 16px; }
     .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-    .about-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; transition: transform 0.12s, box-shadow 0.12s; }
-    .about-item:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .about-item { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
     .about-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 800; margin-bottom: 4px; }
-    .about-value { font-size: 14.5px; font-weight: 700; color: #0f172a; }
-    .about-note { margin-top: 16px; padding: 12px 16px; background: linear-gradient(135deg, #dbeafe, #e0f2fe); border-radius: 12px; font-size: 13px; color: #1e3a8a; font-weight: 600; }
+    .about-value { font-size: 14.5px; font-weight: 700; color: var(--text); }
+    .about-note { margin-top: 16px; padding: 12px 16px; background: var(--primary-soft); border-radius: 12px; font-size: 13px; color: var(--primary); font-weight: 600; }
     .student-search { display: flex; gap: 10px; margin: 6px 0 12px; flex-wrap: wrap; }
-    .student-search input { flex: 1; min-width: 240px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+    .student-search input { flex: 1; min-width: 240px; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; background: var(--surface); color: var(--text); outline: none; }
     .student-search input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
-    .student-result { margin-top: 6px; padding: 16px; border-radius: 14px; background: linear-gradient(135deg, #dbeafe, #eff6ff); border: 1px solid #93c5fd; font-size: 14px; display: none; }
-    .student-result.show { display: block; animation: fadeIn 0.2s ease; }
+    .student-result { margin-top: 6px; padding: 16px; border-radius: 14px; background: var(--primary-soft); border: 1px solid var(--primary); font-size: 14px; display: none; }
+    .student-result.show { display: block; }
     .students-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
     .students-table th, .students-table td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; }
-    .students-table th { background: var(--surface-2); color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.4px; }
-    .students-table tr:hover { background: #f8fafc; }
+    .students-table th { background: var(--surface-2); color: var(--muted); font-size: 11.5px; text-transform: uppercase; }
+    .students-table tr:hover { background: var(--surface-2); }
     .role-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
-    .role-head { background: #dbeafe; color: #1e40af; }
-    .role-deputy { background: #dcfce7; color: #166534; }
+    .role-head { background: var(--primary-soft); color: var(--primary); }
+    .role-deputy { background: var(--green-bg); color: var(--green-text); }
     .complaint-list { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
-    .complaint-item { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; transition: box-shadow 0.15s; }
-    .complaint-item:hover { box-shadow: var(--shadow-sm); }
+    .complaint-item { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; }
     .complaint-type { font-weight: 800; font-size: 11px; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-bottom: 5px; }
-    .type-жалоба { background: #fee2e2; color: #991b1b; }
-    .type-предложение { background: #dcfce7; color: #166534; }
-    .type-вопрос { background: #e0f2fe; color: #075985; }
-    .agree-btn { background: #fff; border: 1px solid var(--border); border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 700; color: #374151; cursor: pointer; margin-left: 8px; transition: all 0.15s; }
-    .agree-btn:hover { background: var(--primary-soft); border-color: #93c5fd; color: var(--primary); }
-    .agree-btn.active { background: linear-gradient(135deg, #10b981, #059669); border-color: #10b981; color: #fff; box-shadow: 0 4px 10px rgba(16,185,129,0.3); }
+    .type-жалоба { background: var(--danger-soft); color: var(--danger); }
+    .type-предложение { background: var(--green-bg); color: var(--green-text); }
+    .type-вопрос { background: var(--primary-soft); color: var(--primary); }
+    .agree-btn { background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 5px 10px; font-size: 12px; font-weight: 700; color: var(--text); cursor: pointer; margin-left: 8px; }
+    .agree-btn:hover { background: var(--primary-soft); color: var(--primary); }
     .notif-list { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
     .notif-item { padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; display: flex; justify-content: space-between; gap: 10px; }
     .notif-time { font-size: 11px; color: var(--muted); white-space: nowrap; }
-    .auth-modal { position: fixed; inset: 0; background: rgba(15,23,42,0.65); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 2000; }
+    .auth-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 2000; }
     .auth-modal.open { display: flex; }
-    .auth-box { background: #fff; border-radius: 18px; padding: 24px; width: 100%; max-width: 400px; box-shadow: 0 30px 80px rgba(0,0,0,0.4); }
+    .auth-box { background: var(--surface); border-radius: 18px; padding: 24px; width: 100%; max-width: 400px; border: 1px solid var(--border); }
     .auth-box h3 { margin: 0 0 8px; font-size: 18px; }
     .auth-box p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
-    .auth-box input { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border); font-size: 14px; margin-bottom: 10px; outline: none; }
-    .auth-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
+    .auth-box input { width: 100%; padding: 11px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 14px; margin-bottom: 10px; }
     .auth-err { color: var(--danger); font-size: 12.5px; margin-bottom: 8px; font-weight: 600; }
+    .status-msg { font-size: 12.5px; margin-top: 8px; font-weight: 600; }
+    .status-err { color: var(--danger); }
+    .status-ok { color: var(--green-text); }
+
+    /* Виртуальный помощник */
+    .assistant-btn {
+      position: fixed; right: 24px; bottom: 24px; width: 60px; height: 60px;
+      border-radius: 50%; border: none; cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      font-size: 26px; box-shadow: 0 10px 30px rgba(37,99,235,0.5);
+      z-index: 1500; transition: transform 0.15s;
+    }
+    .assistant-btn:hover { transform: scale(1.06); }
+    .assistant-window {
+      position: fixed; right: 24px; bottom: 96px; width: 360px; max-width: calc(100vw - 32px);
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow); z-index: 1500; display: none; flex-direction: column;
+      max-height: 520px; overflow: hidden;
+    }
+    .assistant-window.open { display: flex; }
+    .assistant-head {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+      padding: 14px 16px; font-weight: 800; font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .assistant-head button { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 26px; height: 26px; border-radius: 8px; cursor: pointer; }
+    .assistant-body { padding: 14px; overflow-y: auto; display: grid; gap: 10px; font-size: 13px; }
+    .assistant-msg { padding: 9px 12px; border-radius: 12px; line-height: 1.4; max-width: 90%; }
+    .assistant-msg.bot { background: var(--surface-2); border: 1px solid var(--border); align-self: flex-start; }
+    .assistant-msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
+    .assistant-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--border); }
+    .quick-btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; font-size: 11.5px; cursor: pointer; color: var(--text); }
+    .quick-btn:hover { background: var(--primary-soft); color: var(--primary); }
+    .assistant-input { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); }
+    .assistant-input input { flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; outline: none; }
+    .assistant-input button { padding: 9px 14px; border-radius: 10px; border: none; background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; }
+
     @media (max-width: 640px) { header { padding: 20px; } header h1 { font-size: 21px; } .card { padding: 18px; } }
   </style>
 </head>
@@ -164,9 +213,12 @@
         <h1>Добро пожаловать</h1>
         <p>ЭМ-25 ИУП · Электрометаллургия · Индивидуальный учебный план</p>
       </div>
-      <div class="user-box">
-        <span id="adminStatus">Студент ЭМ-25</span>
-        <button id="adminBtn" onclick="openAuth()">🔒 Староста</button>
+      <div class="header-right">
+        <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">🌙</button>
+        <div class="user-box">
+          <span id="adminStatus">Студент ЭМ-25</span>
+          <button id="adminBtn" onclick="openAuth()">🔒 Староста</button>
+        </div>
       </div>
     </header>
 
@@ -250,8 +302,9 @@
           <input type="text" id="feedbackText" placeholder="Опишите суть..." style="min-width:100%;">
         </div>
         <div class="form-row">
-          <button class="btn-primary" onclick="addFeedback()">Отправить</button>
+          <button type="button" class="btn-primary" onclick="addFeedback()">Отправить</button>
         </div>
+        <div id="feedbackStatus" class="status-msg"></div>
         <ul class="complaint-list" id="feedbackList"></ul>
       </section>
     </div>
@@ -259,7 +312,6 @@
     <div class="tab-panel" id="tab-notifs">
       <section class="card">
         <h2>🔔 Уведомления</h2>
-        <p style="font-size:13px;color:var(--muted);margin-top:-8px;">Все действия группы: задания, объявления, опоздания, отсутствия, жалобы и предложения.</p>
         <ul class="notif-list" id="notifList"></ul>
       </section>
     </div>
@@ -294,12 +346,8 @@
             </select>
             <input type="date" id="taskDate" title="Срок до">
           </div>
-          <div class="form-row">
-            <input type="text" id="taskInput" placeholder="Что именно сделать?">
-          </div>
-          <div class="form-row">
-            <input type="text" id="taskNote" placeholder="Примечание (ссылка, страница, детали)">
-          </div>
+          <div class="form-row"><input type="text" id="taskInput" placeholder="Что именно сделать?"></div>
+          <div class="form-row"><input type="text" id="taskNote" placeholder="Примечание (ссылка, страница, детали)"></div>
           <div class="form-row">
             <select id="taskScope">
               <option value="subject">📌 Закрепить на всех колонках этого предмета</option>
@@ -307,15 +355,14 @@
             </select>
             <button type="button" onclick="addTask()">+ Добавить</button>
           </div>
+          <div id="taskStatus" class="status-msg"></div>
         </div>
         <ul class="modal-list" id="taskList"></ul>
       </div>
 
       <div class="modal-tab-panel" id="m-announcements">
         <div id="annAdminForm" style="display:none;">
-          <div class="form-row">
-            <input type="text" id="annInput" placeholder="Текст объявления...">
-          </div>
+          <div class="form-row"><input type="text" id="annInput" placeholder="Текст объявления..."></div>
           <div class="form-row">
             <select id="annScope">
               <option value="subject">📌 Закрепить на всех колонках этого предмета</option>
@@ -323,14 +370,13 @@
             </select>
             <button type="button" onclick="addAnn()">+ Добавить</button>
           </div>
+          <div id="annStatus" class="status-msg"></div>
         </div>
         <ul class="modal-list" id="annList"></ul>
       </div>
 
       <div class="modal-tab-panel" id="m-absence">
-        <div class="form-row">
-          <input type="text" id="absenceFio" placeholder="Ваше ФИО (обязательно)" style="min-width:100%;">
-        </div>
+        <div class="form-row"><input type="text" id="absenceFio" placeholder="Ваше ФИО (обязательно)" style="min-width:100%;"></div>
         <div class="form-row">
           <select id="absenceType" onchange="updateReasonOptions()">
             <option value="late">Опоздаю</option>
@@ -351,6 +397,7 @@
           <input type="text" id="absenceComment" placeholder="Комментарий...">
           <button type="button" onclick="saveAbsence()">Отметить</button>
         </div>
+        <div id="absenceStatus" class="status-msg"></div>
         <ul class="modal-list" id="absenceList"></ul>
       </div>
     </div>
@@ -369,26 +416,89 @@
     </div>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
-  <script>
-    // ===== ВСТАВЬ СВОЙ FIREBASE CONFIG =====
-    const firebaseConfig = {
-      apiKey: "ВСТАВЬ_API_KEY",
-      authDomain: "ВСТАВЬ.firebaseapp.com",
-      databaseURL: "https://ВСТАВЬ-default-rtdb.firebaseio.com",
-      projectId: "ВСТАВЬ",
-      storageBucket: "ВСТАВЬ.appspot.com",
-      messagingSenderId: "ВСТАВЬ",
-      appId: "ВСТАВЬ"
-    };
+  <!-- Виртуальный помощник -->
+  <button class="assistant-btn" onclick="toggleAssistant()" title="Помощник">💬</button>
+  <div class="assistant-window" id="assistantWindow">
+    <div class="assistant-head">
+      <span>Виртуальный помощник</span>
+      <button onclick="toggleAssistant()">✕</button>
+    </div>
+    <div class="assistant-body" id="assistantBody">
+      <div class="assistant-msg bot">Привет! Я помогу разобраться с сайтом. Выбери вопрос ниже или напиши свой.</div>
+    </div>
+    <div class="assistant-quick">
+      <button class="quick-btn" onclick="askAssistant('Как посмотреть расписание?')">Расписание</button>
+      <button class="quick-btn" onclick="askAssistant('Как добавить задание?')">Задания</button>
+      <button class="quick-btn" onclick="askAssistant('Как отметить опоздание?')">Опоздание</button>
+      <button class="quick-btn" onclick="askAssistant('Как войти старосте?')">Староста</button>
+      <button class="quick-btn" onclick="askAssistant('Где узнать свой вариант?')">Вариант</button>
+    </div>
+    <div class="assistant-input">
+      <input type="text" id="assistantInput" placeholder="Напиши вопрос..." onkeydown="if(event.key==='Enter') sendAssistant()">
+      <button onclick="sendAssistant()">→</button>
+    </div>
+  </div>
 
-    firebase.initializeApp(firebaseConfig);
-    const db = firebase.database();
+  <script>
+    // ===== ВСТАВЬ URL ВЕБ-ПРИЛОЖЕНИЯ ИЗ GOOGLE APPS SCRIPT =====
+    const API_URL = "ВСТАВЬ_URL_ВЕБ_ПРИЛОЖЕНИЯ";
 
     const ADMIN_PASSWORD = "GROUPEM-25_MasterKey!2026";
     let isAdmin = sessionStorage.getItem('em25_admin') === '1';
 
+    // === ТЕМА ===
+    function applyTheme() {
+      const dark = localStorage.getItem('em25_theme') === 'dark';
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      const dark = document.body.classList.toggle('dark');
+      localStorage.setItem('em25_theme', dark ? 'dark' : 'light');
+      document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
+    }
+    applyTheme();
+
+    // === ПОМОЩНИК ===
+    function toggleAssistant() {
+      document.getElementById('assistantWindow').classList.toggle('open');
+    }
+    function askAssistant(question) {
+      addAssistantMsg('user', question);
+      const answer = getAssistantAnswer(question.toLowerCase());
+      setTimeout(() => addAssistantMsg('bot', answer), 250);
+    }
+    function sendAssistant() {
+      const inp = document.getElementById('assistantInput');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      askAssistant(q);
+    }
+    function addAssistantMsg(who, text) {
+      const body = document.getElementById('assistantBody');
+      const div = document.createElement('div');
+      div.className = 'assistant-msg ' + who;
+      div.textContent = text;
+      body.appendChild(div);
+      body.scrollTop = body.scrollHeight;
+    }
+    function getAssistantAnswer(q) {
+      const s = q;
+      if (s.includes('расписан')) return 'Расписание — на вкладке «📅 Расписание». Стрелками ◀ ▶ переключай недели. Нажми на любую пару, чтобы открыть задания, объявления и отметки.';
+      if (s.includes('задан')) return 'Открой нужную пару и перейди во вкладку «📝 Задания». Добавлять задания может только староста (после ввода пароля).';
+      if (s.includes('объявлен')) return 'Объявления находятся внутри пары на вкладке «📢 Объявления». Добавлять их может только староста.';
+      if (s.includes('опоздан') || s.includes('отсутств') || s.includes('не приду')) return 'Открой пару, вкладка «🕒 Не приду / Опоздаю». Введи ФИО, выбери тип (опоздаю / не приду), время и причину, затем нажми «Отметить».';
+      if (s.includes('старост') || s.includes('пароль')) return 'Чтобы получить права редактирования, нажми «🔒 Староста» в шапке и введи пароль. Пароль знает только староста группы.';
+      if (s.includes('вариант')) return 'Свой вариант можно узнать на вкладке «👥 О группе / Студенты» — введи фамилию в поле «Узнать свой вариант».';
+      if (s.includes('жалоб') || s.includes('предложен')) return 'Жалобы и предложения — на отдельной вкладке «💬 Жалобы и предложения». Можно также поставить «👍 Согласен» рядом с чужой записью.';
+      if (s.includes('тем')) return 'Тёмную тему можно включить кнопкой с луной 🌙 в правом верхнем углу шапки.';
+      if (s.includes('уведомлен')) return 'Все действия группы (задания, объявления, опоздания, жалобы) попадают во вкладку «🔔 Уведомления».';
+      if (s.includes('контакт') || s.includes('кто староста')) return 'Староста группы — Белов Денис Игоревич, зам. старосты — Шабаев Константин Алексеевич.';
+      return 'Я пока не знаю ответа на этот вопрос. Лучше спроси старосту группы — Белова Дениса Игоревича.';
+    }
+
+    // === ДАННЫЕ ===
     const slots = [
       { num: 1, time: "08:30–10:05" },
       { num: 2, time: "10:25–12:00" },
@@ -458,130 +568,127 @@
       { n: 28, code: "2508598", last: "Юшеров", first: "Никита", patronymic: "Александрович", role: "" }
     ];
 
-    let tasksStore = {};
-    let annStore = {};
-    let absenceStore = {};
-    let feedbackStore = {};
-    let notifStore = {};
-    let currentWeek = 0;
-    let activeSubjectKey = null;
-    let activeLessonMeta = null;
+    let tasksStore = {}, annStore = {}, absenceStore = {}, feedbackStore = {}, notifStore = {};
+    let currentWeek = 0, activeSubjectKey = null, activeLessonMeta = null;
 
-    db.ref('tasks').on('value', snap => { tasksStore = snap.val() || {}; renderWeek(); if (activeSubjectKey) renderModalTasks(); });
-    db.ref('announcements').on('value', snap => { annStore = snap.val() || {}; renderWeek(); if (activeSubjectKey) renderModalAnn(); });
-    db.ref('absence').on('value', snap => { absenceStore = snap.val() || {}; renderWeek(); if (activeSubjectKey) renderModalAbsence(); });
-    db.ref('feedback').on('value', snap => { feedbackStore = snap.val() || {}; renderFeedback(); });
-    db.ref('notifications').on('value', snap => { notifStore = snap.val() || {}; updateNotifBadge(); renderNotifList(); });
-
+    // === API (Google Apps Script) ===
+    async function apiGetAll() {
+      try {
+        const res = await fetch(API_URL + '?action=getAll');
+        const data = await res.json();
+        buildStores(data);
+        renderAll();
+      } catch (e) { console.error('Ошибка загрузки:', e); }
+    }
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      await res.json();
+      await apiGetAll();
+    }
+    function buildStores(data) {
+      tasksStore = {};
+      (data.tasks || []).forEach(t => {
+        const subj = t.subject; if (!subj) return;
+        if (!tasksStore[subj]) tasksStore[subj] = {};
+        tasksStore[subj][t.id] = { id: t.id, action: t.action, date: t.date, text: t.text, note: t.note, done: String(t.done).toUpperCase() === 'TRUE', scope: t.scope || 'subject', lessonKey: t.lessonKey || '' };
+      });
+      annStore = {};
+      (data.announcements || []).forEach(a => {
+        const subj = a.subject; if (!subj) return;
+        if (!annStore[subj]) annStore[subj] = {};
+        annStore[subj][a.id] = { id: a.id, text: a.text, scope: a.scope || 'subject', lessonKey: a.lessonKey || '' };
+      });
+      absenceStore = {};
+      (data.absence || []).forEach(a => {
+        const key = a.key; if (!key) return;
+        if (!absenceStore[key]) absenceStore[key] = {};
+        absenceStore[key][a.id] = { id: a.id, fio: a.fio, type: a.type, time: a.time, customTime: a.customTime, reason: a.reason, comment: a.comment };
+      });
+      feedbackStore = {};
+      (data.feedback || []).forEach(f => {
+        feedbackStore[f.id] = { id: f.id, type: f.type, author: f.author, text: f.text, agreedBy: f.agreedBy ? String(f.agreedBy).split(',').filter(Boolean) : [] };
+      });
+      notifStore = {};
+      (data.notifications || []).forEach(n => { notifStore[n.id] = { id: n.id, text: n.text, user: n.user, time: n.time }; });
+    }
+    function renderAll() {
+      renderWeek();
+      if (activeSubjectKey) { renderModalTasks(); renderModalAnn(); renderModalAbsence(); }
+      renderFeedback(); renderNotifList(); updateNotifBadge();
+    }
+    function genId() { return 'id-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8); }
     function getSubjectKey(title) { return title.replace(/\s+/g, ' ').trim(); }
     function formatShort(iso) {
-      const [y, m, d] = iso.split('-');
-      const date = new Date(y, m - 1, d);
+      const [y, m, d] = iso.split('-'); const date = new Date(y, m - 1, d);
       const days = ["Вс", "Пн", "Вт", "Ср", "Чт", "Пт", "Сб"];
       return `${days[date.getDay()]}, ${d}.${m}`;
     }
     function getDaysOfWeek(startIso, endIso) {
-      const [sy, sm, sd] = startIso.split('-').map(Number);
-      const [ey, em, ed] = endIso.split('-').map(Number);
-      const start = new Date(sy, sm - 1, sd);
-      const end = new Date(ey, em - 1, ed);
-      const days = [];
-      let cur = new Date(start);
+      const [sy, sm, sd] = startIso.split('-').map(Number); const [ey, em, ed] = endIso.split('-').map(Number);
+      const start = new Date(sy, sm - 1, sd), end = new Date(ey, em - 1, ed);
+      const days = []; let cur = new Date(start);
       while (cur <= end) {
-        const y = cur.getFullYear();
-        const m = String(cur.getMonth() + 1).padStart(2, '0');
-        const d = String(cur.getDate()).padStart(2, '0');
-        days.push(`${y}-${m}-${d}`);
-        cur.setDate(cur.getDate() + 1);
+        const y = cur.getFullYear(), m = String(cur.getMonth() + 1).padStart(2, '0'), d = String(cur.getDate()).padStart(2, '0');
+        days.push(`${y}-${m}-${d}`); cur.setDate(cur.getDate() + 1);
       }
       return days;
     }
-
     function pushNotif(text) {
-      db.ref('notifications').push({
-        text,
-        user: isAdmin ? 'Староста' : 'Студент',
-        time: new Date().toLocaleString('ru-RU')
-      });
+      apiPost({ action: 'addNotif', id: genId(), text, user: isAdmin ? 'Староста' : 'Студент', time: new Date().toLocaleString('ru-RU') }).catch(() => {});
     }
-
     function updateNotifBadge() {
       const arr = Object.values(notifStore || {});
       document.getElementById('notifCount').textContent = arr.length > 0 ? `(${arr.length})` : '';
     }
 
+    // === АДМИН ===
     function openAuth() {
-      if (isAdmin) {
-        if (confirm('Выйти из режима старосты?')) {
-          isAdmin = false;
-          sessionStorage.removeItem('em25_admin');
-          updateAdminUI();
-        }
-        return;
-      }
+      if (isAdmin) { if (confirm('Выйти из режима старосты?')) { isAdmin = false; sessionStorage.removeItem('em25_admin'); updateAdminUI(); } return; }
       document.getElementById('authErr').textContent = '';
       document.getElementById('adminPassInput').value = '';
       document.getElementById('authModal').classList.add('open');
     }
-
-    function closeAuth() {
-      document.getElementById('authModal').classList.remove('open');
-    }
-
+    function closeAuth() { document.getElementById('authModal').classList.remove('open'); }
     function checkAdminPassword() {
-      const val = document.getElementById('adminPassInput').value;
-      if (val === ADMIN_PASSWORD) {
-        isAdmin = true;
-        sessionStorage.setItem('em25_admin', '1');
-        closeAuth();
-        updateAdminUI();
-      } else {
-        document.getElementById('authErr').textContent = 'Неверный пароль';
-      }
+      if (document.getElementById('adminPassInput').value === ADMIN_PASSWORD) {
+        isAdmin = true; sessionStorage.setItem('em25_admin', '1'); closeAuth(); updateAdminUI();
+      } else { document.getElementById('authErr').textContent = 'Неверный пароль'; }
     }
-
     function updateAdminUI() {
       document.getElementById('adminStatus').textContent = isAdmin ? 'Староста ЭМ-25 ✎' : 'Студент ЭМ-25';
       document.getElementById('adminBtn').textContent = isAdmin ? 'Выйти' : '🔒 Староста';
       document.getElementById('taskAdminForm').style.display = isAdmin ? 'block' : 'none';
       document.getElementById('annAdminForm').style.display = isAdmin ? 'block' : 'none';
-      renderWeek();
-      renderModalTasks();
-      renderModalAnn();
-      renderModalAbsence();
-      renderFeedback();
+      renderAll();
     }
 
+    // === РАСПИСАНИЕ ===
     function getLessonItems(store, subjectKey, dateIso, slotNum) {
-      const subjectItems = store[subjectKey] || {};
-      const merged = [];
+      const subjectItems = store[subjectKey] || {}; const merged = [];
       Object.entries(subjectItems).forEach(([id, item]) => {
         if (!item) return;
-        if (item.scope === 'lesson') {
-          if (item.lessonKey === dateIso + '|' + slotNum) merged.push([id, item]);
-        } else {
-          merged.push([id, item]);
-        }
+        if (item.scope === 'lesson') { if (item.lessonKey === dateIso + '|' + slotNum) merged.push([id, item]); }
+        else merged.push([id, item]);
       });
       return merged;
     }
-
     function renderWeek() {
-      const week = weeks[currentWeek];
-      const days = getDaysOfWeek(week.start, week.end);
+      const week = weeks[currentWeek]; const days = getDaysOfWeek(week.start, week.end);
       document.getElementById('weekLabel').textContent = week.label;
       document.getElementById('prevWeek').disabled = currentWeek === 0;
       document.getElementById('nextWeek').disabled = currentWeek === weeks.length - 1;
 
       const head = document.getElementById('schedule-head');
-      head.innerHTML = `<th>№</th><th>Время</th>` + days.map(d => `<th>${formatShort(d)}</th>`).join('');
+      head.innerHTML = `<th>Время</th>` + days.map(d => `<th>${formatShort(d)}</th>`).join('');
 
-      const tbody = document.getElementById('schedule-body');
-      tbody.innerHTML = '';
+      const tbody = document.getElementById('schedule-body'); tbody.innerHTML = '';
 
       slots.forEach(slot => {
         const tr = document.createElement('tr');
-        const tdNum = document.createElement('td'); tdNum.className = 'col-num'; tdNum.textContent = slot.num; tr.appendChild(tdNum);
         const tdTime = document.createElement('td'); tdTime.className = 'col-time'; tdTime.textContent = slot.time; tr.appendChild(tdTime);
 
         days.forEach(dateIso => {
@@ -610,13 +717,9 @@
             }
 
             let placeHtml = '';
-            if (l.online) {
-              placeHtml = `<span class="pill online">🌐 Online</span>`;
-            } else if (l.factory) {
-              placeHtml = `<span class="pill factory">🏭 ${l.room || 'Практика на заводе'}</span>`;
-            } else if (l.room) {
-              placeHtml = `<span class="pill">🚪 ${l.room}</span>`;
-            }
+            if (l.online) placeHtml = `<span class="pill online">🌐 Online</span>`;
+            else if (l.factory) placeHtml = `<span class="pill factory">🏭 ${l.room || 'Практика на заводе'}</span>`;
+            else if (l.room) placeHtml = `<span class="pill">🚪 ${l.room}</span>`;
 
             td.innerHTML = `
               <div class="lesson-card" onclick='openModal(${JSON.stringify(l)}, "${dateIso}", ${slot.num})'>
@@ -631,21 +734,13 @@
                 ${absenceHtml}
               </div>
             `;
-          } else {
-            td.innerHTML = `<div class="empty-cell">—</div>`;
-          }
+          } else { td.innerHTML = `<div class="empty-cell">—</div>`; }
           tr.appendChild(td);
         });
         tbody.appendChild(tr);
       });
     }
-
-    function changeWeek(d) {
-      const next = currentWeek + d;
-      if (next < 0 || next >= weeks.length) return;
-      currentWeek = next;
-      renderWeek();
-    }
+    function changeWeek(d) { const next = currentWeek + d; if (next < 0 || next >= weeks.length) return; currentWeek = next; renderWeek(); }
 
     function openModal(lesson, dateIso, slotNum) {
       activeSubjectKey = getSubjectKey(lesson.title);
@@ -658,27 +753,18 @@
       if (lesson.online) info += `<div>🌐 Формат: Online</div>`;
       else if (lesson.factory) info += `<div>🏭 Место: ${lesson.room || 'Практика на заводе'}</div>`;
       else if (lesson.room) info += `<div>🚪 Аудитория: ${lesson.room}</div>`;
-      if (lesson.note) info += `<div style="color:#dc2626;font-weight:700;">${lesson.note}</div>`;
+      if (lesson.note) info += `<div style="color:var(--danger);font-weight:700;">${lesson.note}</div>`;
       document.getElementById('modalLessonInfo').innerHTML = info || '<div>Информация о паре</div>';
 
       document.getElementById('taskAdminForm').style.display = isAdmin ? 'block' : 'none';
       document.getElementById('annAdminForm').style.display = isAdmin ? 'block' : 'none';
 
-      renderModalTasks();
-      renderModalAnn();
-      updateReasonOptions();
-      renderModalAbsence();
-
+      renderModalTasks(); renderModalAnn(); updateReasonOptions(); renderModalAbsence();
       document.querySelectorAll('.modal-tab-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
       document.querySelectorAll('.modal-tab-panel').forEach((p, i) => p.classList.toggle('active', i === 0));
       document.getElementById('modalOverlay').classList.add('open');
     }
-
-    function closeModal() {
-      document.getElementById('modalOverlay').classList.remove('open');
-      renderWeek();
-    }
-
+    function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); renderWeek(); }
     function switchModalTab(name, btn) {
       document.querySelectorAll('.modal-tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
@@ -687,8 +773,7 @@
     }
 
     function renderModalTasks() {
-      const list = document.getElementById('taskList');
-      list.innerHTML = '';
+      const list = document.getElementById('taskList'); list.innerHTML = '';
       if (!activeSubjectKey || !activeLessonMeta) return;
       const items = getLessonItems(tasksStore, activeSubjectKey, activeLessonMeta.dateIso, activeLessonMeta.slotNum);
       if (items.length === 0) { list.innerHTML = '<div class="modal-empty">Заданий пока нет</div>'; return; }
@@ -702,8 +787,7 @@
             <div class="task-head">
               ${isAdmin ? `<div class="checkbox ${t.done ? 'checked' : ''}" onclick="toggleTask('${id}')">${t.done ? '✓' : ''}</div>` : ''}
               <span class="task-type-badge">${t.action || 'Задание'}</span>
-              ${dateBadge}
-              ${scopeBadge}
+              ${dateBadge}${scopeBadge}
               <div class="task-title">${t.text}</div>
               ${isAdmin ? `<div class="task-actions"><button type="button" class="item-del" onclick="deleteTask('${id}')">✕</button></div>` : ''}
             </div>
@@ -713,44 +797,27 @@
         list.appendChild(li);
       });
     }
-
-    function addTask() {
-      console.log('addTask called', {isAdmin, activeSubjectKey, activeLessonMeta});
-      if (!isAdmin) { alert('Только староста может добавлять задания'); return; }
-      if (!activeLessonMeta || !activeSubjectKey) { alert('Откройте пару заново'); return; }
+    async function addTask() {
+      const statusEl = document.getElementById('taskStatus'); statusEl.textContent = '';
+      if (!isAdmin) { statusEl.textContent = 'Только староста может добавлять задания'; statusEl.className = 'status-msg status-err'; return; }
       const action = document.getElementById('taskAction').value;
       const date = document.getElementById('taskDate').value;
       const text = document.getElementById('taskInput').value.trim();
       const note = document.getElementById('taskNote').value.trim();
       const scope = document.getElementById('taskScope').value;
-      if (!text) { alert('Введите текст задания'); return; }
-      const payload = { action, date, text, note, done: false, scope };
-      if (scope === 'lesson') {
-        payload.lessonKey = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
-      }
-      db.ref('tasks/' + activeSubjectKey).push(payload)
-        .then(() => console.log('Task added'))
-        .catch(err => { console.error(err); alert('Ошибка Firebase: ' + err.message); });
-      pushNotif(`Добавлено задание по «${activeSubjectKey}»: ${text}`);
-      document.getElementById('taskInput').value = '';
-      document.getElementById('taskNote').value = '';
-      document.getElementById('taskDate').value = '';
+      if (!text) { statusEl.textContent = 'Введите текст задания'; statusEl.className = 'status-msg status-err'; return; }
+      try {
+        await apiPost({ action: 'addTask', id: genId(), subject: activeSubjectKey, actionType: action, date, text, note, done: false, scope, lessonKey: scope === 'lesson' ? (activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum) : '' });
+        statusEl.textContent = 'Сохранено ✓'; statusEl.className = 'status-msg status-ok';
+        document.getElementById('taskInput').value = ''; document.getElementById('taskNote').value = ''; document.getElementById('taskDate').value = '';
+        pushNotif(`Добавлено задание по «${activeSubjectKey}»: ${text}`);
+      } catch (e) { statusEl.textContent = 'Ошибка сохранения. Проверь URL скрипта.'; statusEl.className = 'status-msg status-err'; }
     }
-
-    function toggleTask(id) {
-      if (!isAdmin) return;
-      const ref = db.ref('tasks/' + activeSubjectKey + '/' + id + '/done');
-      ref.once('value').then(snap => ref.set(!snap.val()));
-    }
-
-    function deleteTask(id) {
-      if (!isAdmin) return;
-      db.ref('tasks/' + activeSubjectKey + '/' + id).remove();
-    }
+    async function toggleTask(id) { if (!isAdmin) return; const t = tasksStore[activeSubjectKey][id]; await apiPost({ action: 'toggleTask', id, done: !t.done }); }
+    async function deleteTask(id) { if (!isAdmin) return; await apiPost({ action: 'deleteRow', sheet: 'tasks', id }); }
 
     function renderModalAnn() {
-      const list = document.getElementById('annList');
-      list.innerHTML = '';
+      const list = document.getElementById('annList'); list.innerHTML = '';
       if (!activeSubjectKey || !activeLessonMeta) return;
       const items = getLessonItems(annStore, activeSubjectKey, activeLessonMeta.dateIso, activeLessonMeta.slotNum);
       if (items.length === 0) { list.innerHTML = '<div class="modal-empty">Объявлений нет</div>'; return; }
@@ -760,7 +827,7 @@
         li.innerHTML = `
           <div class="task-card">
             <div class="task-head">
-              <span class="task-type-badge" style="background:#e0f2fe;color:#075985;">Объявление</span>
+              <span class="task-type-badge">Объявление</span>
               ${scopeBadge}
               <div class="task-title">📢 ${a.text}</div>
               ${isAdmin ? `<div class="task-actions"><button type="button" class="item-del" onclick="deleteAnn('${id}')">✕</button></div>` : ''}
@@ -770,36 +837,24 @@
         list.appendChild(li);
       });
     }
-
-    function addAnn() {
-      console.log('addAnn called', {isAdmin, activeSubjectKey, activeLessonMeta});
-      if (!isAdmin) { alert('Только староста может добавлять объявления'); return; }
-      if (!activeLessonMeta || !activeSubjectKey) { alert('Откройте пару заново'); return; }
-      const inp = document.getElementById('annInput');
-      const text = inp.value.trim();
+    async function addAnn() {
+      const statusEl = document.getElementById('annStatus'); statusEl.textContent = '';
+      if (!isAdmin) { statusEl.textContent = 'Только староста может добавлять объявления'; statusEl.className = 'status-msg status-err'; return; }
+      const inp = document.getElementById('annInput'); const text = inp.value.trim();
       const scope = document.getElementById('annScope').value;
-      if (!text) { alert('Введите текст объявления'); return; }
-      const payload = { text, scope };
-      if (scope === 'lesson') {
-        payload.lessonKey = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
-      }
-      db.ref('announcements/' + activeSubjectKey).push(payload)
-        .then(() => console.log('Ann added'))
-        .catch(err => { console.error(err); alert('Ошибка Firebase: ' + err.message); });
-      pushNotif(`Новое объявление по «${activeSubjectKey}»: ${text}`);
-      inp.value = '';
+      if (!text) { statusEl.textContent = 'Введите текст объявления'; statusEl.className = 'status-msg status-err'; return; }
+      try {
+        await apiPost({ action: 'addAnn', id: genId(), subject: activeSubjectKey, text, scope, lessonKey: scope === 'lesson' ? (activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum) : '' });
+        statusEl.textContent = 'Сохранено ✓'; statusEl.className = 'status-msg status-ok'; inp.value = '';
+        pushNotif(`Новое объявление по «${activeSubjectKey}»: ${text}`);
+      } catch (e) { statusEl.textContent = 'Ошибка сохранения. Проверь URL скрипта.'; statusEl.className = 'status-msg status-err'; }
     }
-
-    function deleteAnn(id) {
-      if (!isAdmin) return;
-      db.ref('announcements/' + activeSubjectKey + '/' + id).remove();
-    }
+    async function deleteAnn(id) { if (!isAdmin) return; await apiPost({ action: 'deleteRow', sheet: 'announcements', id }); }
 
     function updateReasonOptions() {
       const type = document.getElementById('absenceType').value;
       const select = document.getElementById('absenceReason');
       const timeSelect = document.getElementById('absenceTime');
-
       const skipReasons = ['Без причины', 'Плохое самочувствие', 'Запись к врачу', 'Работа', 'Семейные обстоятельства'];
       const lateReasons = ['Без причины', 'Плохое самочувствие', 'Запись к врачу', 'Работа', 'Семейные обстоятельства', 'Пробки / дороги'];
       const reasons = type === 'late' ? lateReasons : skipReasons;
@@ -807,14 +862,11 @@
       timeSelect.disabled = type === 'skip';
       document.getElementById('absenceCustomTime').disabled = type === 'skip';
     }
-
     function renderModalAbsence() {
-      const list = document.getElementById('absenceList');
-      list.innerHTML = '';
+      const list = document.getElementById('absenceList'); list.innerHTML = '';
       if (!activeLessonMeta) return;
       const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
-      const raw = absenceStore[key] || {};
-      const arr = Object.entries(raw);
+      const raw = absenceStore[key] || {}; const arr = Object.entries(raw);
       if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Отметок нет</div>'; return; }
       arr.forEach(([id, a]) => {
         const timeText = a.type === 'late' ? (a.time === 'Своё время' ? a.customTime : a.time) : '';
@@ -823,7 +875,7 @@
         li.innerHTML = `
           <div class="task-card">
             <div class="task-head">
-              <span class="task-type-badge" style="background:${a.type === 'late' ? '#fef3c7' : '#fee2e2'};color:${a.type === 'late' ? '#92400e' : '#991b1b'};">
+              <span class="task-type-badge" style="background:${a.type === 'late' ? 'var(--warn-soft)' : 'var(--danger-soft)'};color:${a.type === 'late' ? 'var(--warn)' : 'var(--danger)'};">
                 ${a.type === 'late' ? 'Опоздание' : 'Отсутствие'}
               </span>
               <div class="task-title">${a.fio}${timeText ? ' — ' + timeText : ''}</div>
@@ -835,11 +887,11 @@
         list.appendChild(li);
       });
     }
-
-    function saveAbsence() {
+    async function saveAbsence() {
+      const statusEl = document.getElementById('absenceStatus'); statusEl.textContent = '';
       if (!activeLessonMeta) return;
       const fio = document.getElementById('absenceFio').value.trim();
-      if (!fio) { alert('Введите ФИО'); return; }
+      if (!fio) { statusEl.textContent = 'Введите ФИО'; statusEl.className = 'status-msg status-err'; return; }
       localStorage.setItem('em25_my_fio', fio);
       const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
       const type = document.getElementById('absenceType').value;
@@ -847,143 +899,96 @@
       const customTime = type === 'late' ? document.getElementById('absenceCustomTime').value.trim() : '';
       const reason = document.getElementById('absenceReason').value;
       const comment = document.getElementById('absenceComment').value.trim();
-
-      db.ref('absence/' + key).push({ fio, type, time, customTime, reason, comment });
-      const typeText = type === 'late' ? 'Опоздание' : 'Отсутствие';
-      pushNotif(`${typeText} на «${activeLessonMeta.title}» (${formatShort(activeLessonMeta.dateIso)}) от ${fio}. Причина: ${reason}${comment ? ', ' + comment : ''}`);
-      document.getElementById('absenceComment').value = '';
+      try {
+        await apiPost({ action: 'addAbsence', id: genId(), key, fio, type, time, customTime, reason, comment });
+        statusEl.textContent = 'Отмечено ✓'; statusEl.className = 'status-msg status-ok';
+        document.getElementById('absenceComment').value = '';
+        pushNotif(`${type === 'late' ? 'Опоздание' : 'Отсутствие'} на «${activeLessonMeta.title}» (${formatShort(activeLessonMeta.dateIso)}) от ${fio}. Причина: ${reason}`);
+      } catch (e) { statusEl.textContent = 'Ошибка сохранения. Проверь URL скрипта.'; statusEl.className = 'status-msg status-err'; }
     }
+    async function deleteAbsence(id) { if (!activeLessonMeta) return; await apiPost({ action: 'deleteRow', sheet: 'absence', id }); }
 
-    function deleteAbsence(id) {
-      if (!activeLessonMeta) return;
-      const key = activeLessonMeta.dateIso + '|' + activeLessonMeta.slotNum;
-      db.ref('absence/' + key + '/' + id).remove();
-    }
-
+    // === ВКЛАДКИ ===
     function switchTab(name, btn) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
       document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
       document.getElementById('tab-' + name).classList.add('active');
     }
-
     function getVariant(student) { return student.n; }
-
     function renderStudents() {
-      const tbody = document.getElementById('students-body');
-      tbody.innerHTML = students.map(s => {
-        const roleBadge = s.role === 'Староста'
-          ? '<span class="role-badge role-head">Староста</span>'
-          : s.role === 'Зам. старосты'
-            ? '<span class="role-badge role-deputy">Зам. старосты</span>'
-            : '';
-        return `
-          <tr>
-            <td>${s.n}</td>
-            <td>${s.code}</td>
-            <td><b>${s.last}</b> ${s.first} ${s.patronymic}${roleBadge}</td>
-            <td><b>${getVariant(s)}</b></td>
-            <td>${s.role || '—'}</td>
-          </tr>
-        `;
+      document.getElementById('students-body').innerHTML = students.map(s => {
+        const roleBadge = s.role === 'Староста' ? '<span class="role-badge role-head">Староста</span>'
+          : s.role === 'Зам. старосты' ? '<span class="role-badge role-deputy">Зам. старосты</span>' : '';
+        return `<tr><td>${s.n}</td><td>${s.code}</td><td><b>${s.last}</b> ${s.first} ${s.patronymic}${roleBadge}</td><td><b>${getVariant(s)}</b></td><td>${s.role || '—'}</td></tr>`;
       }).join('');
     }
-
     function searchStudent() {
       const q = document.getElementById('studentSearchInput').value.trim().toLowerCase();
       const res = document.getElementById('studentResult');
       if (!q) { res.classList.remove('show'); return; }
-      const found = students.find(s =>
-        `${s.last} ${s.first} ${s.patronymic}`.toLowerCase().includes(q) ||
-        s.last.toLowerCase().includes(q) ||
-        s.code.includes(q)
-      );
+      const found = students.find(s => `${s.last} ${s.first} ${s.patronymic}`.toLowerCase().includes(q) || s.last.toLowerCase().includes(q) || s.code.includes(q));
       if (found) {
-        res.innerHTML = `
-          <b>${found.last} ${found.first} ${found.patronymic}</b>
-          ${found.role ? `<span class="role-badge ${found.role === 'Староста' ? 'role-head' : 'role-deputy'}">${found.role}</span>` : ''}<br>
-          Номер в списке: ${found.n} · Личный номер: ${found.code}<br>
-          <span style="font-size:17px;font-weight:800;color:#1e3a8a;">Ваш вариант: ${getVariant(found)}</span>
-        `;
+        res.innerHTML = `<b>${found.last} ${found.first} ${found.patronymic}</b> ${found.role ? `<span class="role-badge ${found.role === 'Староста' ? 'role-head' : 'role-deputy'}">${found.role}</span>` : ''}<br>Номер в списке: ${found.n} · Личный номер: ${found.code}<br><span style="font-size:17px;font-weight:800;color:var(--primary);">Ваш вариант: ${getVariant(found)}</span>`;
         res.classList.add('show');
-      } else {
-        res.innerHTML = 'Студент не найден. Проверь написание фамилии.';
-        res.classList.add('show');
-      }
+      } else { res.innerHTML = 'Студент не найден. Проверь написание фамилии.'; res.classList.add('show'); }
     }
-
     function renderFeedback() {
-      const list = document.getElementById('feedbackList');
-      list.innerHTML = '';
-      const arr = Object.entries(feedbackStore || {});
+      const list = document.getElementById('feedbackList'); list.innerHTML = '';
+      const arr = Object.values(feedbackStore || {});
       if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Пока нет записей</div>'; return; }
-      arr.reverse().forEach(([id, f]) => {
-        const count = f.agreedBy ? Object.keys(f.agreedBy).length : 0;
-        const li = document.createElement('li');
-        li.className = 'complaint-item';
+      arr.reverse().forEach(f => {
+        const count = f.agreedBy ? f.agreedBy.length : 0;
+        const li = document.createElement('li'); li.className = 'complaint-item';
         li.innerHTML = `
           <span class="complaint-type type-${f.type}">${f.type.toUpperCase()}</span>
           ${f.author ? `<span style="font-weight:700;">${f.author}</span> · ` : ''}
           <span>${f.text}</span>
-          <button class="agree-btn" onclick="toggleAgree('${id}')">
-            👍 Согласен (${count})
-          </button>
-          ${isAdmin ? `<button class="item-del" style="float:right;" onclick="deleteFeedback('${id}')">✕</button>` : ''}
+          <button class="agree-btn" onclick="toggleAgree('${f.id}')">👍 Согласен (${count})</button>
+          ${isAdmin ? `<button class="item-del" style="float:right;" onclick="deleteFeedback('${f.id}')">✕</button>` : ''}
         `;
         list.appendChild(li);
       });
     }
-
-    function addFeedback() {
+    async function addFeedback() {
+      const statusEl = document.getElementById('feedbackStatus'); statusEl.textContent = '';
       const type = document.getElementById('feedbackType').value;
       const author = document.getElementById('feedbackAuthor').value.trim() || 'Аноним';
       const text = document.getElementById('feedbackText').value.trim();
-      if (!text) return;
-      db.ref('feedback').push({ type, author, text, agreedBy: {} });
-      pushNotif(`Новая запись (${type}) от ${author}: ${text}`);
-      document.getElementById('feedbackText').value = '';
-      document.getElementById('feedbackAuthor').value = '';
+      if (!text) { statusEl.textContent = 'Опишите суть'; statusEl.className = 'status-msg status-err'; return; }
+      try {
+        await apiPost({ action: 'addFeedback', id: genId(), type, author, text });
+        statusEl.textContent = 'Отправлено ✓'; statusEl.className = 'status-msg status-ok';
+        document.getElementById('feedbackText').value = ''; document.getElementById('feedbackAuthor').value = '';
+        pushNotif(`Новая запись (${type}) от ${author}: ${text}`);
+      } catch (e) { statusEl.textContent = 'Ошибка отправки. Проверь URL скрипта.'; statusEl.className = 'status-msg status-err'; }
     }
-
-    function toggleAgree(id) {
-      const ref = db.ref('feedback/' + id + '/agreedBy');
-      ref.once('value').then(snap => {
-        const obj = snap.val() || {};
-        let key = localStorage.getItem('em25_guest_id');
-        if (!key) { key = 'g-' + Math.random().toString(36).slice(2); localStorage.setItem('em25_guest_id', key); }
-        if (obj[key]) return;
-        obj[key] = true;
-        ref.set(obj);
-      });
+    async function toggleAgree(id) {
+      let key = localStorage.getItem('em25_guest_id');
+      if (!key) { key = 'g-' + Math.random().toString(36).slice(2); localStorage.setItem('em25_guest_id', key); }
+      await apiPost({ action: 'agree', id, userKey: key });
     }
-
-    function deleteFeedback(id) {
-      if (!isAdmin) return;
-      db.ref('feedback/' + id).remove();
-    }
-
+    async function deleteFeedback(id) { if (!isAdmin) return; await apiPost({ action: 'deleteRow', sheet: 'feedback', id }); }
     function renderNotifList() {
-      const list = document.getElementById('notifList');
-      list.innerHTML = '';
-      const arr = Object.entries(notifStore || {});
+      const list = document.getElementById('notifList'); list.innerHTML = '';
+      const arr = Object.values(notifStore || {});
       if (arr.length === 0) { list.innerHTML = '<div class="modal-empty">Уведомлений пока нет</div>'; return; }
-      arr.reverse().forEach(([id, n]) => {
-        const li = document.createElement('li');
-        li.className = 'notif-item';
+      arr.reverse().forEach(n => {
+        const li = document.createElement('li'); li.className = 'notif-item';
         li.innerHTML = `<div><b>${n.user}</b>: ${n.text}</div><div class="notif-time">${n.time}</div>`;
         list.appendChild(li);
       });
     }
 
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') { closeModal(); closeAuth(); }
-    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeAuth(); } });
 
     updateAdminUI();
-    renderWeek();
     renderStudents();
+    renderWeek();
     renderFeedback();
     renderNotifList();
+    apiGetAll();
+    setInterval(apiGetAll, 20000);
   </script>
 </body>
 </html>
