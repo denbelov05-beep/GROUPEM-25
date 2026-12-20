@@ -30,6 +30,11 @@
       background: var(--bg); color: var(--text); line-height: 1.45; min-height: 100vh;
       transition: background 0.3s, color 0.3s;
     }
+    body.font-serif { font-family: Georgia, "Times New Roman", serif; }
+    body.font-mono { font-family: Consolas, "Courier New", monospace; }
+    body.font-rounded { font-family: "Trebuchet MS", Verdana, sans-serif; }
+    button, input, select, textarea { font-family: inherit; }
+
     .page { max-width: 1260px; margin: 0 auto; display: grid; gap: 22px; }
     header {
       position: relative; overflow: hidden;
@@ -49,9 +54,16 @@
       transition: background 0.15s;
     }
     .theme-btn:hover { background: rgba(255,255,255,0.35); }
+    .header-select {
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      color: #fff; padding: 8px 12px; border-radius: 999px; font-size: 12.5px;
+      font-weight: 600; cursor: pointer; outline: none;
+    }
+    .header-select option { color: #111; background: #fff; }
     .user-box { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; backdrop-filter: blur(6px); }
     .user-box button { background: rgba(255,255,255,0.22); border: none; color: #fff; padding: 4px 10px; border-radius: 999px; font-size: 12px; cursor: pointer; transition: background 0.15s; }
     .user-box button:hover { background: rgba(255,255,255,0.38); }
+
     .tabs { display: flex; gap: 8px; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--border); padding: 6px; border-radius: 14px; width: fit-content; max-width: 100%; box-shadow: var(--shadow-sm); }
     .tab-btn { padding: 9px 16px; border-radius: 10px; border: none; background: transparent; color: var(--muted); font-weight: 600; font-size: 13.5px; cursor: pointer; transition: all 0.18s; }
     .tab-btn:hover { color: var(--text); background: var(--primary-soft); }
@@ -170,38 +182,24 @@
     .status-err { color: var(--danger); }
     .status-ok { color: var(--green-text); }
 
-    /* Виртуальный помощник */
-    .assistant-btn {
-      position: fixed; right: 24px; bottom: 24px; width: 60px; height: 60px;
-      border-radius: 50%; border: none; cursor: pointer;
-      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
-      font-size: 26px; box-shadow: 0 10px 30px rgba(37,99,235,0.5);
-      z-index: 1500; transition: transform 0.15s;
+    /* Полезные ссылки */
+    .links-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
     }
-    .assistant-btn:hover { transform: scale(1.06); }
-    .assistant-window {
-      position: fixed; right: 24px; bottom: 96px; width: 360px; max-width: calc(100vw - 32px);
-      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
-      box-shadow: var(--shadow); z-index: 1500; display: none; flex-direction: column;
-      max-height: 520px; overflow: hidden;
+    .link-card {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; text-decoration: none; color: var(--text);
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
     }
-    .assistant-window.open { display: flex; }
-    .assistant-head {
-      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
-      padding: 14px 16px; font-weight: 800; font-size: 14px;
-      display: flex; justify-content: space-between; align-items: center;
+    .link-card:hover {
+      transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--primary);
     }
-    .assistant-head button { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 26px; height: 26px; border-radius: 8px; cursor: pointer; }
-    .assistant-body { padding: 14px; overflow-y: auto; display: grid; gap: 10px; font-size: 13px; }
-    .assistant-msg { padding: 9px 12px; border-radius: 12px; line-height: 1.4; max-width: 90%; }
-    .assistant-msg.bot { background: var(--surface-2); border: 1px solid var(--border); align-self: flex-start; }
-    .assistant-msg.user { background: var(--primary); color: #fff; align-self: flex-end; }
-    .assistant-quick { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-top: 1px solid var(--border); }
-    .quick-btn { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; font-size: 11.5px; cursor: pointer; color: var(--text); }
-    .quick-btn:hover { background: var(--primary-soft); color: var(--primary); }
-    .assistant-input { display: flex; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); }
-    .assistant-input input { flex: 1; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 13px; outline: none; }
-    .assistant-input button { padding: 9px 14px; border-radius: 10px; border: none; background: var(--primary); color: #fff; font-weight: 700; cursor: pointer; }
+    .link-icon { font-size: 28px; line-height: 1; flex-shrink: 0; }
+    .link-info { display: grid; gap: 4px; }
+    .link-title { font-weight: 800; font-size: 15px; color: var(--text); }
+    .link-desc { font-size: 12.5px; color: var(--muted); }
+    .link-url { font-size: 11.5px; color: var(--primary); font-weight: 600; word-break: break-all; margin-top: 4px; }
 
     @media (max-width: 640px) { header { padding: 20px; } header h1 { font-size: 21px; } .card { padding: 18px; } }
   </style>
@@ -214,6 +212,12 @@
         <p>ЭМ-25 ИУП · Электрометаллургия · Индивидуальный учебный план</p>
       </div>
       <div class="header-right">
+        <select id="fontSelect" class="header-select" onchange="setFont(this.value)" title="Шрифт">
+          <option value="system">Шрифт: Стандарт</option>
+          <option value="serif">Шрифт: Классика</option>
+          <option value="mono">Шрифт: Моно</option>
+          <option value="rounded">Шрифт: Мягкий</option>
+        </select>
         <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Сменить тему">🌙</button>
         <div class="user-box">
           <span id="adminStatus">Студент ЭМ-25</span>
@@ -224,6 +228,7 @@
 
     <div class="tabs">
       <button class="tab-btn active" onclick="switchTab('schedule', this)">📅 Расписание</button>
+      <button class="tab-btn" onclick="switchTab('links', this)">🔗 Полезные ссылки</button>
       <button class="tab-btn" onclick="switchTab('about', this)">👥 О группе / Студенты</button>
       <button class="tab-btn" onclick="switchTab('feedback', this)">💬 Жалобы и предложения</button>
       <button class="tab-btn" onclick="switchTab('notifs', this)">🔔 Уведомления <span id="notifCount"></span></button>
@@ -250,6 +255,38 @@
           <span><i class="dot" style="background:#dc2626"></i> Перенос</span>
           <span><i class="dot" style="background:#fef3c7; border:1px solid #d97706;"></i> Опоздание</span>
           <span><i class="dot" style="background:#fee2e2; border:1px solid #dc2626;"></i> Не приду</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="tab-links">
+      <section class="card">
+        <h2>🔗 Важные ссылки</h2>
+        <div class="links-grid">
+          <a class="link-card" href="https://cloud.mail.ru/public/ycXv/dTTxtDU6Z" target="_blank" rel="noopener">
+            <div class="link-icon">📅</div>
+            <div class="link-info">
+              <div class="link-title">Расписание (Облако Mail.ru)</div>
+              <div class="link-desc">Актуальное расписание занятий</div>
+              <div class="link-url">cloud.mail.ru/public/ycXv/dTTxtDU6Z</div>
+            </div>
+          </a>
+          <a class="link-card" href="https://open.misis.ru/my/" target="_blank" rel="noopener">
+            <div class="link-icon">🎓</div>
+            <div class="link-info">
+              <div class="link-title">МУДЛ (МИСИС)</div>
+              <div class="link-desc">Онлайн-курсы и учебные материалы университета</div>
+              <div class="link-url">open.misis.ru/my/</div>
+            </div>
+          </a>
+          <a class="link-card" href="https://openedu.ru/" target="_blank" rel="noopener">
+            <div class="link-icon">🌐</div>
+            <div class="link-info">
+              <div class="link-title">Открытое образование</div>
+              <div class="link-desc">Национальная платформа онлайн-курсов</div>
+              <div class="link-url">openedu.ru</div>
+            </div>
+          </a>
         </div>
       </section>
     </div>
@@ -416,29 +453,6 @@
     </div>
   </div>
 
-  <!-- Виртуальный помощник -->
-  <button class="assistant-btn" onclick="toggleAssistant()" title="Помощник">💬</button>
-  <div class="assistant-window" id="assistantWindow">
-    <div class="assistant-head">
-      <span>Виртуальный помощник</span>
-      <button onclick="toggleAssistant()">✕</button>
-    </div>
-    <div class="assistant-body" id="assistantBody">
-      <div class="assistant-msg bot">Привет! Я помогу разобраться с сайтом. Выбери вопрос ниже или напиши свой.</div>
-    </div>
-    <div class="assistant-quick">
-      <button class="quick-btn" onclick="askAssistant('Как посмотреть расписание?')">Расписание</button>
-      <button class="quick-btn" onclick="askAssistant('Как добавить задание?')">Задания</button>
-      <button class="quick-btn" onclick="askAssistant('Как отметить опоздание?')">Опоздание</button>
-      <button class="quick-btn" onclick="askAssistant('Как войти старосте?')">Староста</button>
-      <button class="quick-btn" onclick="askAssistant('Где узнать свой вариант?')">Вариант</button>
-    </div>
-    <div class="assistant-input">
-      <input type="text" id="assistantInput" placeholder="Напиши вопрос..." onkeydown="if(event.key==='Enter') sendAssistant()">
-      <button onclick="sendAssistant()">→</button>
-    </div>
-  </div>
-
   <script>
     // ===== ВСТАВЬ URL ВЕБ-ПРИЛОЖЕНИЯ ИЗ GOOGLE APPS SCRIPT =====
     const API_URL = "ВСТАВЬ_URL_ВЕБ_ПРИЛОЖЕНИЯ";
@@ -459,44 +473,19 @@
     }
     applyTheme();
 
-    // === ПОМОЩНИК ===
-    function toggleAssistant() {
-      document.getElementById('assistantWindow').classList.toggle('open');
+    // === ШРИФТ ===
+    function applyFont() {
+      const f = localStorage.getItem('em25_font') || 'system';
+      document.body.classList.remove('font-serif', 'font-mono', 'font-rounded');
+      if (f !== 'system') document.body.classList.add('font-' + f);
+      const sel = document.getElementById('fontSelect');
+      if (sel) sel.value = f;
     }
-    function askAssistant(question) {
-      addAssistantMsg('user', question);
-      const answer = getAssistantAnswer(question.toLowerCase());
-      setTimeout(() => addAssistantMsg('bot', answer), 250);
+    function setFont(f) {
+      localStorage.setItem('em25_font', f);
+      applyFont();
     }
-    function sendAssistant() {
-      const inp = document.getElementById('assistantInput');
-      const q = inp.value.trim();
-      if (!q) return;
-      inp.value = '';
-      askAssistant(q);
-    }
-    function addAssistantMsg(who, text) {
-      const body = document.getElementById('assistantBody');
-      const div = document.createElement('div');
-      div.className = 'assistant-msg ' + who;
-      div.textContent = text;
-      body.appendChild(div);
-      body.scrollTop = body.scrollHeight;
-    }
-    function getAssistantAnswer(q) {
-      const s = q;
-      if (s.includes('расписан')) return 'Расписание — на вкладке «📅 Расписание». Стрелками ◀ ▶ переключай недели. Нажми на любую пару, чтобы открыть задания, объявления и отметки.';
-      if (s.includes('задан')) return 'Открой нужную пару и перейди во вкладку «📝 Задания». Добавлять задания может только староста (после ввода пароля).';
-      if (s.includes('объявлен')) return 'Объявления находятся внутри пары на вкладке «📢 Объявления». Добавлять их может только староста.';
-      if (s.includes('опоздан') || s.includes('отсутств') || s.includes('не приду')) return 'Открой пару, вкладка «🕒 Не приду / Опоздаю». Введи ФИО, выбери тип (опоздаю / не приду), время и причину, затем нажми «Отметить».';
-      if (s.includes('старост') || s.includes('пароль')) return 'Чтобы получить права редактирования, нажми «🔒 Староста» в шапке и введи пароль. Пароль знает только староста группы.';
-      if (s.includes('вариант')) return 'Свой вариант можно узнать на вкладке «👥 О группе / Студенты» — введи фамилию в поле «Узнать свой вариант».';
-      if (s.includes('жалоб') || s.includes('предложен')) return 'Жалобы и предложения — на отдельной вкладке «💬 Жалобы и предложения». Можно также поставить «👍 Согласен» рядом с чужой записью.';
-      if (s.includes('тем')) return 'Тёмную тему можно включить кнопкой с луной 🌙 в правом верхнем углу шапки.';
-      if (s.includes('уведомлен')) return 'Все действия группы (задания, объявления, опоздания, жалобы) попадают во вкладку «🔔 Уведомления».';
-      if (s.includes('контакт') || s.includes('кто староста')) return 'Староста группы — Белов Денис Игоревич, зам. старосты — Шабаев Константин Алексеевич.';
-      return 'Я пока не знаю ответа на этот вопрос. Лучше спроси старосту группы — Белова Дениса Игоревича.';
-    }
+    applyFont();
 
     // === ДАННЫЕ ===
     const slots = [
